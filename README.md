@@ -4,21 +4,6 @@ A deterministic, CPU-first VFX and voice-swapping pipeline built entirely on ope
 
 Instead of relying on heavy learned models to bridge spatial motion and scene lighting, this pipeline uses a lightweight **Kernel Transport Middleware** layer that decouples geometry and photometry into independent state spaces before handing pre-clamped, linear-space transforms to GIMP and Blender.
 
----
-
-## Architecture
-
-```text
-[GUI Orchestrator]  <── Lightweight JSON / Telemetry Contract ──>
-        │
-[Kernel Transport Middleware]
-  ├─ Photometric Quotient Projector (Local Log-Luminance Whitening)
-  ├─ Inverse-Compositional Lie-Algebra Aligner (Huber IRLS on SE(2)/SL(3))
-  ├─ Geodesic Step Clamper & Kalman Predictor (Bounded Latency Recovery)
-  └─ Canonical Pullback Radiance Estimator (Linear EXR Gain Transport)
-        │
-[Execution Kernels: OpenCV │ GIMP 3.2 │ Blender CPU │ PyWorld]
-
 Core Stack
 Stage 1 (Tracking & Quotient Projection): OpenCV + NumPy/SciPy inverse-compositional alignment on illumination-whitened frames.
 
@@ -46,3 +31,18 @@ Middleware Latency	~44.7 ms/f mean (66.5 ms max)	Eliminated 760 ms/f jitter spik
 Illumination Step Error	2.36 / 255 (0.75 transition step)	Linear pullback radiance transport across 25.45 step
 Occlusion Spike Recovery	5.03 px max reproj (0 resets)	Down from 668.52 px via Huber M-estimator gating
 Blender CPU / Voice DSP	~11 ms/f / ~5–10 ms/f	Steady-state batch evaluation
+
+---
+
+## Architecture
+
+```text
+[GUI Orchestrator]  <── Lightweight JSON / Telemetry Contract ──>
+        │
+[Kernel Transport Middleware]
+  ├─ Photometric Quotient Projector (Local Log-Luminance Whitening)
+  ├─ Inverse-Compositional Lie-Algebra Aligner (Huber IRLS on SE(2)/SL(3))
+  ├─ Geodesic Step Clamper & Kalman Predictor (Bounded Latency Recovery)
+  └─ Canonical Pullback Radiance Estimator (Linear EXR Gain Transport)
+        │
+[Execution Kernels: OpenCV │ GIMP 3.2 │ Blender CPU │ PyWorld]
