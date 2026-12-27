@@ -11,25 +11,25 @@
     "quantization_note": "8-bit would allow at most ~6 discrete levels in [0, 0.02]; >200 confirms 32-bit float."
   },
   "timing": {
-    "stage1_2_supervisor_gimp_sec": 6.626,
-    "stage1_2_ms_per_frame": 55.22,
-    "stage3_blender_sec": 3.006,
-    "stage3_ms_per_frame": 25.05,
-    "stage4_voice_dsp_sec": 1.707,
-    "stage4_ms_per_frame": 14.23,
-    "total_sec": 11.34,
-    "total_ms_per_frame": 94.5
+    "stage1_2_supervisor_gimp_sec": 12.604,
+    "stage1_2_ms_per_frame": 105.04,
+    "stage3_blender_sec": 2.808,
+    "stage3_ms_per_frame": 23.4,
+    "stage4_voice_dsp_sec": 1.505,
+    "stage4_ms_per_frame": 12.54,
+    "total_sec": 16.918,
+    "total_ms_per_frame": 140.98
   },
   "peak_ram_mb": {
-    "opencv_supervisor_mb": 80.97,
-    "gimp3_mb": 402.99,
-    "blender_mb": 334.52,
-    "voice_dsp_ffmpeg_mb": 104.29
+    "opencv_supervisor_mb": 108.45,
+    "gimp3_mb": 403.02,
+    "blender_mb": 330.75,
+    "voice_dsp_ffmpeg_mb": 103.58
   },
   "reset_events": [
     {
       "frame": 1,
-      "reason": "INITIAL_KEYFRAME",
+      "reason": "INITIAL_CANONICAL_LOCK",
       "sprite": "sprite_00_front.png",
       "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test1_telemetry\\run\\keyframes\\kf_0000_sprite_00_front.png",
       "reprojection_error": 0.0

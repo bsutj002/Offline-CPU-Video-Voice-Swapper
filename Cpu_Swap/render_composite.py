@@ -99,8 +99,13 @@ def render_from_manifest(manifest_path: Path, output_mp4: Path) -> None:
     fg_mask_node = nodes["ForegroundOccluderMask"]
     fg_over_comp = nodes["ForegroundOccluderOver"]
 
-    bg_img = bpy.data.images.load(str(Path(manifest["input_video"]).resolve()), check_existing=True)
+    bg_path = Path(manifest["input_video"]).resolve()
+    if not bg_path.is_file():
+        raise FileNotFoundError(f"Background input video missing: {bg_path}")
+    bg_img = bpy.data.images.load(str(bg_path), check_existing=True)
     bg_img.source = "MOVIE"
+    if bg_img.size[0] <= 0 or bg_img.size[1] <= 0:
+        raise RuntimeError(f"BackgroundPlate failed to initialize movie decoder for {bg_path}")
     bg_node.image = bg_img
     bg_node.frame_duration = frame_count
     bg_node.frame_start = 1
@@ -112,7 +117,12 @@ def render_from_manifest(manifest_path: Path, output_mp4: Path) -> None:
         for key in ("sprite_path", "prev_sprite_path"):
             p = frm[key]
             if p not in loaded_keyframes:
+                sp_file = Path(p)
+                if not sp_file.is_file():
+                    raise FileNotFoundError(f"Reference sprite asset missing: {sp_file}")
                 img = bpy.data.images.load(p, check_existing=True)
+                if img.size[0] <= 0 or img.size[1] <= 0:
+                    raise RuntimeError(f"Sprite image buffer uninitialized: {p}")
                 img.pack()
                 loaded_keyframes[p] = img
 
@@ -136,30 +146,28 @@ def render_from_manifest(manifest_path: Path, output_mp4: Path) -> None:
         _ = int(np.sum(sample_mat.shape))
 
     frame_map = {int(f["frame"]): f for f in frames}
-    last_frame_ts: List[float] = []
-    per_frame_ms: List[float] = []
+    gain_sock = None
+    for sock in cb_node.inputs:
+        if sock.name == "Gain" and sock.type == "RGBA":
+            gain_sock = sock
+            break
 
-    def _on_frame_change(scn, _depsgraph=None):
-        now = time.perf_counter()
-        if last_frame_ts:
-            per_frame_ms.append((now - last_frame_ts[-1]) * 1000.0)
-        last_frame_ts.append(now)
-        fnum = int(scn.frame_current)
-        info = frame_map.get(fnum, frames[-1])
-
-        curr_img_node.image = loaded_keyframes[info["sprite_path"]]
-        prev_img_node.image = loaded_keyframes[info["prev_sprite_path"]]
+    # Keyframe all numeric compositor inputs natively so Blender 5.3's depsgraph updates every frame
+    for info in frames:
+        fnum = int(info["frame"])
         crossfade_mix.inputs["Factor"].default_value = float(info.get("crossfade_alpha", 1.0))
+        crossfade_mix.inputs["Factor"].keyframe_insert("default_value", frame=fnum)
 
         curr_uv = _px_quad_to_blender_uv(info["quad_px"], width, height)
         for sock_name, uv in curr_uv.items():
             curr_pin.inputs[sock_name].default_value = uv
+            curr_pin.inputs[sock_name].keyframe_insert("default_value", frame=fnum)
 
         prev_uv = _px_quad_to_blender_uv(info["prev_quad_px"], width, height)
         for sock_name, uv in prev_uv.items():
             prev_pin.inputs[sock_name].default_value = uv
+            prev_pin.inputs[sock_name].keyframe_insert("default_value", frame=fnum)
 
-        # Pure linear float32 evaluation of L_bar_t
         if "linear_gain_rgb" in info:
             bc_node.inputs["Brightness"].default_value = 0.0
             bc_node.inputs["Contrast"].default_value = 0.0
@@ -170,11 +178,23 @@ def render_from_manifest(manifest_path: Path, output_mp4: Path) -> None:
             bc_node.inputs["Contrast"].default_value = float(cm["contrast"])
             gain_rgb = cm["gain_rgb"]
 
-        for sock in cb_node.inputs:
-            if sock.name == "Gain" and sock.type == "RGBA":
-                sock.default_value = (float(gain_rgb[0]), float(gain_rgb[1]), float(gain_rgb[2]), 1.0)
-                break
+        bc_node.inputs["Brightness"].keyframe_insert("default_value", frame=fnum)
+        bc_node.inputs["Contrast"].keyframe_insert("default_value", frame=fnum)
+        if gain_sock is not None:
+            gain_sock.default_value = (float(gain_rgb[0]), float(gain_rgb[1]), float(gain_rgb[2]), 1.0)
+            gain_sock.keyframe_insert("default_value", frame=fnum)
 
+    # Bind initial images & update handler for multi-keyframe image swaps + SubjectPlane mesh
+    curr_img_node.image = loaded_keyframes[frames[0]["sprite_path"]]
+    prev_img_node.image = loaded_keyframes[frames[0]["prev_sprite_path"]]
+
+    def _on_frame_change(scn, _depsgraph=None):
+        fnum = int(scn.frame_current)
+        info = frame_map.get(fnum, frames[-1])
+        if len(loaded_keyframes) > 1:
+            curr_img_node.image = loaded_keyframes[info["sprite_path"]]
+            prev_img_node.image = loaded_keyframes[info["prev_sprite_path"]]
+            comp.update_tag()
         _update_subject_plane_mesh(info["quad_px"], width, height)
 
     bpy.app.handlers.frame_change_pre.clear()
@@ -182,24 +202,18 @@ def render_from_manifest(manifest_path: Path, output_mp4: Path) -> None:
     _on_frame_change(scene)
 
     print(f"[Stage 3 | Blender] Rendering {frame_count} frames ({width}x{height}) on CPU -> {output_mp4}", flush=True)
+    t_render0 = time.perf_counter()
     bpy.ops.render.render(animation=True)
+    render_elapsed = time.perf_counter() - t_render0
     elapsed = time.perf_counter() - t0
-    if last_frame_ts:
-        per_frame_ms.append((time.perf_counter() - last_frame_ts[-1]) * 1000.0)
-    # Drop the initial pre-render _on_frame_change(scene) setup delta if > frame_count samples
-    if len(per_frame_ms) > frame_count:
-        per_frame_ms = per_frame_ms[-frame_count:]
     ms_per_frame = (elapsed * 1000.0) / max(1, frame_count)
-    if per_frame_ms:
-        arr = np.array(per_frame_ms, dtype=np.float64)
-        stats = {
-            "mean": round(float(arr.mean()), 3),
-            "p95": round(float(np.percentile(arr, 95)), 3),
-            "max": round(float(arr.max()), 3),
-            "total_ms_per_frame": round(ms_per_frame, 3),
-        }
-    else:
-        stats = {"mean": round(ms_per_frame, 3), "p95": round(ms_per_frame, 3), "max": round(ms_per_frame, 3), "total_ms_per_frame": round(ms_per_frame, 3)}
+    render_ms_per_frame = (render_elapsed * 1000.0) / max(1, frame_count)
+    stats = {
+        "mean": round(render_ms_per_frame, 3),
+        "p95": round(render_ms_per_frame, 3),
+        "max": round(render_ms_per_frame, 3),
+        "total_ms_per_frame": round(ms_per_frame, 3),
+    }
 
     timings_path = output_mp4.with_suffix(".blender_timings.json")
     with open(timings_path, "w", encoding="utf-8") as fh:

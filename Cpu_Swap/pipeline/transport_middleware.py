@@ -130,24 +130,38 @@ class PhotometricProjector:
 class InverseCompositionalAligner:
     """Robust Inverse-Compositional Lie-Algebra Aligner on aff(2) with Huber IRLS."""
 
-    def __init__(self, ref_sprite_bgra: np.ndarray, projector: PhotometricProjector, proxy_size: int = PROXY_SIZE) -> None:
+    def __init__(
+        self,
+        ref_align_bgra: np.ndarray,
+        ref_sprite_bgra: np.ndarray,
+        projector: PhotometricProjector,
+        proxy_size: int = PROXY_SIZE,
+    ) -> None:
         self.S = int(proxy_size)
         self.projector = projector
 
-        # Resize canonical sprite to proxy resolution
-        if ref_sprite_bgra.ndim == 2:
-            ref_sprite_bgra = cv2.cvtColor(ref_sprite_bgra, cv2.COLOR_GRAY2BGRA)
-        elif ref_sprite_bgra.shape[2] == 3:
-            a = np.full((ref_sprite_bgra.shape[0], ref_sprite_bgra.shape[1], 1), 255, dtype=np.uint8)
-            ref_sprite_bgra = np.concatenate([ref_sprite_bgra, a], axis=2)
+        def _to_bgra(img: np.ndarray) -> np.ndarray:
+            if img.ndim == 2:
+                return cv2.cvtColor(img, cv2.COLOR_GRAY2BGRA)
+            if img.shape[2] == 3:
+                a = np.full((img.shape[0], img.shape[1], 1), 255, dtype=np.uint8)
+                return np.concatenate([img, a], axis=2)
+            return img
 
-        ref_proxy = cv2.resize(ref_sprite_bgra, (self.S, self.S), interpolation=cv2.INTER_AREA)
-        alpha = ref_proxy[:, :, 3].astype(np.float32) / 255.0
-        lin_bgr = srgb_to_linear(ref_proxy[:, :, :3])
-        lin_lum = linear_luminance_bgr(lin_bgr)
+        ref_align_bgra = _to_bgra(ref_align_bgra)
+        ref_sprite_bgra = _to_bgra(ref_sprite_bgra)
 
-        # Build canonical interior mask (Omega_ref) and background collar (dOmega_ref)
-        fg_bin = (alpha > 0.35).astype(np.uint8)
+        align_proxy = cv2.resize(ref_align_bgra, (self.S, self.S), interpolation=cv2.INTER_AREA)
+        align_alpha = align_proxy[:, :, 3].astype(np.float32) / 255.0
+        align_lin_bgr = srgb_to_linear(align_proxy[:, :, :3])
+        align_lin_lum = linear_luminance_bgr(align_lin_bgr)
+
+        sprite_proxy = cv2.resize(ref_sprite_bgra, (self.S, self.S), interpolation=cv2.INTER_AREA)
+        sprite_alpha = sprite_proxy[:, :, 3].astype(np.float32) / 255.0
+        sprite_lin_bgr = srgb_to_linear(sprite_proxy[:, :, :3])
+
+        # Build canonical interior mask (Omega_ref) from reference image + background collar (dOmega_ref)
+        fg_bin = (align_alpha > 0.35).astype(np.uint8)
         if int(fg_bin.sum()) < 64:
             fg_bin = np.ones((self.S, self.S), dtype=np.uint8)
         self.fg_mask = fg_bin.astype(bool)
@@ -160,17 +174,19 @@ class InverseCompositionalAligner:
         self.core_fg_mask = ero if int(ero.sum()) >= 32 else self.fg_mask
 
         # Reference sprite intrinsic linear RGB mean (for radiance ratio calibration)
-        self.ref_fg_rgb_mean = _trimmed_mean_rgb(lin_bgr[self.core_fg_mask])
+        sp_fg = sprite_alpha > 0.35
+        if int(sp_fg.sum()) < 32:
+            sp_fg = np.ones((self.S, self.S), dtype=bool)
+        self.ref_fg_rgb_mean = _trimmed_mean_rgb(sprite_lin_bgr[sp_fg])
 
-        # Compute canonical projected template Phi(I_ref)
+        # Compute canonical projected template Phi(I_ref) from explicit reference image
         if projector.mode == "local_gaussian":
-            # Fill exterior with low-radiance neutral surround so the canonical silhouette edge matches real contrast
-            fg_med = float(np.median(lin_lum[self.fg_mask]))
+            fg_med = float(np.median(align_lin_lum[self.fg_mask]))
             bg_fill = max(0.01, min(0.08, fg_med * 0.25))
-            padded = np.where(self.fg_mask, lin_lum, bg_fill).astype(np.float32)
+            padded = np.where(self.fg_mask, align_lin_lum, bg_fill).astype(np.float32)
             phi_ref = projector.project_frame(padded)
         else:
-            phi_ref = projector.normalize_patch(lin_lum)
+            phi_ref = projector.normalize_patch(align_lin_lum)
 
         self.phi_ref_128 = phi_ref.astype(np.float32)
 
@@ -468,18 +484,40 @@ class KernelTransportMiddleware:
     def __init__(
         self,
         ref_sprite_path: Path,
+        ref_image_path: Path,
         mode: PhotometricMode = "local_gaussian",
         reproj_threshold_px: float = 4.5,
         sigma: float = 11.0,
     ) -> None:
         self.mode: PhotometricMode = mode
         self.reproj_threshold_px = float(reproj_threshold_px)
-        ref_bgra = cv2.imread(str(ref_sprite_path), cv2.IMREAD_UNCHANGED)
-        if ref_bgra is None:
-            raise FileNotFoundError(f"Canonical sprite unreadable: {ref_sprite_path}")
+
+        sp_path = Path(ref_sprite_path)
+        if not sp_path.is_file() or sp_path.suffix.lower() != ".png":
+            raise ValueError(f"--reference-sprite must be a single .png file (got: {sp_path})")
+        ref_sprite_bgra = cv2.imread(str(sp_path), cv2.IMREAD_UNCHANGED)
+        if ref_sprite_bgra is None or ref_sprite_bgra.size == 0:
+            raise FileNotFoundError(f"Canonical reference sprite unreadable: {sp_path}")
+        if ref_sprite_bgra.ndim != 3 or ref_sprite_bgra.shape[2] != 4:
+            raise ValueError(f"Reference sprite must be a 4-channel RGBA .png (got shape {ref_sprite_bgra.shape})")
+        if int((ref_sprite_bgra[:, :, 3] > 8).sum()) < 16:
+            raise ValueError(f"Reference sprite has an empty alpha channel: {sp_path}")
+
+        img_path = Path(ref_image_path)
+        if not img_path.is_file():
+            raise FileNotFoundError(f"--reference-image file not found: {img_path}")
+        ref_align_img = cv2.imread(str(img_path), cv2.IMREAD_UNCHANGED)
+        if ref_align_img is None or ref_align_img.size == 0:
+            raise FileNotFoundError(f"Canonical reference image unreadable: {img_path}")
+        self.ref_align_raw = ref_align_img
 
         self.projector = PhotometricProjector(mode=mode, sigma=sigma)
-        self.aligner = InverseCompositionalAligner(ref_bgra, self.projector, proxy_size=PROXY_SIZE)
+        self.aligner = InverseCompositionalAligner(
+            ref_align_bgra=ref_align_img,
+            ref_sprite_bgra=ref_sprite_bgra,
+            projector=self.projector,
+            proxy_size=PROXY_SIZE,
+        )
         self.controller = GeodesicKalmanController(reproj_threshold_px=reproj_threshold_px, max_fail_frames=2)
         self.radiance = ParallelRadianceEstimator(self.aligner)
 
@@ -566,10 +604,11 @@ class KernelTransportMiddleware:
             return T_center
 
         tmpl_scaled = cv2.resize(self.aligner.phi_ref_128, (bw, bh), interpolation=cv2.INTER_AREA)
+        fg_mask_u8 = cv2.resize((self.aligner.fg_mask.astype(np.uint8) * 255), (bw, bh), interpolation=cv2.INTER_NEAREST)
         patch_win = phi_frame[sy0:sy1, sx0:sx1]
-        res = cv2.matchTemplate(patch_win, tmpl_scaled, cv2.TM_CCOEFF_NORMED)
+        res = cv2.matchTemplate(patch_win, tmpl_scaled, cv2.TM_CCOEFF_NORMED, mask=fg_mask_u8)
         _, max_val, _, max_loc = cv2.minMaxLoc(res)
-        if max_val < 0.15:
+        if not np.isfinite(max_val) or max_val < 0.15:
             return T_center
 
         nx = float(sx0 + max_loc[0])
@@ -584,9 +623,60 @@ class KernelTransportMiddleware:
         )
         return T_new
 
-    def initialize(self, frame_bgr_0: np.ndarray, init_bbox: Tuple[int, int, int, int]) -> FrameTelemetry:
-        """Initialize middleware state on frame 1 using initial subject ROI bbox."""
+    def _to_flow_u8(self, frame_bgr: np.ndarray, phi_frame: np.ndarray) -> np.ndarray:
+        """Convert photometric quotient field (or contrast-normalized gray) to uint8 for illumination-invariant LK flow."""
+        if self.mode == "local_gaussian":
+            # Map [-3, +3] whitened field linearly to [0, 255] so LK is invariant to exposure/color-temp steps
+            scaled = np.clip((phi_frame + 3.0) * (255.0 / 6.0), 0.0, 255.0)
+            return scaled.astype(np.uint8)
+        g = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        mu, sd = float(g.mean()), max(1.0, float(g.std()))
+        return np.clip((g - mu) / sd * 48.0 + 128.0, 0.0, 255.0).astype(np.uint8)
+
+    def locate_initial_roi(self, frame_bgr_0: np.ndarray) -> Tuple[int, int, int, int]:
+        """Locate canonical subject ROI on frame 0 using explicit --reference-image."""
+        fh, fw = frame_bgr_0.shape[:2]
+        rh, rw = self.ref_align_raw.shape[:2]
+        default_roi = (int(fw * 0.30), int(fh * 0.20), int(fw * 0.40), int(fh * 0.60))
+
+        # If reference image is a cropped subject template, run multi-scale photometric matching
+        if rw < fw * 0.85 and rh < fh * 0.85:
+            lin_f0 = linear_luminance_bgr(srgb_to_linear(frame_bgr_0))
+            phi_f0 = self.projector.project_frame(lin_f0)
+            best_score = -1e9
+            best_box = default_roi
+            for s in (0.75, 0.90, 1.00, 1.15, 1.30):
+                tw = max(24, int(round(rw * s)))
+                th = max(24, int(round(rh * s)))
+                if tw >= fw - 4 or th >= fh - 4:
+                    continue
+                tmpl = cv2.resize(self.aligner.phi_ref_128, (tw, th), interpolation=cv2.INTER_AREA)
+                res = cv2.matchTemplate(phi_f0, tmpl, cv2.TM_CCOEFF_NORMED)
+                _, max_val, _, max_loc = cv2.minMaxLoc(res)
+                if max_val > best_score:
+                    best_score = max_val
+                    best_box = (int(max_loc[0]), int(max_loc[1]), tw, th)
+            if best_score > 0.15:
+                return best_box
+
+        # Full-frame reference image fallback: extract active foreground bbox from ref_align_raw alpha or diff
+        if self.ref_align_raw.ndim == 3 and self.ref_align_raw.shape[2] == 4:
+            ys, xs = np.where(self.ref_align_raw[:, :, 3] > 32)
+            if len(xs) > 32 and len(ys) > 32:
+                x0, x1 = int(xs.min()), int(xs.max())
+                y0, y1 = int(ys.min()), int(ys.max())
+                return (x0, y0, max(32, x1 - x0), max(32, y1 - y0))
+        return default_roi
+
+    def initialize(self, frame_bgr_0: np.ndarray, init_bbox: Optional[Tuple[int, int, int, int]] = None) -> FrameTelemetry:
+        """Initialize middleware state on frame 1 using explicit reference image localization."""
+        if frame_bgr_0 is None or frame_bgr_0.size == 0:
+            raise ValueError("Input video frame 0 is empty.")
+        if float(frame_bgr_0.mean()) < 0.5:
+            raise ValueError("Input video frame 0 appears to be completely black (mean < 0.5).")
         t0 = time.perf_counter()
+        if init_bbox is None:
+            init_bbox = self.locate_initial_roi(frame_bgr_0)
         x, y, bw, bh = init_bbox
         T_0 = np.array(
             [
@@ -608,7 +698,7 @@ class KernelTransportMiddleware:
             T_0_refined = T_0
 
         L_0, d_L = self.radiance.initialize(lin_bgr, T_0_refined)
-        gray_0 = cv2.cvtColor(frame_bgr_0, cv2.COLOR_BGR2GRAY)
+        gray_0 = self._to_flow_u8(frame_bgr_0, phi_0)
         self.T_prev = T_0_refined.copy()
         self.prev_gray = gray_0
         self.pts_prev = self._seed_lk_points(gray_0, T_0_refined)
@@ -642,7 +732,7 @@ class KernelTransportMiddleware:
         T_pred = self.controller.predict(self.T_prev)
         T_cand, _, inl_ratio = self.aligner.align(phi_t, self.T_prev, T_alt_128_to_img=T_pred)
 
-        curr_gray = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
+        curr_gray = self._to_flow_u8(frame_bgr, phi_t)
         reproj_px, next_pts = self._measure_reprojection_px(self.prev_gray, curr_gray, self.T_prev, T_cand)
 
         T_t, clamped, needs_reacq, reason = self.controller.update(

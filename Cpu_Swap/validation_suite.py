@@ -304,16 +304,16 @@ def _run_pipeline_monitored(
     cmd1 = [
         sys.executable,
         str(PROJECT_ROOT / "supervisor.py"),
-        "--video",
+        "--input-video",
         str(video_path),
-        "--sprites",
-        str(sprites_dir),
+        "--reference-image",
+        str(sprites_dir / "sprite_00_front.png"),
+        "--reference-sprite",
+        str(sprites_dir / "sprite_00_front.png"),
         "--run-dir",
         str(run_dir),
         "--threshold",
         str(threshold),
-        "--crossfade",
-        str(crossfade),
     ]
     if not use_gimp:
         cmd1.append("--no-gimp")
@@ -612,10 +612,12 @@ def run_test2_jerky_motion() -> Dict[str, Any]:
             [
                 sys.executable,
                 str(PROJECT_ROOT / "supervisor.py"),
-                "--video",
+                "--input-video",
                 str(in_mp4),
-                "--sprites",
-                str(sprites_dir),
+                "--reference-image",
+                str(sprites_dir / "sprite_00_front.png"),
+                "--reference-sprite",
+                str(sprites_dir / "sprite_00_front.png"),
                 "--run-dir",
                 str(sdir),
                 "--threshold",

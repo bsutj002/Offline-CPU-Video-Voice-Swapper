@@ -148,8 +148,10 @@ def build_ui() -> None:
     ui.dark_mode().enable()
     sample_dir = PROJECT_ROOT / "sample_data"
     default_video = str(sample_dir / "sample_input.mp4") if (sample_dir / "sample_input.mp4").is_file() else ""
-    default_sprites = str(sample_dir / "sprites") if (sample_dir / "sprites").is_dir() else ""
+    default_ref_image = str(sample_dir / "reference_image.png") if (sample_dir / "reference_image.png").is_file() else ""
+    default_sprite = str(sample_dir / "reference_sprite.png") if (sample_dir / "reference_sprite.png").is_file() else ""
     default_wav = str(sample_dir / "target_voice.wav") if (sample_dir / "target_voice.wav").is_file() else ""
+    default_occ = str(sample_dir / "occluder_mask.mp4") if (sample_dir / "occluder_mask.mp4").is_file() else ""
 
     state = {"running": False}
 
@@ -190,14 +192,41 @@ def build_ui() -> None:
                     ).props("outline dense")
 
                 with ui.row().classes("w-full items-center gap-2"):
-                    sprite_input = ui.input("Reference Sprite Folder (PNGs)", value=default_sprites).classes("flex-grow")
+                    ref_image_input = ui.input("Reference Image (canonical subject frame)", value=default_ref_image).classes("flex-grow")
                     ui.button(
                         "Browse",
-                        icon="folder_open",
+                        icon="image",
+                        on_click=lambda: LocalPathPicker(
+                            Path(ref_image_input.value or str(PROJECT_ROOT)),
+                            select_dirs=False,
+                            extensions={".png", ".jpg", ".jpeg", ".webp"},
+                            on_select=lambda p: ref_image_input.set_value(str(p)),
+                        ).open(),
+                    ).props("outline dense")
+
+                with ui.row().classes("w-full items-center gap-2"):
+                    sprite_input = ui.input("Reference Sprite (.png with alpha)", value=default_sprite).classes("flex-grow")
+                    ui.button(
+                        "Browse",
+                        icon="layers",
                         on_click=lambda: LocalPathPicker(
                             Path(sprite_input.value or str(PROJECT_ROOT)),
-                            select_dirs=True,
+                            select_dirs=False,
+                            extensions={".png"},
                             on_select=lambda p: sprite_input.set_value(str(p)),
+                        ).open(),
+                    ).props("outline dense")
+
+                with ui.row().classes("w-full items-center gap-2"):
+                    occ_input = ui.input("Optional Foreground Occluder Mask (.png/.mp4)", value=default_occ).classes("flex-grow")
+                    ui.button(
+                        "Browse",
+                        icon="visibility",
+                        on_click=lambda: LocalPathPicker(
+                            Path(occ_input.value or str(PROJECT_ROOT)),
+                            select_dirs=False,
+                            extensions={".png", ".mp4", ".mov", ".avi"},
+                            on_select=lambda p: occ_input.set_value(str(p)),
                         ).open(),
                     ).props("outline dense")
 
@@ -282,14 +311,19 @@ def build_ui() -> None:
                 return
 
             vid_path = Path(video_input.value.strip())
+            ref_img_path = Path(ref_image_input.value.strip())
             spr_path = Path(sprite_input.value.strip())
+            occ_str = occ_input.value.strip()
             wav_str = voice_input.value.strip()
 
             if not vid_path.is_file():
                 ui.notify("Please select a valid input video file.", type="negative")
                 return
-            if not spr_path.is_dir():
-                ui.notify("Please select a valid reference sprite folder.", type="negative")
+            if not ref_img_path.is_file():
+                ui.notify("Please select a valid reference image file.", type="negative")
+                return
+            if not spr_path.is_file() or spr_path.suffix.lower() != ".png":
+                ui.notify("Reference Sprite must be a single .png file (not a folder).", type="negative")
                 return
 
             state["running"] = True
@@ -336,9 +370,11 @@ def build_ui() -> None:
                 cmd_stage1 = [
                     sys.executable,
                     str(PROJECT_ROOT / "supervisor.py"),
-                    "--video",
+                    "--input-video",
                     str(vid_path),
-                    "--sprites",
+                    "--reference-image",
+                    str(ref_img_path),
+                    "--reference-sprite",
                     str(spr_path),
                     "--run-dir",
                     str(run_dir),
@@ -347,6 +383,8 @@ def build_ui() -> None:
                     "--mode",
                     str(mode_select.value),
                 ]
+                if occ_str and Path(occ_str).is_file():
+                    cmd_stage1.extend(["--occluder-mask", occ_str])
                 if not gimp_switch.value:
                     cmd_stage1.append("--no-gimp")
 
@@ -391,7 +429,7 @@ def build_ui() -> None:
                     str(float(fmt_slider.value)),
                 ]
                 if wav_str and Path(wav_str).is_file():
-                    cmd_stage4.extend(["--target-wav", wav_str])
+                    cmd_stage4.extend(["--target-voice", wav_str])
                 if skip_voice_switch.value:
                     cmd_stage4.append("--skip")
 

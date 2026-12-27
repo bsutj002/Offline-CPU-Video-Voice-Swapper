@@ -273,7 +273,7 @@ def main() -> None:
     parser.add_argument("--run-dir", required=True)
     parser.add_argument("--pitch", type=float, default=0.0, help="Pitch shift in semitones")
     parser.add_argument("--formant", type=float, default=1.0, help="Formant shift ratio (e.g. 1.15)")
-    parser.add_argument("--target-wav", default="", help="Optional reference voice WAV")
+    parser.add_argument("--target-voice", "--target-wav", dest="target_wav", default="", help="Optional target voice reference WAV")
     parser.add_argument("--skip", action="store_true", help="Skip voice DSP step")
     args = parser.parse_args()
 
