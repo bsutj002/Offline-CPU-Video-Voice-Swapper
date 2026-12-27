@@ -18,3 +18,31 @@ Instead of relying on heavy learned models to bridge spatial motion and scene li
   └─ Canonical Pullback Radiance Estimator (Linear EXR Gain Transport)
         │
 [Execution Kernels: OpenCV │ GIMP 3.2 │ Blender CPU │ PyWorld]
+
+Core Stack
+Stage 1 (Tracking & Quotient Projection): OpenCV + NumPy/SciPy inverse-compositional alignment on illumination-whitened frames.
+
+Stage 2 (2D Compositing & Color Transport): Persistent GIMP 3.2 daemon evaluating clamped warps and linear RGB radiance gains.
+
+Stage 3 (3D Scene & EXR Compositing): Blender CPU batch evaluator operating in FULL float32 precision.
+
+Stage 4 (Audio / Voice DSP): PyWorld vocoder synthesis and final audio-video muxing.
+
+Orchestrator: Custom GUI controller managing frame telemetry, worker health, and bounded execution budgets.
+
+Key Design Principles
+Zero ML Overhead: Runs completely on CPU without GPU requirements, model weights, or training data.
+
+Real-Time Geometric–Photometric Management: Continuously balances structural tracking against scene illumination shifts using illumination whitening to stabilize motion estimates while pulling back linear radiance through the active warp so sudden lighting steps and tracking recoveries stay synchronized without destabilizing each other.
+
+Bounded Worst-Case Latency: Replaces unbounded full-frame re-detection with geodesic step clamping and persistent kernel daemons, preventing tail-latency spikes from destabilizing multi-minute renders.
+
+Benchmark Highlights (CPU)
+Validated across four stress suites (quantization precision, jerky motion, sudden illumination steps, and foreground occlusions):
+
+Metric	Result	Notes
+EXR Quantization	512 / 512 levels	Lossless float32 readback in [0, 0.02]
+Middleware Latency	~44.7 ms/f mean (66.5 ms max)	Eliminated 760 ms/f jitter spikes
+Illumination Step Error	2.36 / 255 (0.75 transition step)	Linear pullback radiance transport across 25.45 step
+Occlusion Spike Recovery	5.03 px max reproj (0 resets)	Down from 668.52 px via Huber M-estimator gating
+Blender CPU / Voice DSP	~11 ms/f / ~5–10 ms/f	Steady-state batch evaluation
