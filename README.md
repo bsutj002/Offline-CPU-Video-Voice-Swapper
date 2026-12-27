@@ -15,8 +15,7 @@ Stage 4 (Audio / Voice DSP): PyWorld vocoder synthesis and final audio-video mux
 
 Orchestrator: Custom GUI controller managing frame telemetry, worker health, and bounded execution budgets.
 
-
-Key Design Principles
+### Key Design Principles
 
 Analytical Transport Over Learned Latent Spaces: Runs completely on CPU without GPU requirements, model weights, or training data. Replaces black-box neural trackers and relighting networks with explicit projective-radiometric operators—using local log-luminance whitening ($\Psi$) for illumination-invariant feature alignment on $\mathfrak{g}$, paired with inverse-warp radiance pullback ($T_t^* I_t^{\text{lin}}$) in linear EXR space. Because the physics are solved analytically in closed form on low-DOF proxy ROIs, the pipeline runs deterministically on CPU with zero GPU requirements, model weights, or training data.
 
