@@ -1,0 +1,3685 @@
+{
+  "version": 1,
+  "input_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\sample_data\\sample_input.mp4",
+  "sprite_dir": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\sample_data\\sprites",
+  "occluder_mask_path": "",
+  "width": 640,
+  "height": 360,
+  "fps": 24.0,
+  "frame_count": 48,
+  "reprojection_threshold": 4.5,
+  "crossfade_frames": 3,
+  "use_gimp_prep": true,
+  "supervisor_elapsed_sec": 19.6924,
+  "supervisor_ms_per_frame": 410.259,
+  "reset_count": 2,
+  "reset_events": [
+    {
+      "frame": 1,
+      "reason": "INITIAL_KEYFRAME",
+      "sprite": "sprite_02_angled.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "reprojection_error": 0.0
+    },
+    {
+      "frame": 25,
+      "reason": "scale=1.73",
+      "sprite": "sprite_01_front.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "reprojection_error": 2.05
+    }
+  ],
+  "frames": [
+    {
+      "frame": 1,
+      "state": "KEYFRAME_INIT",
+      "is_reset": true,
+      "reset_reason": "INITIAL_KEYFRAME",
+      "reprojection_error": 0.0,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0,
+      "condition_number": 1.0,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          145.0,
+          105.0
+        ],
+        [
+          373.0,
+          105.0
+        ],
+        [
+          373.0,
+          262.0
+        ],
+        [
+          145.0,
+          262.0
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          145.0,
+          105.0
+        ],
+        [
+          373.0,
+          105.0
+        ],
+        [
+          373.0,
+          262.0
+        ],
+        [
+          145.0,
+          262.0
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7916666666666666,
+          0.0,
+          145.0
+        ],
+        [
+          0.0,
+          0.7008928571428571,
+          105.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11469512640261183,
+        "contrast": 0.038613908088743154,
+        "gain_rgb": [
+          1.1719837188720703,
+          0.9140082001686096,
+          0.9140082001686096
+        ],
+        "gimp_cr": -0.9127120971679688,
+        "gimp_mg": -17.972780227661133,
+        "gimp_yb": -33.339500427246094
+      }
+    },
+    {
+      "frame": 2,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.225,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.997,
+      "condition_number": 1.1163,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          149.17654418945312,
+          107.7425765991211
+        ],
+        [
+          376.62933349609375,
+          105.6740951538086
+        ],
+        [
+          377.26934814453125,
+          262.5895690917969
+        ],
+        [
+          150.7905731201172,
+          264.00390625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          149.17654418945312,
+          107.7425765991211
+        ],
+        [
+          376.62933349609375,
+          105.6740951538086
+        ],
+        [
+          377.26934814453125,
+          262.5895690917969
+        ],
+        [
+          150.7905731201172,
+          264.00390625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.784567799318715,
+          0.010111068781269932,
+          149.21498320515246
+        ],
+        [
+          -0.008699852383852267,
+          0.7028587983390471,
+          107.77033510929783
+        ],
+        [
+          -1.4343810104213818e-05,
+          1.9256636721377205e-05,
+          1.0002576338349014
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11496,
+        "contrast": 0.03747,
+        "gain_rgb": [
+          1.17048,
+          0.91476,
+          0.91476
+        ]
+      }
+    },
+    {
+      "frame": 3,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2392,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9968,
+      "condition_number": 1.1202,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          152.97360229492188,
+          110.17731475830078
+        ],
+        [
+          380.8266906738281,
+          106.57091522216797
+        ],
+        [
+          383.0239562988281,
+          263.4602966308594
+        ],
+        [
+          155.82301330566406,
+          266.2597961425781
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          152.97360229492188,
+          110.17731475830078
+        ],
+        [
+          380.8266906738281,
+          106.57091522216797
+        ],
+        [
+          383.0239562988281,
+          263.4602966308594
+        ],
+        [
+          155.82301330566406,
+          266.2597961425781
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7833761344497195,
+          0.014731799603597034,
+          152.7691502253976
+        ],
+        [
+          -0.014386861999651415,
+          0.699331242582186,
+          110.03005359701919
+        ],
+        [
+          -1.765363477969427e-05,
+          1.3016311089759544e-05,
+          0.9986634129121552
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11537,
+        "contrast": 0.03564,
+        "gain_rgb": [
+          1.16826,
+          0.91587,
+          0.91587
+        ]
+      }
+    },
+    {
+      "frame": 4,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.5388,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9939,
+      "condition_number": 1.1117,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          156.92266845703125,
+          112.44163513183594
+        ],
+        [
+          385.4547119140625,
+          107.0801773071289
+        ],
+        [
+          388.73956298828125,
+          264.56414794921875
+        ],
+        [
+          161.16453552246094,
+          268.172119140625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          156.92266845703125,
+          112.44163513183594
+        ],
+        [
+          385.4547119140625,
+          107.0801773071289
+        ],
+        [
+          388.73956298828125,
+          264.56414794921875
+        ],
+        [
+          161.16453552246094,
+          268.172119140625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7754426865300009,
+          0.0219834648804809,
+          156.25705528642578
+        ],
+        [
+          -0.02262242157002054,
+          0.6974795898775772,
+          111.96468213738993
+        ],
+        [
+          -3.815093779871915e-05,
+          1.9401970735357257e-05,
+          0.995758240588417
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11578,
+        "contrast": 0.03383,
+        "gain_rgb": [
+          1.16604,
+          0.91698,
+          0.91698
+        ]
+      }
+    },
+    {
+      "frame": 5,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.5307,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9977,
+      "condition_number": 1.1066,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          160.71029663085938,
+          114.56059265136719
+        ],
+        [
+          389.92755126953125,
+          107.16221618652344
+        ],
+        [
+          394.3261413574219,
+          264.98272705078125
+        ],
+        [
+          166.3844451904297,
+          270.0285339355469
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          160.71029663085938,
+          114.56059265136719
+        ],
+        [
+          389.92755126953125,
+          107.16221618652344
+        ],
+        [
+          394.3261413574219,
+          264.98272705078125
+        ],
+        [
+          166.3844451904297,
+          270.0285339355469
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7716075702657508,
+          0.029531832994257653,
+          159.80774284747986
+        ],
+        [
+          -0.0309904534102099,
+          0.6972039748601054,
+          113.91720347133203
+        ],
+        [
+          -5.081928897629438e-05,
+          2.6102809797366565e-05,
+          0.9943838607580447
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11637,
+        "contrast": 0.03187,
+        "gain_rgb": [
+          1.16278,
+          0.91861,
+          0.91861
+        ]
+      }
+    },
+    {
+      "frame": 6,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.3107,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9954,
+      "condition_number": 1.1008,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          164.64776611328125,
+          116.46857452392578
+        ],
+        [
+          393.9848327636719,
+          106.80549621582031
+        ],
+        [
+          399.9033508300781,
+          264.99072265625
+        ],
+        [
+          171.8966522216797,
+          271.7371520996094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          164.64776611328125,
+          116.46857452392578
+        ],
+        [
+          393.9848327636719,
+          106.80549621582031
+        ],
+        [
+          399.9033508300781,
+          264.99072265625
+        ],
+        [
+          171.8966522216797,
+          271.7371520996094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7655418681784663,
+          0.03691551230533598,
+          163.38608181421006
+        ],
+        [
+          -0.03998175327529432,
+          0.6954433029770419,
+          115.57606953562549
+        ],
+        [
+          -6.260446030779862e-05,
+          2.793782853890321e-05,
+          0.9923369328940121
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11699,
+        "contrast": 0.02978,
+        "gain_rgb": [
+          1.15937,
+          0.92032,
+          0.92032
+        ]
+      }
+    },
+    {
+      "frame": 7,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.4107,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9965,
+      "condition_number": 1.1022,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          168.68057250976562,
+          117.66472625732422
+        ],
+        [
+          397.5806884765625,
+          106.90423583984375
+        ],
+        [
+          404.9852294921875,
+          265.1287841796875
+        ],
+        [
+          176.9103546142578,
+          273.026611328125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          168.68057250976562,
+          117.66472625732422
+        ],
+        [
+          397.5806884765625,
+          106.90423583984375
+        ],
+        [
+          404.9852294921875,
+          265.1287841796875
+        ],
+        [
+          176.9103546142578,
+          273.026611328125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7630898459132917,
+          0.03969131833114089,
+          167.14408648727343
+        ],
+        [
+          -0.04360008696548192,
+          0.692333192143528,
+          116.59291580122085
+        ],
+        [
+          -6.152809395837831e-05,
+          1.8574054881336192e-05,
+          0.990890975349463
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11762,
+        "contrast": 0.0278,
+        "gain_rgb": [
+          1.15595,
+          0.92202,
+          0.92202
+        ]
+      }
+    },
+    {
+      "frame": 8,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2867,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9894,
+      "condition_number": 1.0963,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          172.78549194335938,
+          118.80524444580078
+        ],
+        [
+          402.14630126953125,
+          106.13521575927734
+        ],
+        [
+          410.86090087890625,
+          264.89794921875
+        ],
+        [
+          182.1464385986328,
+          273.71612548828125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          172.78549194335938,
+          118.80524444580078
+        ],
+        [
+          402.14630126953125,
+          106.13521575927734
+        ],
+        [
+          410.86090087890625,
+          264.89794921875
+        ],
+        [
+          182.1464385986328,
+          273.71612548828125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.752234025019302,
+          0.04421190904704469,
+          170.39125036654005
+        ],
+        [
+          -0.05212516832635372,
+          0.6864931957885537,
+          117.15897190525868
+        ],
+        [
+          -8.23632930798503e-05,
+          1.647609596451705e-05,
+          0.9861431278377659
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11822,
+        "contrast": 0.02607,
+        "gain_rgb": [
+          1.15269,
+          0.92366,
+          0.92366
+        ]
+      }
+    },
+    {
+      "frame": 9,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2351,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9967,
+      "condition_number": 1.0909,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          176.6912384033203,
+          119.54985046386719
+        ],
+        [
+          406.4990234375,
+          104.75796508789062
+        ],
+        [
+          416.2823486328125,
+          263.8169860839844
+        ],
+        [
+          187.3282928466797,
+          274.1605529785156
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          176.6912384033203,
+          119.54985046386719
+        ],
+        [
+          406.4990234375,
+          104.75796508789062
+        ],
+        [
+          416.2823486328125,
+          263.8169860839844
+        ],
+        [
+          187.3282928466797,
+          274.1605529785156
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7471423321926666,
+          0.05079246273882148,
+          173.949061016197
+        ],
+        [
+          -0.060464047466846936,
+          0.6854305875131762,
+          117.69446751680375
+        ],
+        [
+          -9.450808041168465e-05,
+          2.1580258839895095e-05,
+          0.9844802866201723
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11896,
+        "contrast": 0.02427,
+        "gain_rgb": [
+          1.14862,
+          0.92569,
+          0.92569
+        ]
+      }
+    },
+    {
+      "frame": 10,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2428,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0001,
+      "condition_number": 1.0857,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          180.51251220703125,
+          119.85845947265625
+        ],
+        [
+          410.9427795410156,
+          103.06954956054688
+        ],
+        [
+          421.783447265625,
+          262.4056396484375
+        ],
+        [
+          192.5637969970703,
+          274.2775573730469
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          180.51251220703125,
+          119.85845947265625
+        ],
+        [
+          410.9427795410156,
+          103.06954956054688
+        ],
+        [
+          421.783447265625,
+          262.4056396484375
+        ],
+        [
+          192.5637969970703,
+          274.2775573730469
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.744654378289745,
+          0.05861994830439991,
+          177.61878945935382
+        ],
+        [
+          -0.06805102989424638,
+          0.6864129282739754,
+          117.93704196610808
+        ],
+        [
+          -0.00010372358427317502,
+          2.9507185794449074e-05,
+          0.9839693032794943
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.11959,
+        "contrast": 0.02259,
+        "gain_rgb": [
+          1.14522,
+          0.92739,
+          0.92739
+        ]
+      }
+    },
+    {
+      "frame": 11,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2497,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9956,
+      "condition_number": 1.0689,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          184.51893615722656,
+          119.74124908447266
+        ],
+        [
+          416.09625244140625,
+          100.79078674316406
+        ],
+        [
+          427.39300537109375,
+          261.0721435546875
+        ],
+        [
+          197.91033935546875,
+          273.6962585449219
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          184.51893615722656,
+          119.74124908447266
+        ],
+        [
+          416.09625244140625,
+          100.79078674316406
+        ],
+        [
+          427.39300537109375,
+          261.0721435546875
+        ],
+        [
+          197.91033935546875,
+          273.6962585449219
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7344026920808501,
+          0.06823380473516713,
+          181.08811915649247
+        ],
+        [
+          -0.07783501190032688,
+          0.6877438476529166,
+          117.51484216265642
+        ],
+        [
+          -0.00013154266468409903,
+          4.831645765863044e-05,
+          0.9814065557485657
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12034,
+        "contrast": 0.0209,
+        "gain_rgb": [
+          1.14148,
+          0.92926,
+          0.92926
+        ]
+      }
+    },
+    {
+      "frame": 12,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2256,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9974,
+      "condition_number": 1.0637,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          188.50799560546875,
+          119.14739990234375
+        ],
+        [
+          419.9136657714844,
+          98.63245391845703
+        ],
+        [
+          432.5545959472656,
+          259.1832275390625
+        ],
+        [
+          203.1984405517578,
+          273.05938720703125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          188.50799560546875,
+          119.14739990234375
+        ],
+        [
+          419.9136657714844,
+          98.63245391845703
+        ],
+        [
+          432.5545959472656,
+          259.1832275390625
+        ],
+        [
+          203.1984405517578,
+          273.05938720703125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7298363978047913,
+          0.07420573187325119,
+          184.76837145217462
+        ],
+        [
+          -0.08337600065377106,
+          0.6868125186979556,
+          116.78373060102552
+        ],
+        [
+          -0.00013744663661344487,
+          4.884099798123997e-05,
+          0.9801618454524308
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12107,
+        "contrast": 0.0192,
+        "gain_rgb": [
+          1.13785,
+          0.93107,
+          0.93107
+        ]
+      }
+    },
+    {
+      "frame": 13,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2274,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9923,
+      "condition_number": 1.06,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          192.53555297851562,
+          118.48445892333984
+        ],
+        [
+          424.70245361328125,
+          95.89889526367188
+        ],
+        [
+          438.44244384765625,
+          256.8392333984375
+        ],
+        [
+          208.259033203125,
+          271.92059326171875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          192.53555297851562,
+          118.48445892333984
+        ],
+        [
+          424.70245361328125,
+          95.89889526367188
+        ],
+        [
+          438.44244384765625,
+          256.8392333984375
+        ],
+        [
+          208.259033203125,
+          271.92059326171875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7214359005196453,
+          0.07882170530554651,
+          187.97437508615945
+        ],
+        [
+          -0.09137727277560322,
+          0.6821913425868943,
+          115.67753617692287
+        ],
+        [
+          -0.00015446504327597415,
+          4.941196378363477e-05,
+          0.976309795968861
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.1218,
+        "contrast": 0.01786,
+        "gain_rgb": [
+          1.13417,
+          0.93291,
+          0.93291
+        ]
+      }
+    },
+    {
+      "frame": 14,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1881,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9994,
+      "condition_number": 1.0527,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          196.39646911621094,
+          117.55297088623047
+        ],
+        [
+          429.0334167480469,
+          92.51927185058594
+        ],
+        [
+          443.7973327636719,
+          253.83827209472656
+        ],
+        [
+          213.5403289794922,
+          270.7635192871094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          196.39646911621094,
+          117.55297088623047
+        ],
+        [
+          429.0334167480469,
+          92.51927185058594
+        ],
+        [
+          443.7973327636719,
+          253.83827209472656
+        ],
+        [
+          213.5403289794922,
+          270.7635192871094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7170211487360636,
+          0.08718918417051813,
+          191.59397950330688
+        ],
+        [
+          -0.10010651973654228,
+          0.6831322038184681,
+          114.67842886294387
+        ],
+        [
+          -0.00016547347081891854,
+          5.865667111570332e-05,
+          0.9755468457177895
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12251,
+        "contrast": 0.01633,
+        "gain_rgb": [
+          1.13068,
+          0.93466,
+          0.93466
+        ]
+      }
+    },
+    {
+      "frame": 15,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.3149,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9905,
+      "condition_number": 1.0405,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          200.5484161376953,
+          116.2751235961914
+        ],
+        [
+          433.4811096191406,
+          89.14988708496094
+        ],
+        [
+          449.4260559082031,
+          251.36827087402344
+        ],
+        [
+          218.98814392089844,
+          269.1667175292969
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          200.5484161376953,
+          116.2751235961914
+        ],
+        [
+          433.4811096191406,
+          89.14988708496094
+        ],
+        [
+          449.4260559082031,
+          251.36827087402344
+        ],
+        [
+          218.98814392089844,
+          269.1667175292969
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7036717451305711,
+          0.09388163110638068,
+          194.73423626824075
+        ],
+        [
+          -0.10825143163605108,
+          0.6799073329475331,
+          112.90413226037862
+        ],
+        [
+          -0.00018841474668958947,
+          6.36926242404425e-05,
+          0.971008502842651
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12326,
+        "contrast": 0.01472,
+        "gain_rgb": [
+          1.12717,
+          0.93642,
+          0.93642
+        ]
+      }
+    },
+    {
+      "frame": 16,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2363,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9939,
+      "condition_number": 1.0334,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          204.54168701171875,
+          114.8907470703125
+        ],
+        [
+          438.20867919921875,
+          85.88027954101562
+        ],
+        [
+          455.1365966796875,
+          248.6331329345703
+        ],
+        [
+          224.16357421875,
+          267.3436584472656
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          204.54168701171875,
+          114.8907470703125
+        ],
+        [
+          438.20867919921875,
+          85.88027954101562
+        ],
+        [
+          455.1365966796875,
+          248.6331329345703
+        ],
+        [
+          224.16357421875,
+          267.3436584472656
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.694751701124884,
+          0.10043203642966413,
+          197.95248404071492
+        ],
+        [
+          -0.11521316995779894,
+          0.6773401480145065,
+          111.18958746206415
+        ],
+        [
+          -0.00020641988338292283,
+          6.984285052550253e-05,
+          0.967785407149754
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12409,
+        "contrast": 0.01321,
+        "gain_rgb": [
+          1.12321,
+          0.9384,
+          0.9384
+        ]
+      }
+    },
+    {
+      "frame": 17,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.206,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0003,
+      "condition_number": 1.0311,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          208.53396606445312,
+          113.52017974853516
+        ],
+        [
+          442.2896423339844,
+          82.42085266113281
+        ],
+        [
+          460.2263488769531,
+          245.22280883789062
+        ],
+        [
+          229.3052215576172,
+          265.77734375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          208.53396606445312,
+          113.52017974853516
+        ],
+        [
+          442.2896423339844,
+          82.42085266113281
+        ],
+        [
+          460.2263488769531,
+          245.22280883789062
+        ],
+        [
+          229.3052215576172,
+          265.77734375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6923588135363931,
+          0.10670553371605697,
+          201.7883424510978
+        ],
+        [
+          -0.12182829714668154,
+          0.6774082296934871,
+          109.8480292881033
+        ],
+        [
+          -0.00021035454573614795,
+          7.403369273699693e-05,
+          0.9676520321940502
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12484,
+        "contrast": 0.01181,
+        "gain_rgb": [
+          1.1197,
+          0.94015,
+          0.94015
+        ]
+      }
+    },
+    {
+      "frame": 18,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.3199,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9893,
+      "condition_number": 1.0244,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          212.53277587890625,
+          112.01348114013672
+        ],
+        [
+          447.12945556640625,
+          79.1537094116211
+        ],
+        [
+          466.31097412109375,
+          242.86093139648438
+        ],
+        [
+          234.5733642578125,
+          263.8367614746094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          212.53277587890625,
+          112.01348114013672
+        ],
+        [
+          447.12945556640625,
+          79.1537094116211
+        ],
+        [
+          466.31097412109375,
+          242.86093139648438
+        ],
+        [
+          234.5733642578125,
+          263.8367614746094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6787779982421053,
+          0.11296229541750531,
+          204.488550577196
+        ],
+        [
+          -0.1283591006689134,
+          0.6727014844298529,
+          107.77382441698539
+        ],
+        [
+          -0.00023474809365911785,
+          7.7975748813364e-05,
+          0.9621505136599507
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12556,
+        "contrast": 0.0105,
+        "gain_rgb": [
+          1.11637,
+          0.94181,
+          0.94181
+        ]
+      }
+    },
+    {
+      "frame": 19,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2939,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9918,
+      "condition_number": 1.0214,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          216.52169799804688,
+          110.61796569824219
+        ],
+        [
+          451.751953125,
+          75.92060089111328
+        ],
+        [
+          472.0633239746094,
+          240.5441131591797
+        ],
+        [
+          239.9890899658203,
+          262.0357666015625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          216.52169799804688,
+          110.61796569824219
+        ],
+        [
+          451.751953125,
+          75.92060089111328
+        ],
+        [
+          472.0633239746094,
+          240.5441131591797
+        ],
+        [
+          239.9890899658203,
+          262.0357666015625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6658643654778059,
+          0.12127918264143843,
+          207.40951221888545
+        ],
+        [
+          -0.13499119332765375,
+          0.6703693089280599,
+          105.96265124112287
+        ],
+        [
+          -0.0002579601430943319,
+          8.71832529739995e-05,
+          0.9579154455966225
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12638,
+        "contrast": 0.00891,
+        "gain_rgb": [
+          1.11257,
+          0.94371,
+          0.94371
+        ]
+      }
+    },
+    {
+      "frame": 20,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2207,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9977,
+      "condition_number": 1.0262,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          220.477783203125,
+          109.45242309570312
+        ],
+        [
+          456.6832275390625,
+          72.580810546875
+        ],
+        [
+          477.6198425292969,
+          237.84271240234375
+        ],
+        [
+          245.2506866455078,
+          260.4092712402344
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          220.477783203125,
+          109.45242309570312
+        ],
+        [
+          456.6832275390625,
+          72.580810546875
+        ],
+        [
+          477.6198425292969,
+          237.84271240234375
+        ],
+        [
+          245.2506866455078,
+          260.4092712402344
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.65790855657128,
+          0.13087895398334082,
+          210.80454395600296
+        ],
+        [
+          -0.14247677796168853,
+          0.6710384140349238,
+          104.6502822974552
+        ],
+        [
+          -0.00027648406119593045,
+          0.00010249847393501715,
+          0.9561258342215531
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12716,
+        "contrast": 0.00754,
+        "gain_rgb": [
+          1.10912,
+          0.94544,
+          0.94544
+        ]
+      }
+    },
+    {
+      "frame": 21,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2371,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0009,
+      "condition_number": 1.0246,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          224.28221130371094,
+          108.62023162841797
+        ],
+        [
+          460.3026123046875,
+          69.89007568359375
+        ],
+        [
+          482.8221740722656,
+          234.86029052734375
+        ],
+        [
+          250.4796600341797,
+          259.350830078125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          224.28221130371094,
+          108.62023162841797
+        ],
+        [
+          460.3026123046875,
+          69.89007568359375
+        ],
+        [
+          482.8221740722656,
+          234.86029052734375
+        ],
+        [
+          250.4796600341797,
+          259.350830078125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6572732695850179,
+          0.13736699470247035,
+          214.50967627810303
+        ],
+        [
+          -0.14783226831033014,
+          0.6699975058745649,
+          103.88734917007038
+        ],
+        [
+          -0.00027489231822040385,
+          0.00010184481423596149,
+          0.9564273282210984
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12789,
+        "contrast": 0.0061,
+        "gain_rgb": [
+          1.10598,
+          0.94701,
+          0.94701
+        ]
+      }
+    },
+    {
+      "frame": 22,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2721,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9835,
+      "condition_number": 1.0483,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          228.54623413085938,
+          108.12317657470703
+        ],
+        [
+          465.5420227050781,
+          66.6800537109375
+        ],
+        [
+          488.9111328125,
+          233.18115234375
+        ],
+        [
+          255.78663635253906,
+          258.2613220214844
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          228.54623413085938,
+          108.12317657470703
+        ],
+        [
+          465.5420227050781,
+          66.6800537109375
+        ],
+        [
+          488.9111328125,
+          233.18115234375
+        ],
+        [
+          255.78663635253906,
+          258.2613220214844
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.635679455799875,
+          0.1435342849448505,
+          216.7131444963428
+        ],
+        [
+          -0.157162760686894,
+          0.6640510317623234,
+          102.52502647181325
+        ],
+        [
+          -0.00031064110510954326,
+          0.00011033301468796101,
+          0.9482243839502731
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12865,
+        "contrast": 0.00459,
+        "gain_rgb": [
+          1.10259,
+          0.94871,
+          0.94871
+        ]
+      }
+    },
+    {
+      "frame": 23,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2637,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9889,
+      "condition_number": 1.0561,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          232.63368225097656,
+          107.96476745605469
+        ],
+        [
+          469.86566162109375,
+          64.62626647949219
+        ],
+        [
+          494.7762145996094,
+          231.32518005371094
+        ],
+        [
+          260.9030456542969,
+          257.533935546875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          232.63368225097656,
+          107.96476745605469
+        ],
+        [
+          469.86566162109375,
+          64.62626647949219
+        ],
+        [
+          494.7762145996094,
+          231.32518005371094
+        ],
+        [
+          260.9030456542969,
+          257.533935546875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6248244905284258,
+          0.14637672098778332,
+          219.41817610362975
+        ],
+        [
+          -0.16285289271291967,
+          0.6567777362173279,
+          101.83145457471556
+        ],
+        [
+          -0.0003237168985315531,
+          0.00010480372818585446,
+          0.9431916144497663
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.12935,
+        "contrast": 0.00317,
+        "gain_rgb": [
+          1.09949,
+          0.95026,
+          0.95026
+        ]
+      }
+    },
+    {
+      "frame": 24,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.3227,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9815,
+      "condition_number": 1.0799,
+      "sprite_name": "sprite_02_angled.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          236.87339782714844,
+          108.3356704711914
+        ],
+        [
+          475.0484924316406,
+          62.00749206542969
+        ],
+        [
+          501.1039733886719,
+          230.01040649414062
+        ],
+        [
+          266.0271301269531,
+          257.27813720703125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          236.87339782714844,
+          108.3356704711914
+        ],
+        [
+          475.0484924316406,
+          62.00749206542969
+        ],
+        [
+          501.1039733886719,
+          230.01040649414062
+        ],
+        [
+          266.0271301269531,
+          257.27813720703125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6040453367256333,
+          0.1496464451687721,
+          221.27322676114204
+        ],
+        [
+          -0.17225987586161773,
+          0.6482749807035317,
+          101.20080284616998
+        ],
+        [
+          -0.0003546724367542532,
+          0.00010550597541798957,
+          0.934141173416036
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.1301,
+        "contrast": 0.0016,
+        "gain_rgb": [
+          1.09584,
+          0.95208,
+          0.95208
+        ]
+      }
+    },
+    {
+      "frame": 25,
+      "state": "KEYFRAME_RESET",
+      "is_reset": true,
+      "reset_reason": "scale=1.73",
+      "reprojection_error": 2.0503,
+      "inlier_ratio": 0.575,
+      "scale_ratio": 1.7302,
+      "condition_number": 1.2491,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 0.3333,
+      "quad_px": [
+        [
+          218.0,
+          87.0
+        ],
+        [
+          431.0,
+          87.0
+        ],
+        [
+          431.0,
+          276.0
+        ],
+        [
+          218.0,
+          276.0
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          236.87339782714844,
+          108.3356704711914
+        ],
+        [
+          475.0484924316406,
+          62.00749206542969
+        ],
+        [
+          501.1039733886719,
+          230.01040649414062
+        ],
+        [
+          266.0271301269531,
+          257.27813720703125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7395833333333334,
+          0.0,
+          218.0
+        ],
+        [
+          0.0,
+          0.84375,
+          87.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.13327,
+        "contrast": 0.01263,
+        "gain_rgb": [
+          1.07188,
+          0.96406,
+          0.96406
+        ]
+      }
+    },
+    {
+      "frame": 26,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1925,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9973,
+      "condition_number": 1.1464,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 0.6667,
+      "quad_px": [
+        [
+          213.66163635253906,
+          88.01410675048828
+        ],
+        [
+          426.44561767578125,
+          85.83564758300781
+        ],
+        [
+          428.5224304199219,
+          275.0469665527344
+        ],
+        [
+          215.90719604492188,
+          276.9392395019531
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          232.7420196533203,
+          109.16671752929688
+        ],
+        [
+          470.2592468261719,
+          60.333072662353516
+        ],
+        [
+          498.14837646484375,
+          228.38714599609375
+        ],
+        [
+          263.5732116699219,
+          257.80584716796875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7357466246750766,
+          0.01079145120859708,
+          213.41245051411295
+        ],
+        [
+          -0.008003135671590987,
+          0.8434304659412303,
+          87.91146058461975
+        ],
+        [
+          -5.217586666619124e-06,
+          3.6048713386288555e-06,
+          0.9988337635038005
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.13602,
+        "contrast": 0.02067,
+        "gain_rgb": [
+          1.05391,
+          0.97304,
+          0.97304
+        ]
+      }
+    },
+    {
+      "frame": 27,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1973,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9965,
+      "condition_number": 1.1516,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0000_sprite_02_angled.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          209.1949462890625,
+          88.52909851074219
+        ],
+        [
+          421.83941650390625,
+          83.88740539550781
+        ],
+        [
+          426.2310791015625,
+          273.2964172363281
+        ],
+        [
+          213.87843322753906,
+          277.2911071777344
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          228.50515747070312,
+          109.4616470336914
+        ],
+        [
+          465.4211730957031,
+          57.818031311035156
+        ],
+        [
+          495.3935546875,
+          225.88514709472656
+        ],
+        [
+          261.1772766113281,
+          257.704345703125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7313798339383276,
+          0.022226341268434344,
+          208.62156615506632
+        ],
+        [
+          -0.0170562628275226,
+          0.8421607544669459,
+          88.28645283283669
+        ],
+        [
+          -1.1723194726253672e-05,
+          6.429947663842276e-06,
+          0.9972591315442568
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.13845,
+        "contrast": 0.02603,
+        "gain_rgb": [
+          1.04043,
+          0.97978,
+          0.97978
+        ]
+      }
+    },
+    {
+      "frame": 28,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2782,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9893,
+      "condition_number": 1.1639,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          205.37606811523438,
+          88.20611572265625
+        ],
+        [
+          417.38311767578125,
+          81.265869140625
+        ],
+        [
+          423.7016296386719,
+          271.2078552246094
+        ],
+        [
+          212.00857543945312,
+          276.62274169921875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          205.37606811523438,
+          88.20611572265625
+        ],
+        [
+          417.38311767578125,
+          81.265869140625
+        ],
+        [
+          423.7016296386719,
+          271.2078552246094
+        ],
+        [
+          212.00857543945312,
+          276.62274169921875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7194523379714096,
+          0.031018201014730604,
+          203.92600472091925
+        ],
+        [
+          -0.026164253436673876,
+          0.8373176094568271,
+          87.5833359371101
+        ],
+        [
+          -2.7518404265151956e-05,
+          7.631091177301285e-06,
+          0.9929394843992032
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.14045,
+        "contrast": 0.02987,
+        "gain_rgb": [
+          1.03032,
+          0.98484,
+          0.98484
+        ]
+      }
+    },
+    {
+      "frame": 29,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2828,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.995,
+      "condition_number": 1.1672,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          201.2818145751953,
+          87.52428436279297
+        ],
+        [
+          412.7676086425781,
+          78.13449096679688
+        ],
+        [
+          421.2510681152344,
+          268.2626037597656
+        ],
+        [
+          209.81417846679688,
+          275.8754577636719
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          201.2818145751953,
+          87.52428436279297
+        ],
+        [
+          412.7676086425781,
+          78.13449096679688
+        ],
+        [
+          421.2510681152344,
+          268.2626037597656
+        ],
+        [
+          209.81417846679688,
+          275.8754577636719
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7145542306321823,
+          0.0383141886515639,
+          199.4919519092984
+        ],
+        [
+          -0.03482008017638663,
+          0.8341151446040437,
+          86.74599359147155
+        ],
+        [
+          -3.207984243553743e-05,
+          2.6784245923520785e-06,
+          0.9911076862932519
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.14228,
+        "contrast": 0.03232,
+        "gain_rgb": [
+          1.02274,
+          0.98863,
+          0.98863
+        ]
+      }
+    },
+    {
+      "frame": 30,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.246,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9939,
+      "condition_number": 1.1711,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          196.99188232421875,
+          86.55860900878906
+        ],
+        [
+          408.2321472167969,
+          74.6702651977539
+        ],
+        [
+          419.0123291015625,
+          264.8334655761719
+        ],
+        [
+          207.7449188232422,
+          274.46337890625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          196.99188232421875,
+          86.55860900878906
+        ],
+        [
+          408.2321472167969,
+          74.6702651977539
+        ],
+        [
+          419.0123291015625,
+          264.8334655761719
+        ],
+        [
+          207.7449188232422,
+          274.46337890625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.7085680046782155,
+          0.04789860826636893,
+          194.7641165767458
+        ],
+        [
+          -0.04385038520817703,
+          0.8299510359490778,
+          85.57973181624763
+        ],
+        [
+          -4.068850632711257e-05,
+          2.1026986718342658e-06,
+          0.988691116841471
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.14413,
+        "contrast": 0.03367,
+        "gain_rgb": [
+          1.01706,
+          0.99147,
+          0.99147
+        ]
+      }
+    },
+    {
+      "frame": 31,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1873,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9971,
+      "condition_number": 1.1758,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          192.8203582763672,
+          85.32933044433594
+        ],
+        [
+          403.5909423828125,
+          70.9059066772461
+        ],
+        [
+          416.5022277832031,
+          261.1087951660156
+        ],
+        [
+          205.75808715820312,
+          273.0086364746094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          192.8203582763672,
+          85.32933044433594
+        ],
+        [
+          403.5909423828125,
+          70.9059066772461
+        ],
+        [
+          416.5022277832031,
+          261.1087951660156
+        ],
+        [
+          205.75808715820312,
+          273.0086364746094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.704554227106972,
+          0.05789510376205171,
+          190.44792168313762
+        ],
+        [
+          -0.052677351238890086,
+          0.8286703366836665,
+          84.27945869946456
+        ],
+        [
+          -4.5302167771286434e-05,
+          4.121507528114545e-06,
+          0.9876961588091868
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.14586,
+        "contrast": 0.03421,
+        "gain_rgb": [
+          1.01279,
+          0.9936,
+          0.9936
+        ]
+      }
+    },
+    {
+      "frame": 32,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2176,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9918,
+      "condition_number": 1.1837,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          188.68702697753906,
+          83.96453094482422
+        ],
+        [
+          399.10809326171875,
+          67.11676025390625
+        ],
+        [
+          414.16827392578125,
+          257.5142822265625
+        ],
+        [
+          203.7837371826172,
+          271.0688171386719
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          188.68702697753906,
+          83.96453094482422
+        ],
+        [
+          399.10809326171875,
+          67.11676025390625
+        ],
+        [
+          414.16827392578125,
+          257.5142822265625
+        ],
+        [
+          203.7837371826172,
+          271.0688171386719
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6957899476289996,
+          0.06760440406506962,
+          185.74845069604376
+        ],
+        [
+          -0.0615333805769188,
+          0.8239517081478124,
+          82.65689460470074
+        ],
+        [
+          -5.878135526198586e-05,
+          6.173182096446578e-06,
+          0.9844262515489518
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.14736,
+        "contrast": 0.03432,
+        "gain_rgb": [
+          1.00959,
+          0.9952,
+          0.9952
+        ]
+      }
+    },
+    {
+      "frame": 33,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2254,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0001,
+      "condition_number": 1.1864,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          184.23782348632812,
+          82.93942260742188
+        ],
+        [
+          394.3620910644531,
+          63.40692138671875
+        ],
+        [
+          411.79473876953125,
+          253.74862670898438
+        ],
+        [
+          201.82711791992188,
+          269.8729553222656
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          184.23782348632812,
+          82.93942260742188
+        ],
+        [
+          394.3620910644531,
+          63.40692138671875
+        ],
+        [
+          411.79473876953125,
+          253.74862670898438
+        ],
+        [
+          201.82711791992188,
+          269.8729553222656
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6943321719221711,
+          0.07926493329843598,
+          181.36335259470872
+        ],
+        [
+          -0.07060301878759268,
+          0.8241339221722939,
+          81.64541653107246
+        ],
+        [
+          -6.056065536539962e-05,
+          9.743237330000866e-06,
+          0.9843981109249327
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.14873,
+        "contrast": 0.03402,
+        "gain_rgb": [
+          1.0072,
+          0.9964,
+          0.9964
+        ]
+      }
+    },
+    {
+      "frame": 34,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2616,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0027,
+      "condition_number": 1.1822,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          179.85227966308594,
+          81.82019805908203
+        ],
+        [
+          389.5150451660156,
+          60.2685546875
+        ],
+        [
+          409.4452209472656,
+          250.36822509765625
+        ],
+        [
+          199.61363220214844,
+          268.9831237792969
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          179.85227966308594,
+          81.82019805908203
+        ],
+        [
+          389.5150451660156,
+          60.2685546875
+        ],
+        [
+          409.4452209472656,
+          250.36822509765625
+        ],
+        [
+          199.61363220214844,
+          268.9831237792969
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6969576167414562,
+          0.08752071065955709,
+          177.2502900481683
+        ],
+        [
+          -0.07692230757879419,
+          0.8242378115736442,
+          80.63648694526754
+        ],
+        [
+          -5.264488569106744e-05,
+          2.8891942347101544e-06,
+          0.9855327398637259
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15011,
+        "contrast": 0.03336,
+        "gain_rgb": [
+          1.0054,
+          0.9973,
+          0.9973
+        ]
+      }
+    },
+    {
+      "frame": 35,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2197,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9928,
+      "condition_number": 1.1876,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          175.86160278320312,
+          81.4709243774414
+        ],
+        [
+          385.00787353515625,
+          57.416194915771484
+        ],
+        [
+          407.0145568847656,
+          247.5192108154297
+        ],
+        [
+          197.57669067382812,
+          268.0294494628906
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          175.86160278320312,
+          81.4709243774414
+        ],
+        [
+          385.00787353515625,
+          57.416194915771484
+        ],
+        [
+          407.0145568847656,
+          247.5192108154297
+        ],
+        [
+          197.57669067382812,
+          268.0294494628906
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6893655573329585,
+          0.09577062279526231,
+          172.8546512330351
+        ],
+        [
+          -0.08573697625597611,
+          0.8192694492914513,
+          80.07790924435945
+        ],
+        [
+          -6.342693802911719e-05,
+          2.4592974953370325e-06,
+          0.9829016814092192
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15147,
+        "contrast": 0.03241,
+        "gain_rgb": [
+          1.00405,
+          0.99798,
+          0.99798
+        ]
+      }
+    },
+    {
+      "frame": 36,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2393,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9965,
+      "condition_number": 1.1925,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          171.75613403320312,
+          81.71794891357422
+        ],
+        [
+          380.41070556640625,
+          55.14435958862305
+        ],
+        [
+          404.5758056640625,
+          245.25057983398438
+        ],
+        [
+          195.64080810546875,
+          267.889892578125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          171.75613403320312,
+          81.71794891357422
+        ],
+        [
+          380.41070556640625,
+          55.14435958862305
+        ],
+        [
+          404.5758056640625,
+          245.25057983398438
+        ],
+        [
+          195.64080810546875,
+          267.889892578125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6844868083818667,
+          0.1055543508126156,
+          168.59461715032455
+        ],
+        [
+          -0.09443745644553848,
+          0.817043802732988,
+          80.21377829413507
+        ],
+        [
+          -7.01149305613613e-05,
+          4.5446033004665425e-06,
+          0.9815930891421096
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15267,
+        "contrast": 0.03157,
+        "gain_rgb": [
+          1.00304,
+          0.99848,
+          0.99848
+        ]
+      }
+    },
+    {
+      "frame": 37,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.252,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.001,
+      "condition_number": 1.1903,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          167.22975158691406,
+          82.81501770019531
+        ],
+        [
+          375.61279296875,
+          53.684814453125
+        ],
+        [
+          402.32098388671875,
+          243.43772888183594
+        ],
+        [
+          193.56065368652344,
+          268.7527770996094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          167.22975158691406,
+          82.81501770019531
+        ],
+        [
+          375.61279296875,
+          53.684814453125
+        ],
+        [
+          402.32098388671875,
+          243.43772888183594
+        ],
+        [
+          193.56065368652344,
+          268.7527770996094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.684816786823321,
+          0.11605579445980417,
+          164.19814111640085
+        ],
+        [
+          -0.10297448409949632,
+          0.8159174561252205,
+          81.31372128403835
+        ],
+        [
+          -6.820489831229723e-05,
+          3.297019159955778e-06,
+          0.9818716627321759
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15386,
+        "contrast": 0.03037,
+        "gain_rgb": [
+          1.00228,
+          0.99886,
+          0.99886
+        ]
+      }
+    },
+    {
+      "frame": 38,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2488,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9908,
+      "condition_number": 1.1991,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          163.31402587890625,
+          84.70597076416016
+        ],
+        [
+          371.11285400390625,
+          52.84682846069336
+        ],
+        [
+          399.8840637207031,
+          242.541748046875
+        ],
+        [
+          191.7465362548828,
+          269.5867919921875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          163.31402587890625,
+          84.70597076416016
+        ],
+        [
+          371.11285400390625,
+          52.84682846069336
+        ],
+        [
+          399.8840637207031,
+          242.541748046875
+        ],
+        [
+          191.7465362548828,
+          269.5867919921875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6745058488639204,
+          0.12577690650910042,
+          159.84125637845102
+        ],
+        [
+          -0.1127802818399749,
+          0.809982636749232,
+          82.90476027489244
+        ],
+        [
+          -8.53516975205847e-05,
+          8.058786838200079e-06,
+          0.978735701417319
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15495,
+        "contrast": 0.02915,
+        "gain_rgb": [
+          1.00171,
+          0.99915,
+          0.99915
+        ]
+      }
+    },
+    {
+      "frame": 39,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2459,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0009,
+      "condition_number": 1.1947,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          158.84629821777344,
+          87.17640686035156
+        ],
+        [
+          366.2948913574219,
+          52.96574783325195
+        ],
+        [
+          397.55316162109375,
+          242.18470764160156
+        ],
+        [
+          189.53819274902344,
+          271.8306579589844
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          158.84629821777344,
+          87.17640686035156
+        ],
+        [
+          366.2948913574219,
+          52.96574783325195
+        ],
+        [
+          397.55316162109375,
+          242.18470764160156
+        ],
+        [
+          189.53819274902344,
+          271.8306579589844
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6753091923584986,
+          0.13486904962204946,
+          155.50915895815817
+        ],
+        [
+          -0.12061001894570222,
+          0.8080784150796145,
+          85.34496221094359
+        ],
+        [
+          -8.15348352338673e-05,
+          3.853069184204281e-06,
+          0.9789914709295525
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15604,
+        "contrast": 0.02766,
+        "gain_rgb": [
+          1.00128,
+          0.99936,
+          0.99936
+        ]
+      }
+    },
+    {
+      "frame": 40,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2486,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9872,
+      "condition_number": 1.2006,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          155.32876586914062,
+          90.06625366210938
+        ],
+        [
+          361.6269836425781,
+          53.742897033691406
+        ],
+        [
+          395.2477111816406,
+          243.0557403564453
+        ],
+        [
+          187.654052734375,
+          274.09674072265625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          155.32876586914062,
+          90.06625366210938
+        ],
+        [
+          361.6269836425781,
+          53.742897033691406
+        ],
+        [
+          395.2477111816406,
+          243.0557403564453
+        ],
+        [
+          187.654052734375,
+          274.09674072265625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6636820246875127,
+          0.13928445921332697,
+          151.39387550358586
+        ],
+        [
+          -0.12805273100205838,
+          0.7987526831733228,
+          87.78464590470396
+        ],
+        [
+          -9.536123022391133e-05,
+          -7.295583620656838e-06,
+          0.9746674359925057
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15701,
+        "contrast": 0.02631,
+        "gain_rgb": [
+          1.00096,
+          0.99952,
+          0.99952
+        ]
+      }
+    },
+    {
+      "frame": 41,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2295,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9983,
+      "condition_number": 1.2031,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          151.1884002685547,
+          93.82842254638672
+        ],
+        [
+          356.90576171875,
+          55.09215545654297
+        ],
+        [
+          392.7191162109375,
+          244.1363983154297
+        ],
+        [
+          185.69677734375,
+          277.3629455566406
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          151.1884002685547,
+          93.82842254638672
+        ],
+        [
+          356.90576171875,
+          55.09215545654297
+        ],
+        [
+          392.7191162109375,
+          244.1363983154297
+        ],
+        [
+          185.69677734375,
+          277.3629455566406
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6603961007728609,
+          0.14908599806920972,
+          147.28212779252794
+        ],
+        [
+          -0.13649712731682914,
+          0.7967041316789488,
+          91.40417838946075
+        ],
+        [
+          -9.931197534239272e-05,
+          -5.324866338878384e-06,
+          0.9741629740938637
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.1578,
+        "contrast": 0.02501,
+        "gain_rgb": [
+          1.00072,
+          0.99964,
+          0.99964
+        ]
+      }
+    },
+    {
+      "frame": 42,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2573,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0028,
+      "condition_number": 1.2013,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          146.98779296875,
+          97.87943267822266
+        ],
+        [
+          352.0174865722656,
+          57.015838623046875
+        ],
+        [
+          390.160400390625,
+          245.6544647216797
+        ],
+        [
+          183.74664306640625,
+          281.4161071777344
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          146.98779296875,
+          97.87943267822266
+        ],
+        [
+          352.0174865722656,
+          57.015838623046875
+        ],
+        [
+          390.160400390625,
+          245.6544647216797
+        ],
+        [
+          183.74664306640625,
+          281.4161071777344
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6616126273109532,
+          0.15870540091686194,
+          143.33608187507284
+        ],
+        [
+          -0.14364423898133952,
+          0.7969833825167574,
+          95.44776531956803
+        ],
+        [
+          -9.26364894957728e-05,
+          -7.181740879597995e-06,
+          0.9751564407178476
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15859,
+        "contrast": 0.0235,
+        "gain_rgb": [
+          1.00054,
+          0.99973,
+          0.99973
+        ]
+      }
+    },
+    {
+      "frame": 43,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2382,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9887,
+      "condition_number": 1.2061,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          143.35813903808594,
+          102.39070892333984
+        ],
+        [
+          347.4486083984375,
+          59.20957946777344
+        ],
+        [
+          387.85498046875,
+          247.8510284423828
+        ],
+        [
+          181.7556610107422,
+          285.1689453125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          143.35813903808594,
+          102.39070892333984
+        ],
+        [
+          347.4486083984375,
+          59.20957946777344
+        ],
+        [
+          387.85498046875,
+          247.8510284423828
+        ],
+        [
+          181.7556610107422,
+          285.1689453125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.651079500732807,
+          0.16372742231567067,
+          139.2451669497657
+        ],
+        [
+          -0.15197841762161546,
+          0.7882148194472339,
+          99.45310653046214
+        ],
+        [
+          -0.00010717174126492177,
+          -1.5250952463434093e-05,
+          0.971309841081301
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15927,
+        "contrast": 0.02213,
+        "gain_rgb": [
+          1.00041,
+          0.9998,
+          0.9998
+        ]
+      }
+    },
+    {
+      "frame": 44,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2456,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9958,
+      "condition_number": 1.2102,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          139.48748779296875,
+          107.4232406616211
+        ],
+        [
+          342.73638916015625,
+          61.49015808105469
+        ],
+        [
+          385.26397705078125,
+          249.78781127929688
+        ],
+        [
+          179.9343719482422,
+          289.3895263671875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          139.48748779296875,
+          107.4232406616211
+        ],
+        [
+          342.73638916015625,
+          61.49015808105469
+        ],
+        [
+          385.26397705078125,
+          249.78781127929688
+        ],
+        [
+          179.9343719482422,
+          289.3895263671875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6451420448221142,
+          0.1728205342530212,
+          135.3322744494406
+        ],
+        [
+          -0.1618363003611888,
+          0.7843437455126073,
+          104.22320563028876
+        ],
+        [
+          -0.00011542491201689942,
+          -1.3154261960058522e-05,
+          0.9702109128323422
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.15993,
+        "contrast": 0.02052,
+        "gain_rgb": [
+          1.0003,
+          0.99985,
+          0.99985
+        ]
+      }
+    },
+    {
+      "frame": 45,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2444,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.9909,
+      "condition_number": 1.2137,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          135.78472900390625,
+          112.06665802001953
+        ],
+        [
+          338.07916259765625,
+          63.94207000732422
+        ],
+        [
+          382.857177734375,
+          251.9844512939453
+        ],
+        [
+          177.99163818359375,
+          293.1598815917969
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          135.78472900390625,
+          112.06665802001953
+        ],
+        [
+          338.07916259765625,
+          63.94207000732422
+        ],
+        [
+          382.857177734375,
+          251.9844512939453
+        ],
+        [
+          177.99163818359375,
+          293.1598815917969
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6364671305832346,
+          0.17899494554508466,
+          131.3546631048988
+        ],
+        [
+          -0.16978546235099348,
+          0.7766715284343508,
+          108.41041959860733
+        ],
+        [
+          -0.00012727023218796636,
+          -1.8434409918265425e-05,
+          0.9673743676891522
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.16056,
+        "contrast": 0.01901,
+        "gain_rgb": [
+          1.00023,
+          0.99989,
+          0.99989
+        ]
+      }
+    },
+    {
+      "frame": 46,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2747,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.997,
+      "condition_number": 1.2128,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          131.66714477539062,
+          116.46429443359375
+        ],
+        [
+          333.3950500488281,
+          66.18407440185547
+        ],
+        [
+          380.4719543457031,
+          253.80662536621094
+        ],
+        [
+          175.9018096923828,
+          296.9548645019531
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          131.66714477539062,
+          116.46429443359375
+        ],
+        [
+          333.3950500488281,
+          66.18407440185547
+        ],
+        [
+          380.4719543457031,
+          253.80662536621094
+        ],
+        [
+          175.9018096923828,
+          296.9548645019531
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6330460758101029,
+          0.18710802143553626,
+          127.22701454949011
+        ],
+        [
+          -0.17738719692216914,
+          0.7723285468625907,
+          112.53685354425023
+        ],
+        [
+          -0.00013130783241633413,
+          -2.1083697368464714e-05,
+          0.9662776823860101
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.16106,
+        "contrast": 0.01758,
+        "gain_rgb": [
+          1.00017,
+          0.99991,
+          0.99991
+        ]
+      }
+    },
+    {
+      "frame": 47,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2444,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 1.0037,
+      "condition_number": 1.212,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          127.30347442626953,
+          120.44835662841797
+        ],
+        [
+          328.6002502441406,
+          68.01972961425781
+        ],
+        [
+          377.9679260253906,
+          255.04312133789062
+        ],
+        [
+          174.04786682128906,
+          300.4405212402344
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          127.30347442626953,
+          120.44835662841797
+        ],
+        [
+          328.6002502441406,
+          68.01972961425781
+        ],
+        [
+          377.9679260253906,
+          255.04312133789062
+        ],
+        [
+          174.04786682128906,
+          300.4405212402344
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6338546036267451,
+          0.19925049506654652,
+          123.18105847941959
+        ],
+        [
+          -0.18493769306691316,
+          0.7729034948525288,
+          116.54794016564892
+        ],
+        [
+          -0.00012921109560574203,
+          -1.535248801825599e-05,
+          0.9676174747751299
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.16158,
+        "contrast": 0.01621,
+        "gain_rgb": [
+          1.00013,
+          0.99994,
+          0.99994
+        ]
+      }
+    },
+    {
+      "frame": 48,
+      "state": "TRACKING",
+      "is_reset": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2336,
+      "inlier_ratio": 1.0,
+      "scale_ratio": 0.989,
+      "condition_number": 1.2168,
+      "sprite_name": "sprite_01_front.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\keyframes\\kf_0001_sprite_01_front.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          123.9052505493164,
+          123.87580871582031
+        ],
+        [
+          323.8603210449219,
+          69.31343841552734
+        ],
+        [
+          375.4870910644531,
+          256.1492614746094
+        ],
+        [
+          172.22183227539062,
+          303.0278015136719
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          123.9052505493164,
+          123.87580871582031
+        ],
+        [
+          323.8603210449219,
+          69.31343841552734
+        ],
+        [
+          375.4870910644531,
+          256.1492614746094
+        ],
+        [
+          172.22183227539062,
+          303.0278015136719
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.6234172960097949,
+          0.2039296294278551,
+          119.48272366626658
+        ],
+        [
+          -0.19255484153467003,
+          0.7640774431292905,
+          119.45434078842995
+        ],
+        [
+          -0.00014231425584083037,
+          -2.363420579953504e-05,
+          0.964307221108398
+        ]
+      ],
+      "color_match": {
+        "brightness": -0.16214,
+        "contrast": 0.01469,
+        "gain_rgb": [
+          1.0001,
+          0.99995,
+          0.99995
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "test_name": "Test 1: Telemetry and Quantization",
+  "input_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test1_telemetry\\input_test1.mp4",
+  "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test1_telemetry\\output_test1.mp4",
+  "frame_count": 120,
+  "compositor_32bit_float": {
+    "precision_setting": "FULL",
+    "device": "CPU",
+    "verified_exr_readback": true,
+    "unique_float_levels_in_0_to_0.02_ramp": 512,
+    "quantization_note": "8-bit would allow at most ~6 discrete levels in [0, 0.02]; >200 confirms 32-bit float."
+  },
+  "timing": {
+    "stage1_2_supervisor_gimp_sec": 6.626,
+    "stage1_2_ms_per_frame": 55.22,
+    "stage3_blender_sec": 3.006,
+    "stage3_ms_per_frame": 25.05,
+    "stage4_voice_dsp_sec": 1.707,
+    "stage4_ms_per_frame": 14.23,
+    "total_sec": 11.34,
+    "total_ms_per_frame": 94.5
+  },
+  "peak_ram_mb": {
+    "opencv_supervisor_mb": 80.97,
+    "gimp3_mb": 402.99,
+    "blender_mb": 334.52,
+    "voice_dsp_ffmpeg_mb": 104.29
+  },
+  "reset_events": [
+    {
+      "frame": 1,
+      "reason": "INITIAL_KEYFRAME",
+      "sprite": "sprite_00_front.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test1_telemetry\\run\\keyframes\\kf_0000_sprite_00_front.png",
+      "reprojection_error": 0.0
+    }
+  ],
+  "sprite_switching_intervals": [
+    {
+      "sprite": "sprite_00_front.png",
+      "start_frame": 1,
+      "end_frame": 120,
+      "duration_frames": 120
+    }
+  ]
+}

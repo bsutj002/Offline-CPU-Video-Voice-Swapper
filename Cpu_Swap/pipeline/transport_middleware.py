@@ -1,0 +1,696 @@
+"""Deterministic Projective-Radiometric Kernel Transport Middleware.
+
+Sits strictly between the orchestrator/UI layer and the deterministic execution
+kernels (OpenCV, GIMP 3.2, Blender CPU):
+  - Photometric Quotient Projector (mode="local_gaussian" | "patch_zscore")
+  - Inverse-Compositional Lie-Algebra Aligner (xi in aff(2), Huber IRLS)
+  - Geodesic Step Clamper & Damped-Velocity Kalman Predictor
+  - Canonical Pullback & Adaptive Parallel Radiance Transport on L
+"""
+
+from __future__ import annotations
+
+import math
+import time
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any, Dict, List, Literal, Optional, Tuple
+
+import cv2
+import numpy as np
+from scipy.linalg import expm
+
+PhotometricMode = Literal["local_gaussian", "patch_zscore"]
+
+PROXY_SIZE = 128
+
+
+def srgb_to_linear(img_u8: np.ndarray) -> np.ndarray:
+    """Convert uint8 sRGB BGR/BGRA [0..255] to float32 linear radiance [0..1]."""
+    u = img_u8.astype(np.float32) / 255.0
+    low = u <= 0.04045
+    lin = np.empty_like(u, dtype=np.float32)
+    lin[low] = u[low] / 12.92
+    lin[~low] = np.power((u[~low] + 0.055) / 1.055, 2.4)
+    return lin
+
+
+def linear_luminance_bgr(lin_bgr: np.ndarray) -> np.ndarray:
+    """Compute Rec.709 linear luminance from linear BGR float32 array."""
+    return (0.0722 * lin_bgr[:, :, 0] + 0.7152 * lin_bgr[:, :, 1] + 0.2126 * lin_bgr[:, :, 2]).astype(np.float32)
+
+
+def _trimmed_mean_rgb(pixels_bgr: np.ndarray, trim_frac: float = 0.15) -> np.ndarray:
+    """Compute per-channel trimmed mean in RGB order (float32)."""
+    if len(pixels_bgr) == 0:
+        return np.array([0.2, 0.2, 0.2], dtype=np.float32)
+    if len(pixels_bgr) < 10:
+        rgb = pixels_bgr[:, ::-1].mean(axis=0)
+        return np.maximum(rgb, 1e-4).astype(np.float32)
+    lo = int(len(pixels_bgr) * trim_frac)
+    hi = max(lo + 1, int(len(pixels_bgr) * (1.0 - trim_frac)))
+    out = np.empty(3, dtype=np.float32)
+    for c_idx, bgr_c in enumerate((2, 1, 0)):
+        vals = np.sort(pixels_bgr[:, bgr_c])
+        out[c_idx] = float(vals[lo:hi].mean())
+    return np.maximum(out, 1e-4).astype(np.float32)
+
+
+def _hat_aff2(xi: np.ndarray) -> np.ndarray:
+    """Map 6-vector xi = [tx, ty, a11, a12, a21, a22] into 3x3 se/aff(2) Lie algebra."""
+    return np.array(
+        [
+            [xi[2], xi[3], xi[0]],
+            [xi[4], xi[5], xi[1]],
+            [0.0, 0.0, 0.0],
+        ],
+        dtype=np.float64,
+    )
+
+
+def _log_aff2_approx(M_step: np.ndarray) -> np.ndarray:
+    """Extract first-order Lie-algebra parameters from a near-identity 3x3 affine step."""
+    A = M_step[:2, :2] - np.eye(2, dtype=np.float64)
+    return np.array(
+        [M_step[0, 2], M_step[1, 2], A[0, 0], A[0, 1], A[1, 0], A[1, 1]],
+        dtype=np.float64,
+    )
+
+
+@dataclass
+class FrameTelemetry:
+    """Lightweight per-frame telemetry contract returned to the orchestrator."""
+
+    frame: int
+    T_t: List[List[float]]
+    L_bar_t: List[float]
+    reproj_px: float
+    d_L: float
+    stage_ms: float
+    mode: str
+    is_reset: bool
+    reset_reason: str
+    clamped: bool
+    inlier_ratio: float
+    quad_px: List[List[float]]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
+class PhotometricProjector:
+    """Configurable A/B Photometric Quotient Projector."""
+
+    def __init__(self, mode: PhotometricMode = "local_gaussian", sigma: float = 11.0, eps: float = 1e-3) -> None:
+        if mode not in ("local_gaussian", "patch_zscore"):
+            raise ValueError(f"Unsupported photometric mode: {mode}")
+        self.mode: PhotometricMode = mode
+        self.sigma = float(sigma)
+        self.eps = float(eps)
+
+    def project_frame(self, lin_lum: np.ndarray) -> np.ndarray:
+        """Project full frame if local_gaussian; return linear luminance directly for patch_zscore."""
+        if self.mode == "local_gaussian":
+            log_i = np.log(np.maximum(lin_lum, 0.0) + self.eps)
+            mean_i = cv2.GaussianBlur(log_i, (0, 0), sigmaX=self.sigma, sigmaY=self.sigma)
+            diff = log_i - mean_i
+            var_i = cv2.GaussianBlur(diff * diff, (0, 0), sigmaX=self.sigma, sigmaY=self.sigma)
+            return (diff / np.sqrt(var_i + self.eps)).astype(np.float32)
+        return lin_lum
+
+    def normalize_patch(self, patch: np.ndarray) -> np.ndarray:
+        """Normalize warped 128x128 proxy patch according to active mode."""
+        if self.mode == "patch_zscore":
+            mu = float(patch.mean())
+            sd = float(patch.std())
+            return ((patch - mu) / (sd + self.eps)).astype(np.float32)
+        return patch
+
+
+class InverseCompositionalAligner:
+    """Robust Inverse-Compositional Lie-Algebra Aligner on aff(2) with Huber IRLS."""
+
+    def __init__(self, ref_sprite_bgra: np.ndarray, projector: PhotometricProjector, proxy_size: int = PROXY_SIZE) -> None:
+        self.S = int(proxy_size)
+        self.projector = projector
+
+        # Resize canonical sprite to proxy resolution
+        if ref_sprite_bgra.ndim == 2:
+            ref_sprite_bgra = cv2.cvtColor(ref_sprite_bgra, cv2.COLOR_GRAY2BGRA)
+        elif ref_sprite_bgra.shape[2] == 3:
+            a = np.full((ref_sprite_bgra.shape[0], ref_sprite_bgra.shape[1], 1), 255, dtype=np.uint8)
+            ref_sprite_bgra = np.concatenate([ref_sprite_bgra, a], axis=2)
+
+        ref_proxy = cv2.resize(ref_sprite_bgra, (self.S, self.S), interpolation=cv2.INTER_AREA)
+        alpha = ref_proxy[:, :, 3].astype(np.float32) / 255.0
+        lin_bgr = srgb_to_linear(ref_proxy[:, :, :3])
+        lin_lum = linear_luminance_bgr(lin_bgr)
+
+        # Build canonical interior mask (Omega_ref) and background collar (dOmega_ref)
+        fg_bin = (alpha > 0.35).astype(np.uint8)
+        if int(fg_bin.sum()) < 64:
+            fg_bin = np.ones((self.S, self.S), dtype=np.uint8)
+        self.fg_mask = fg_bin.astype(bool)
+
+        dil = cv2.dilate(fg_bin, np.ones((19, 19), np.uint8)) > 0
+        ero = cv2.erode(fg_bin, np.ones((5, 5), np.uint8)) > 0
+        self.collar_mask = dil & (~(fg_bin > 0))
+        if int(self.collar_mask.sum()) < 24:
+            self.collar_mask = ~self.fg_mask
+        self.core_fg_mask = ero if int(ero.sum()) >= 32 else self.fg_mask
+
+        # Reference sprite intrinsic linear RGB mean (for radiance ratio calibration)
+        self.ref_fg_rgb_mean = _trimmed_mean_rgb(lin_bgr[self.core_fg_mask])
+
+        # Compute canonical projected template Phi(I_ref)
+        if projector.mode == "local_gaussian":
+            # Fill exterior with low-radiance neutral surround so the canonical silhouette edge matches real contrast
+            fg_med = float(np.median(lin_lum[self.fg_mask]))
+            bg_fill = max(0.01, min(0.08, fg_med * 0.25))
+            padded = np.where(self.fg_mask, lin_lum, bg_fill).astype(np.float32)
+            phi_ref = projector.project_frame(padded)
+        else:
+            phi_ref = projector.normalize_patch(lin_lum)
+
+        self.phi_ref_128 = phi_ref.astype(np.float32)
+
+        # Precompute gradients & Gauss-Newton steepest descent in normalized coords [-1, 1]^2
+        # Plus coarse 64x64 level for large-displacement capture
+        self.levels = []
+        for lvl_size in (self.S // 2, self.S):
+            if lvl_size == self.S:
+                tmpl = self.phi_ref_128
+                msk = self.fg_mask
+            else:
+                tmpl = cv2.resize(self.phi_ref_128, (lvl_size, lvl_size), interpolation=cv2.INTER_AREA)
+                if projector.mode == "local_gaussian":
+                    tmpl = cv2.GaussianBlur(tmpl, (0, 0), sigmaX=1.6, sigmaY=1.6)
+                msk = cv2.resize(self.fg_mask.astype(np.uint8), (lvl_size, lvl_size), interpolation=cv2.INTER_NEAREST) > 0
+
+            # Keep alignment inside foreground + 1-pixel rim so background clutter stays outside Omega_ref
+            align_msk = cv2.dilate(msk.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+            gx = cv2.Sobel(tmpl, cv2.CV_32F, 1, 0, ksize=3) / 8.0
+            gy = cv2.Sobel(tmpl, cv2.CV_32F, 0, 1, ksize=3) / 8.0
+
+            # Coordinate grid normalized to [-1, 1] with pixel-to-norm scale
+            half = (lvl_size - 1) * 0.5
+            ys, xs = np.mgrid[0:lvl_size, 0:lvl_size].astype(np.float32)
+            xn = (xs - half) / half
+            yn = (ys - half) / half
+
+            # Gradient wrt normalized coordinates: dI/dxn = gx * half
+            gxn = (gx * half)[align_msk]
+            gyn = (gy * half)[align_msk]
+            xv = xn[align_msk]
+            yv = yn[align_msk]
+
+            # Steepest descent SD (N x 6) for xi = [tx, ty, a11, a12, a21, a22]
+            sd = np.stack(
+                [
+                    gxn,
+                    gyn,
+                    gxn * xv,
+                    gxn * yv,
+                    gyn * xv,
+                    gyn * yv,
+                ],
+                axis=1,
+            ).astype(np.float64)
+
+            # Normalization transform N: pixel <-> normalized [-1, 1]
+            N_pix_to_norm = np.array([[1.0 / half, 0.0, -1.0], [0.0, 1.0 / half, -1.0], [0.0, 0.0, 1.0]], dtype=np.float64)
+            N_norm_to_pix = np.array([[half, 0.0, half], [0.0, half, half], [0.0, 0.0, 1.0]], dtype=np.float64)
+
+            self.levels.append(
+                {
+                    "size": lvl_size,
+                    "tmpl_vec": tmpl[align_msk].astype(np.float64),
+                    "align_mask": align_msk,
+                    "sd": sd,
+                    "N_pix_to_norm": N_pix_to_norm,
+                    "N_norm_to_pix": N_norm_to_pix,
+                }
+            )
+
+    def _run_level_irls(
+        self,
+        phi_frame: np.ndarray,
+        T_128_to_img: np.ndarray,
+        lvl: Dict[str, Any],
+        max_iters: int,
+    ) -> Tuple[np.ndarray, float, float]:
+        """Run Huber IRLS inverse-compositional updates at a pyramid level."""
+        sz = lvl["size"]
+        scale_128_to_lvl = np.array(
+            [[self.S / float(sz), 0.0, 0.0], [0.0, self.S / float(sz), 0.0], [0.0, 0.0, 1.0]],
+            dtype=np.float64,
+        )
+        T_lvl = T_128_to_img @ scale_128_to_lvl
+
+        sd = lvl["sd"]
+        tmpl_vec = lvl["tmpl_vec"]
+        mask = lvl["align_mask"]
+        N_n2p = lvl["N_norm_to_pix"]
+        N_p2n = lvl["N_pix_to_norm"]
+
+        huber_inlier_ratio = 1.0
+        rms_err = 0.0
+        reg = 1e-3 * np.eye(6, dtype=np.float64)
+
+        for _ in range(max_iters):
+            warped = cv2.warpAffine(
+                phi_frame,
+                T_lvl[:2, :],
+                (sz, sz),
+                flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                borderMode=cv2.BORDER_REPLICATE,
+            )
+            if self.projector.mode == "patch_zscore":
+                warped = self.projector.normalize_patch(warped)
+
+            err_vec = warped[mask].astype(np.float64) - tmpl_vec
+            abs_e = np.abs(err_vec)
+            mad = float(np.median(abs_e))
+            delta = max(0.18, 1.345 * 1.4826 * mad)
+
+            # Huber weights (rejects foreground occluders and specular spikes)
+            weights = np.where(abs_e <= delta, 1.0, delta / np.maximum(abs_e, 1e-6))
+            huber_inlier_ratio = float(np.mean(abs_e <= delta * 1.5))
+            rms_err = float(np.sqrt(np.mean((weights * err_vec) ** 2)))
+
+            sd_w = sd * weights[:, None]
+            H = sd_w.T @ sd + reg
+            b = sd_w.T @ err_vec
+            try:
+                d_xi = np.linalg.solve(H, b)
+            except np.linalg.LinAlgError:
+                break
+
+            # Clamp single Gauss-Newton step in normalized Lie algebra for stability
+            d_xi[:2] = np.clip(d_xi[:2], -0.25, 0.25)
+            d_xi[2:] = np.clip(d_xi[2:], -0.15, 0.15)
+
+            dM_norm = expm(-_hat_aff2(d_xi))
+            dM_lvl = N_n2p @ dM_norm @ N_p2n
+            T_lvl = T_lvl @ dM_lvl
+
+            if float(np.linalg.norm(d_xi)) < 2e-4:
+                break
+
+        scale_lvl_to_128 = np.array(
+            [[float(sz) / self.S, 0.0, 0.0], [0.0, float(sz) / self.S, 0.0], [0.0, 0.0, 1.0]],
+            dtype=np.float64,
+        )
+        return T_lvl @ scale_lvl_to_128, rms_err, huber_inlier_ratio
+
+    def align(
+        self,
+        phi_frame: np.ndarray,
+        T_init_128_to_img: np.ndarray,
+        T_alt_128_to_img: Optional[np.ndarray] = None,
+    ) -> Tuple[np.ndarray, float, float]:
+        """Coarse-to-fine Huber IRLS alignment; optionally compares T_init vs Kalman T_alt."""
+        candidates = [T_init_128_to_img]
+        if T_alt_128_to_img is not None:
+            candidates.append(T_alt_128_to_img)
+
+        best_T = T_init_128_to_img
+        best_rms = 1e9
+        best_inl = 0.0
+
+        for cand in candidates:
+            phi_coarse = (
+                cv2.GaussianBlur(phi_frame, (0, 0), sigmaX=2.2, sigmaY=2.2)
+                if self.projector.mode == "local_gaussian"
+                else phi_frame
+            )
+            T_coarse, _, _ = self._run_level_irls(phi_coarse, cand, self.levels[0], max_iters=10)
+            T_fine, rms, inl = self._run_level_irls(phi_frame, T_coarse, self.levels[1], max_iters=10)
+            if rms < best_rms:
+                best_T, best_rms, best_inl = T_fine, rms, inl
+        return best_T, best_rms, best_inl
+
+
+class GeodesicKalmanController:
+    """Two-tier Geodesic Step Clamper & Damped-Velocity Kalman Predictor on aff(2)."""
+
+    def __init__(self, reproj_threshold_px: float = 4.5, max_fail_frames: int = 2, search_radius_px: int = 56) -> None:
+        self.reproj_threshold_px = float(reproj_threshold_px)
+        self.max_fail_frames = int(max_fail_frames)
+        self.search_radius_px = int(search_radius_px)
+        self.xi_vel = np.zeros(6, dtype=np.float64)
+        self.consec_fail = 0
+        self.xi_max = np.array([28.0, 28.0, 0.25, 0.25, 0.25, 0.25], dtype=np.float64)
+
+    def predict(self, T_prev: np.ndarray) -> np.ndarray:
+        """Predict next transform using damped constant-velocity Lie-algebra state."""
+        damped = 0.65 * self.xi_vel
+        damped = np.clip(damped, -self.xi_max, self.xi_max)
+        M_pred = expm(_hat_aff2(damped))
+        return M_pred @ T_prev
+
+    def update(
+        self,
+        T_prev: np.ndarray,
+        T_cand: np.ndarray,
+        reproj_px: float,
+        inlier_ratio: float,
+        img_w: int,
+        img_h: int,
+    ) -> Tuple[np.ndarray, bool, bool, str]:
+        """Apply strict two-tier geodesic step clamping & bounded re-acquisition gate.
+
+        Returns (T_t, clamped, needs_bounded_reacq, reason).
+        """
+        A = T_cand[:2, :2]
+        det_a = float(np.linalg.det(A))
+        _, svals, _ = np.linalg.svd(A)
+        cond = float(svals[0] / max(1e-6, svals[1]))
+        cx = float(T_cand[0, 0] * 64.0 + T_cand[0, 1] * 64.0 + T_cand[0, 2])
+        cy = float(T_cand[1, 0] * 64.0 + T_cand[1, 1] * 64.0 + T_cand[1, 2])
+        geom_ok = (
+            det_a > 0.04
+            and det_a < 25.0
+            and cond <= 4.0
+            and 8.0 <= cx <= img_w - 8.0
+            and 8.0 <= cy <= img_h - 8.0
+        )
+
+        if reproj_px <= self.reproj_threshold_px and inlier_ratio >= 0.30 and geom_ok:
+            # Tier 1: Accept Lie-algebra update & update Kalman velocity
+            try:
+                M_step = T_cand @ np.linalg.inv(T_prev)
+                xi_obs = _log_aff2_approx(M_step)
+                self.xi_vel = 0.55 * self.xi_vel + 0.45 * np.clip(xi_obs, -self.xi_max, self.xi_max)
+            except np.linalg.LinAlgError:
+                self.xi_vel *= 0.5
+            self.consec_fail = 0
+            return T_cand, False, False, ""
+
+        # Tier 2: Geodesic step clamping via Kalman prediction
+        self.consec_fail += 1
+        xi_clamped = np.clip(0.5 * self.xi_vel, -self.xi_max, self.xi_max)
+        T_clamped = expm(_hat_aff2(xi_clamped)) @ T_prev
+        self.xi_vel *= 0.4
+        reason = f"reproj={reproj_px:.2f}px,inl={inlier_ratio:.2f}"
+        if not geom_ok:
+            reason += ",geom_clamp"
+        needs_reacq = self.consec_fail >= self.max_fail_frames
+        return T_clamped, True, needs_reacq, reason
+
+
+class ParallelRadianceEstimator:
+    """Canonical Pullback & Adaptive Parallel Transport on Linear Radiance Space L."""
+
+    def __init__(self, aligner: InverseCompositionalAligner, tau_L: float = 0.32, lambda_0: float = 0.28) -> None:
+        self.aligner = aligner
+        self.tau_L = float(tau_L)
+        self.lambda_0 = float(lambda_0)
+        self.ref_collar_rgb: Optional[np.ndarray] = None
+        self.L_hat_prev: Optional[np.ndarray] = None
+        self.L_bar_prev: Optional[np.ndarray] = None
+
+    def initialize(self, lin_bgr_0: np.ndarray, T_0: np.ndarray) -> Tuple[np.ndarray, float]:
+        """Calibrate canonical reference collar against frame 0 linear radiance."""
+        warped_lin = cv2.warpAffine(
+            lin_bgr_0,
+            T_0[:2, :],
+            (self.aligner.S, self.aligner.S),
+            flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+            borderMode=cv2.BORDER_REPLICATE,
+        )
+        subj_rgb_0 = _trimmed_mean_rgb(warped_lin[self.aligner.core_fg_mask])
+        collar_rgb_0 = _trimmed_mean_rgb(warped_lin[self.aligner.collar_mask])
+
+        # Base albedo ratio maps canonical sprite interior radiance to frame 0 subject radiance
+        L_0 = np.clip(subj_rgb_0 / self.aligner.ref_fg_rgb_mean, 0.20, 4.50).astype(np.float32)
+        # Store effective reference collar radiance so subsequent frames only sample background collar!
+        self.ref_collar_rgb = np.maximum(collar_rgb_0 / L_0, 1e-4).astype(np.float32)
+        self.L_hat_prev = L_0.copy()
+        self.L_bar_prev = L_0.copy()
+        return L_0.copy(), 0.0
+
+    def step(self, lin_bgr_t: np.ndarray, T_t: np.ndarray, reproj_px: float, reproj_thresh: float = 4.5) -> Tuple[np.ndarray, float]:
+        """Pull back linear radiance onto Omega_ref collar and transport L_bar_t."""
+        assert self.ref_collar_rgb is not None and self.L_hat_prev is not None and self.L_bar_prev is not None
+        warped_lin = cv2.warpAffine(
+            lin_bgr_t,
+            T_t[:2, :],
+            (self.aligner.S, self.aligner.S),
+            flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+            borderMode=cv2.BORDER_REPLICATE,
+        )
+        collar_rgb_t = _trimmed_mean_rgb(warped_lin[self.aligner.collar_mask])
+        L_hat_t = np.clip(collar_rgb_t / self.ref_collar_rgb, 0.15, 5.00).astype(np.float32)
+
+        log_curr = np.log(np.maximum(L_hat_t, 1e-4))
+        log_prev = np.log(np.maximum(self.L_hat_prev, 1e-4))
+        d_L = float(np.linalg.norm(log_curr - log_prev))
+
+        if reproj_px > reproj_thresh:
+            lam = 0.0  # Freeze gain during bad warp
+        elif d_L > self.tau_L:
+            lam = 1.0  # Instant snap on sudden global illumination jump
+        else:
+            lam = self.lambda_0
+
+        log_bar = (1.0 - lam) * np.log(np.maximum(self.L_bar_prev, 1e-4)) + lam * log_curr
+        L_bar_t = np.clip(np.exp(log_bar), 0.15, 5.00).astype(np.float32)
+
+        self.L_hat_prev = L_hat_t
+        self.L_bar_prev = L_bar_t
+        return L_bar_t, d_L
+
+
+class KernelTransportMiddleware:
+    """Standalone Middleware Layer between Orchestrator and Execution Kernels."""
+
+    def __init__(
+        self,
+        ref_sprite_path: Path,
+        mode: PhotometricMode = "local_gaussian",
+        reproj_threshold_px: float = 4.5,
+        sigma: float = 11.0,
+    ) -> None:
+        self.mode: PhotometricMode = mode
+        self.reproj_threshold_px = float(reproj_threshold_px)
+        ref_bgra = cv2.imread(str(ref_sprite_path), cv2.IMREAD_UNCHANGED)
+        if ref_bgra is None:
+            raise FileNotFoundError(f"Canonical sprite unreadable: {ref_sprite_path}")
+
+        self.projector = PhotometricProjector(mode=mode, sigma=sigma)
+        self.aligner = InverseCompositionalAligner(ref_bgra, self.projector, proxy_size=PROXY_SIZE)
+        self.controller = GeodesicKalmanController(reproj_threshold_px=reproj_threshold_px, max_fail_frames=2)
+        self.radiance = ParallelRadianceEstimator(self.aligner)
+
+        self.T_prev: Optional[np.ndarray] = None
+        self.prev_gray: Optional[np.ndarray] = None
+        self.pts_prev: Optional[np.ndarray] = None
+        self.lk_params = dict(
+            winSize=(21, 21),
+            maxLevel=3,
+            criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 30, 0.01),
+        )
+        self.canonical_corners = np.array(
+            [[0.0, 0.0], [float(PROXY_SIZE), 0.0], [float(PROXY_SIZE), float(PROXY_SIZE)], [0.0, float(PROXY_SIZE)]],
+            dtype=np.float32,
+        )
+
+    def _quad_from_T(self, T_mat: np.ndarray) -> np.ndarray:
+        return cv2.transform(self.canonical_corners.reshape(-1, 1, 2), T_mat[:2, :]).reshape(4, 2)
+
+    def _seed_lk_points(self, gray: np.ndarray, T_mat: np.ndarray) -> Optional[np.ndarray]:
+        h, w = gray.shape[:2]
+        quad = self._quad_from_T(T_mat)
+        mask = np.zeros((h, w), dtype=np.uint8)
+        cv2.fillConvexPoly(mask, np.round(quad).astype(np.int32), 255)
+        pts = cv2.goodFeaturesToTrack(gray, maxCorners=80, qualityLevel=0.01, minDistance=5, mask=mask)
+        return pts
+
+    def _measure_reprojection_px(
+        self,
+        prev_gray: np.ndarray,
+        curr_gray: np.ndarray,
+        T_prev: np.ndarray,
+        T_cand: np.ndarray,
+    ) -> Tuple[float, Optional[np.ndarray]]:
+        """Measure pixel reprojection residual r_t (px) between T_cand and physical LK flow."""
+        if self.pts_prev is None or len(self.pts_prev) < 6:
+            self.pts_prev = self._seed_lk_points(prev_gray, T_prev)
+        if self.pts_prev is None or len(self.pts_prev) < 6:
+            return 0.0, None
+
+        pts_next, st_f, _ = cv2.calcOpticalFlowPyrLK(prev_gray, curr_gray, self.pts_prev, None, **self.lk_params)
+        pts_back, st_b, _ = cv2.calcOpticalFlowPyrLK(curr_gray, prev_gray, pts_next, None, **self.lk_params)
+        if pts_next is None or pts_back is None:
+            return 9.9, None
+
+        fb = np.linalg.norm((self.pts_prev - pts_back).reshape(-1, 2), axis=1)
+        ok = (st_f.reshape(-1) == 1) & (st_b.reshape(-1) == 1) & (fb < 2.5)
+        if int(ok.sum()) < 4:
+            return 9.9, None
+
+        p0 = self.pts_prev.reshape(-1, 2)[ok]
+        p1_flow = pts_next.reshape(-1, 2)[ok]
+        try:
+            M_step = T_cand @ np.linalg.inv(T_prev)
+        except np.linalg.LinAlgError:
+            return 99.0, None
+
+        p1_pred = cv2.transform(p0.reshape(-1, 1, 2), M_step[:2, :]).reshape(-1, 2)
+        errs = np.linalg.norm(p1_flow - p1_pred, axis=1)
+        # Use Huber-trimmed RMS (75th percentile trimmed) so foreground occluder points don't skew physical warp residual
+        sorted_e = np.sort(errs)
+        keep_n = max(4, int(len(sorted_e) * 0.70))
+        reproj_px = float(np.sqrt(np.mean(sorted_e[:keep_n] ** 2)))
+        return reproj_px, p1_flow.reshape(-1, 1, 2).astype(np.float32)
+
+    def _bounded_local_reacquire(
+        self,
+        phi_frame: np.ndarray,
+        T_center: np.ndarray,
+        radius_px: int,
+    ) -> np.ndarray:
+        """Bounded local template search within search_radius_px (hard CPU budget cap)."""
+        fh, fw = phi_frame.shape[:2]
+        quad = self._quad_from_T(T_center)
+        x0, y0 = float(quad[:, 0].min()), float(quad[:, 1].min())
+        x1, y1 = float(quad[:, 0].max()), float(quad[:, 1].max())
+        bw, bh = max(24, int(round(x1 - x0))), max(24, int(round(y1 - y0)))
+
+        sx0 = max(0, int(round(x0)) - radius_px)
+        sy0 = max(0, int(round(y0)) - radius_px)
+        sx1 = min(fw, int(round(x1)) + radius_px)
+        sy1 = min(fh, int(round(y1)) + radius_px)
+        if (sx1 - sx0) <= bw + 4 or (sy1 - sy0) <= bh + 4:
+            return T_center
+
+        tmpl_scaled = cv2.resize(self.aligner.phi_ref_128, (bw, bh), interpolation=cv2.INTER_AREA)
+        patch_win = phi_frame[sy0:sy1, sx0:sx1]
+        res = cv2.matchTemplate(patch_win, tmpl_scaled, cv2.TM_CCOEFF_NORMED)
+        _, max_val, _, max_loc = cv2.minMaxLoc(res)
+        if max_val < 0.15:
+            return T_center
+
+        nx = float(sx0 + max_loc[0])
+        ny = float(sy0 + max_loc[1])
+        T_new = np.array(
+            [
+                [bw / float(PROXY_SIZE), 0.0, nx],
+                [0.0, bh / float(PROXY_SIZE), ny],
+                [0.0, 0.0, 1.0],
+            ],
+            dtype=np.float64,
+        )
+        return T_new
+
+    def initialize(self, frame_bgr_0: np.ndarray, init_bbox: Tuple[int, int, int, int]) -> FrameTelemetry:
+        """Initialize middleware state on frame 1 using initial subject ROI bbox."""
+        t0 = time.perf_counter()
+        x, y, bw, bh = init_bbox
+        T_0 = np.array(
+            [
+                [bw / float(PROXY_SIZE), 0.0, float(x)],
+                [0.0, bh / float(PROXY_SIZE), float(y)],
+                [0.0, 0.0, 1.0],
+            ],
+            dtype=np.float64,
+        )
+
+        lin_bgr = srgb_to_linear(frame_bgr_0)
+        lin_lum = linear_luminance_bgr(lin_bgr)
+        phi_0 = self.projector.project_frame(lin_lum)
+        T_0_refined, _, inl_ratio = self.aligner.align(phi_0, T_0)
+
+        # Keep T_0_refined if sane, else fall back to init_bbox
+        det = float(np.linalg.det(T_0_refined[:2, :2]))
+        if det <= 0.05 or det >= 20.0:
+            T_0_refined = T_0
+
+        L_0, d_L = self.radiance.initialize(lin_bgr, T_0_refined)
+        gray_0 = cv2.cvtColor(frame_bgr_0, cv2.COLOR_BGR2GRAY)
+        self.T_prev = T_0_refined.copy()
+        self.prev_gray = gray_0
+        self.pts_prev = self._seed_lk_points(gray_0, T_0_refined)
+
+        ms = (time.perf_counter() - t0) * 1000.0
+        return FrameTelemetry(
+            frame=1,
+            T_t=T_0_refined.tolist(),
+            L_bar_t=[round(float(v), 6) for v in L_0],
+            reproj_px=0.0,
+            d_L=round(d_L, 6),
+            stage_ms=round(ms, 3),
+            mode=self.mode,
+            is_reset=True,
+            reset_reason="INITIAL_CANONICAL_LOCK",
+            clamped=False,
+            inlier_ratio=round(inl_ratio, 4),
+            quad_px=self._quad_from_T(T_0_refined).tolist(),
+        )
+
+    def step(self, frame_idx: int, frame_bgr: np.ndarray) -> FrameTelemetry:
+        """Process frame t through quotient projection, Lie alignment, clamping, and radiance transport."""
+        assert self.T_prev is not None and self.prev_gray is not None
+        t0 = time.perf_counter()
+        fh, fw = frame_bgr.shape[:2]
+
+        lin_bgr = srgb_to_linear(frame_bgr)
+        lin_lum = linear_luminance_bgr(lin_bgr)
+        phi_t = self.projector.project_frame(lin_lum)
+
+        T_pred = self.controller.predict(self.T_prev)
+        T_cand, _, inl_ratio = self.aligner.align(phi_t, self.T_prev, T_alt_128_to_img=T_pred)
+
+        curr_gray = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
+        reproj_px, next_pts = self._measure_reprojection_px(self.prev_gray, curr_gray, self.T_prev, T_cand)
+
+        T_t, clamped, needs_reacq, reason = self.controller.update(
+            self.T_prev, T_cand, reproj_px, inl_ratio, fw, fh
+        )
+
+        is_reset = False
+        if needs_reacq:
+            T_reacq = self._bounded_local_reacquire(phi_t, T_t, self.controller.search_radius_px)
+            T_aligned, _, inl_reacq = self.aligner.align(phi_t, T_reacq)
+            # Enforce geodesic matrix validity so degenerate IRLS never propagates
+            A_r = T_aligned[:2, :2]
+            det_r = float(np.linalg.det(A_r))
+            _, sv_r, _ = np.linalg.svd(A_r)
+            cond_r = float(sv_r[0] / max(1e-6, sv_r[1]))
+            cx_r = float(T_aligned[0, 0] * 64.0 + T_aligned[0, 1] * 64.0 + T_aligned[0, 2])
+            cy_r = float(T_aligned[1, 0] * 64.0 + T_aligned[1, 1] * 64.0 + T_aligned[1, 2])
+            if 0.12 < det_r < 8.0 and cond_r <= 3.5 and 8.0 <= cx_r <= fw - 8.0 and 8.0 <= cy_r <= fh - 8.0:
+                T_t = T_aligned
+                inl_ratio = inl_reacq
+            else:
+                T_t = T_reacq
+            self.controller.consec_fail = 0
+            self.controller.xi_vel[:] = 0.0
+            is_reset = True
+            reason = f"BOUNDED_REACQ({reason})"
+
+        L_bar_t, d_L = self.radiance.step(lin_bgr, T_t, reproj_px, self.reproj_threshold_px)
+
+        self.T_prev = T_t.copy()
+        self.prev_gray = curr_gray
+        if next_pts is not None and len(next_pts) >= 16 and not is_reset:
+            self.pts_prev = next_pts
+        else:
+            self.pts_prev = self._seed_lk_points(curr_gray, T_t)
+
+        ms = (time.perf_counter() - t0) * 1000.0
+        return FrameTelemetry(
+            frame=int(frame_idx),
+            T_t=T_t.tolist(),
+            L_bar_t=[round(float(v), 6) for v in L_bar_t],
+            reproj_px=round(reproj_px, 4),
+            d_L=round(d_L, 6),
+            stage_ms=round(ms, 3),
+            mode=self.mode,
+            is_reset=is_reset,
+            reset_reason=reason if (clamped or is_reset) else "",
+            clamped=clamped,
+            inlier_ratio=round(inl_ratio, 4),
+            quad_px=self._quad_from_T(T_t).tolist(),
+        )

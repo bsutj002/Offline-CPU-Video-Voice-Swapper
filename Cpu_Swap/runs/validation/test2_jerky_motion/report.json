@@ -1,0 +1,86 @@
+{
+  "test_name": "Test 2: Jerky Movement Tolerance",
+  "input_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test2_jerky_motion\\input_test2.mp4",
+  "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test2_jerky_motion\\output_test2.mp4",
+  "frame_count": 96,
+  "max_synthetic_velocity_px_per_frame": 62.93,
+  "default_threshold_4_5_break_point": {
+    "threshold_px": 4.5,
+    "total_resets": 14,
+    "non_init_resets": 13,
+    "first_slip_frame": 37,
+    "break_point_velocity_px_per_frame": 10.28,
+    "break_point_reproj_error_px": 1.288,
+    "mean_center_drift_px": 20.93,
+    "max_center_drift_px": 50.0
+  },
+  "recommended_stable_threshold_px": 18.0,
+  "threshold_sweep": [
+    {
+      "threshold_px": 2.0,
+      "total_resets": 21,
+      "non_init_resets": 20,
+      "first_slip_frame": 63,
+      "break_point_velocity_px_per_frame": 22.94,
+      "break_point_reproj_error_px": 0.823,
+      "mean_center_drift_px": 34.4,
+      "max_center_drift_px": 55.02
+    },
+    {
+      "threshold_px": 4.5,
+      "total_resets": 14,
+      "non_init_resets": 13,
+      "first_slip_frame": 37,
+      "break_point_velocity_px_per_frame": 10.28,
+      "break_point_reproj_error_px": 1.288,
+      "mean_center_drift_px": 20.93,
+      "max_center_drift_px": 50.0
+    },
+    {
+      "threshold_px": 8.0,
+      "total_resets": 29,
+      "non_init_resets": 28,
+      "first_slip_frame": 42,
+      "break_point_velocity_px_per_frame": 15.4,
+      "break_point_reproj_error_px": 2.384,
+      "mean_center_drift_px": 25.84,
+      "max_center_drift_px": 50.0
+    },
+    {
+      "threshold_px": 12.0,
+      "total_resets": 25,
+      "non_init_resets": 24,
+      "first_slip_frame": 44,
+      "break_point_velocity_px_per_frame": 12.3,
+      "break_point_reproj_error_px": 3.664,
+      "mean_center_drift_px": 27.42,
+      "max_center_drift_px": 59.93
+    },
+    {
+      "threshold_px": 18.0,
+      "total_resets": 18,
+      "non_init_resets": 17,
+      "first_slip_frame": 60,
+      "break_point_velocity_px_per_frame": 6.3,
+      "break_point_reproj_error_px": 5.232,
+      "mean_center_drift_px": 29.51,
+      "max_center_drift_px": 50.0
+    }
+  ],
+  "timing": {
+    "stage1_2_supervisor_gimp_sec": 73.022,
+    "stage1_2_ms_per_frame": 760.65,
+    "stage3_blender_sec": 2.635,
+    "stage3_ms_per_frame": 27.45,
+    "stage4_voice_dsp_sec": 0.61,
+    "stage4_ms_per_frame": 6.36,
+    "total_sec": 76.267,
+    "total_ms_per_frame": 794.45
+  },
+  "peak_ram_mb": {
+    "opencv_supervisor_mb": 85.25,
+    "gimp3_mb": 403.35,
+    "blender_mb": 333.78,
+    "voice_dsp_ffmpeg_mb": 90.57
+  }
+}

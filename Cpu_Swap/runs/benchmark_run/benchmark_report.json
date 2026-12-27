@@ -1,0 +1,18 @@
+{
+  "frame_count": 48,
+  "resolution": "640x360",
+  "reset_count": 2,
+  "use_gimp_prep": true,
+  "skip_voice_swap": false,
+  "template_build_sec": 5.132,
+  "stage1_2_supervisor_gimp_sec": 19.699,
+  "stage1_2_ms_per_frame": 410.39,
+  "stage3_blender_cpu_sec": 6.169,
+  "stage3_ms_per_frame": 128.51,
+  "stage4_voice_mux_sec": 1.089,
+  "stage4_ms_per_frame": 22.69,
+  "total_pipeline_sec": 26.956,
+  "total_ms_per_frame": 561.58,
+  "effective_fps": 1.78,
+  "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\final_swapped.mp4"
+}

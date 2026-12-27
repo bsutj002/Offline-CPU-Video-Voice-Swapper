@@ -1,0 +1,48 @@
+{
+  "test_name": "Test 3: Lighting and Blending",
+  "input_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test3_lighting_blending\\input_test3.mp4",
+  "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test3_lighting_blending\\output_test3.mp4",
+  "frame_count": 96,
+  "mean_roi_luminance_mismatch_luma255": 5.78,
+  "max_roi_luminance_mismatch_luma255": 12.9,
+  "mean_frame_to_frame_luma_step_luma255": 0.9,
+  "transition_boundary_metrics": [
+    {
+      "transition_frame": 49,
+      "max_luminance_step_in_xfade_window_luma255": 25.45,
+      "residual_roi_luminance_mismatch_luma255": 12.38
+    }
+  ],
+  "reset_events": [
+    {
+      "frame": 1,
+      "reason": "INITIAL_KEYFRAME",
+      "sprite": "sprite_00_front.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test3_lighting_blending\\run\\keyframes\\kf_0000_sprite_00_front.png",
+      "reprojection_error": 0.0
+    },
+    {
+      "frame": 49,
+      "reason": "scale=0.51",
+      "sprite": "sprite_30_deg.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test3_lighting_blending\\run\\keyframes\\kf_0001_sprite_30_deg.png",
+      "reprojection_error": 1.792
+    }
+  ],
+  "timing": {
+    "stage1_2_supervisor_gimp_sec": 12.09,
+    "stage1_2_ms_per_frame": 125.94,
+    "stage3_blender_sec": 2.44,
+    "stage3_ms_per_frame": 25.41,
+    "stage4_voice_dsp_sec": 0.57,
+    "stage4_ms_per_frame": 5.93,
+    "total_sec": 15.099,
+    "total_ms_per_frame": 157.28
+  },
+  "peak_ram_mb": {
+    "opencv_supervisor_mb": 84.47,
+    "gimp3_mb": 402.92,
+    "blender_mb": 333.5,
+    "voice_dsp_ffmpeg_mb": 90.45
+  }
+}

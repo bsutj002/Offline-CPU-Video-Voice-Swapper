@@ -1,0 +1,54 @@
+{
+  "test_name": "Test 4: Occlusions and Depth Handling",
+  "input_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test4_occlusions\\input_test4.mp4",
+  "occluder_mask_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test4_occlusions\\occluder_mask.mp4",
+  "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test4_occlusions\\output_test4.mp4",
+  "frame_count": 72,
+  "foreground_occluder_mae_rgb255": 28.921,
+  "alpha_edge_bleed_ring_mae_rgb255": 5.902,
+  "mean_tracking_drift_unoccluded_px": 42.48,
+  "mean_tracking_drift_during_occlusion_px": 36.88,
+  "max_tracking_drift_during_occlusion_px": 60.11,
+  "reset_events": [
+    {
+      "frame": 1,
+      "reason": "INITIAL_KEYFRAME",
+      "sprite": "sprite_00_front.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test4_occlusions\\run\\keyframes\\kf_0000_sprite_00_front.png",
+      "reprojection_error": 0.0
+    },
+    {
+      "frame": 41,
+      "reason": "reproj=668.52>4.50,scale=1.42,cond=5.13",
+      "sprite": "sprite_30_deg.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test4_occlusions\\run\\keyframes\\kf_0001_sprite_30_deg.png",
+      "reprojection_error": 668.519
+    },
+    {
+      "frame": 42,
+      "reason": "scale=0.50",
+      "sprite": "sprite_00_front.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test4_occlusions\\run\\keyframes\\kf_0002_sprite_00_front.png",
+      "reprojection_error": 1.573
+    }
+  ],
+  "timing": {
+    "stage1_2_supervisor_gimp_sec": 16.514,
+    "stage1_2_ms_per_frame": 229.37,
+    "stage3_blender_sec": 2.445,
+    "stage3_ms_per_frame": 33.95,
+    "stage4_voice_dsp_sec": 0.657,
+    "stage4_ms_per_frame": 9.13,
+    "total_sec": 19.616,
+    "total_ms_per_frame": 272.45
+  },
+  "peak_ram_mb": {
+    "opencv_supervisor_mb": 83.82,
+    "gimp3_mb": 403.2,
+    "blender_mb": 372.64,
+    "voice_dsp_ffmpeg_mb": 90.47
+  },
+  "occluder_over_subject_vs_bg_core_rgb_diff": 0.358,
+  "occluder_over_subject_vs_bg_max_rgb_diff": 0.83,
+  "agx_view_transform_note": "Input-vs-output RGB MAE (28.921) reflects Blender default AgX display transform; intra-frame pillar core diff over subject vs background is 0.358/255 across 40 occluded frames."
+}

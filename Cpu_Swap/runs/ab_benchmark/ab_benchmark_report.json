@@ -1,0 +1,285 @@
+{
+  "ab_results": {
+    "local_gaussian": {
+      "test_1": {
+        "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\ab_benchmark\\local_gaussian\\test_1\\output_test1_local_gaussian.mp4",
+        "latency_ms": {
+          "middleware": {
+            "mean": 41.844,
+            "p95": 46.654,
+            "max": 49.608
+          },
+          "opencv_decode": {
+            "mean": 0.727,
+            "p95": 0.941,
+            "max": 1.31
+          },
+          "gimp_init_total_ms": 4297.09,
+          "gimp_amortized_ms_per_frame": 35.809,
+          "blender_cpu": {
+            "mean": 589.068,
+            "p95": 1118.204,
+            "max": 1176.997,
+            "total_ms_per_frame": 10.655
+          },
+          "voice_dsp_ms_per_frame": 10.021,
+          "total_pipeline_sec": 14.106
+        },
+        "non_init_resets": 0,
+        "clamp_count": 0,
+        "max_reproj_px": 3.618
+      },
+      "test_2": {
+        "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\ab_benchmark\\local_gaussian\\test_2\\output_test2_local_gaussian.mp4",
+        "latency_ms": {
+          "middleware": {
+            "mean": 44.239,
+            "p95": 59.882,
+            "max": 61.805
+          },
+          "opencv_decode": {
+            "mean": 0.671,
+            "p95": 0.915,
+            "max": 1.245
+          },
+          "gimp_init_total_ms": 4312.71,
+          "gimp_amortized_ms_per_frame": 44.924,
+          "blender_cpu": {
+            "mean": 469.487,
+            "p95": 890.898,
+            "max": 937.722,
+            "total_ms_per_frame": 10.958
+          },
+          "voice_dsp_ms_per_frame": 5.029,
+          "total_pipeline_sec": 12.361
+        },
+        "non_init_resets": 18,
+        "clamp_count": 37,
+        "max_reproj_px": 63.151,
+        "mean_drift_px": 12.34,
+        "max_drift_px": 57.84
+      },
+      "test_3": {
+        "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\ab_benchmark\\local_gaussian\\test_3\\output_test3_local_gaussian.mp4",
+        "latency_ms": {
+          "middleware": {
+            "mean": 48.018,
+            "p95": 58.016,
+            "max": 66.536
+          },
+          "opencv_decode": {
+            "mean": 0.699,
+            "p95": 1.073,
+            "max": 1.609
+          },
+          "gimp_init_total_ms": 4205.51,
+          "gimp_amortized_ms_per_frame": 43.807,
+          "blender_cpu": {
+            "mean": 467.079,
+            "p95": 886.381,
+            "max": 932.97,
+            "total_ms_per_frame": 10.764
+          },
+          "voice_dsp_ms_per_frame": 5.347,
+          "total_pipeline_sec": 12.531
+        },
+        "non_init_resets": 45,
+        "clamp_count": 91,
+        "max_reproj_px": 39.578,
+        "photometric": {
+          "mean_roi_luminance_mismatch_luma255": 2.32,
+          "max_roi_luminance_mismatch_luma255": 3.68,
+          "frame_49_luminance_mismatch_luma255": 2.36,
+          "frame_49_max_step_luma255": 0.75
+        }
+      },
+      "test_4": {
+        "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\ab_benchmark\\local_gaussian\\test_4\\output_test4_local_gaussian.mp4",
+        "latency_ms": {
+          "middleware": {
+            "mean": 44.884,
+            "p95": 57.161,
+            "max": 60.209
+          },
+          "opencv_decode": {
+            "mean": 0.626,
+            "p95": 0.928,
+            "max": 1.148
+          },
+          "gimp_init_total_ms": 4307.77,
+          "gimp_amortized_ms_per_frame": 59.83,
+          "blender_cpu": {
+            "mean": 388.973,
+            "p95": 738.016,
+            "max": 776.798,
+            "total_ms_per_frame": 12.451
+          },
+          "voice_dsp_ms_per_frame": 7.486,
+          "total_pipeline_sec": 11.191
+        },
+        "non_init_resets": 8,
+        "clamp_count": 18,
+        "max_reproj_px": 13.575,
+        "mean_drift_px": 26.69,
+        "max_drift_px": 108.47,
+        "occlusion": {
+          "occluder_bleed_core_rgb_diff": 0.862,
+          "frame_41_42_max_reproj_px": 5.027,
+          "frame_41_42_resets": 0,
+          "frame_41_42_clamps": 1
+        }
+      }
+    },
+    "patch_zscore": {
+      "test_1": {
+        "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\ab_benchmark\\patch_zscore\\test_1\\output_test1_patch_zscore.mp4",
+        "latency_ms": {
+          "middleware": {
+            "mean": 32.962,
+            "p95": 36.026,
+            "max": 49.752
+          },
+          "opencv_decode": {
+            "mean": 0.713,
+            "p95": 0.932,
+            "max": 1.278
+          },
+          "gimp_init_total_ms": 4286.55,
+          "gimp_amortized_ms_per_frame": 35.721,
+          "blender_cpu": {
+            "mean": 605.258,
+            "p95": 1149.071,
+            "max": 1209.495,
+            "total_ms_per_frame": 10.794
+          },
+          "voice_dsp_ms_per_frame": 9.453,
+          "total_pipeline_sec": 12.795
+        },
+        "non_init_resets": 1,
+        "clamp_count": 2,
+        "max_reproj_px": 11.756
+      },
+      "test_2": {
+        "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\ab_benchmark\\patch_zscore\\test_2\\output_test2_patch_zscore.mp4",
+        "latency_ms": {
+          "middleware": {
+            "mean": 36.681,
+            "p95": 50.318,
+            "max": 51.935
+          },
+          "opencv_decode": {
+            "mean": 0.69,
+            "p95": 0.935,
+            "max": 1.952
+          },
+          "gimp_init_total_ms": 4310.03,
+          "gimp_amortized_ms_per_frame": 44.896,
+          "blender_cpu": {
+            "mean": 479.328,
+            "p95": 909.81,
+            "max": 957.641,
+            "total_ms_per_frame": 11.03
+          },
+          "voice_dsp_ms_per_frame": 5.469,
+          "total_pipeline_sec": 11.578
+        },
+        "non_init_resets": 21,
+        "clamp_count": 43,
+        "max_reproj_px": 56.215,
+        "mean_drift_px": 12.03,
+        "max_drift_px": 60.49
+      },
+      "test_3": {
+        "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\ab_benchmark\\patch_zscore\\test_3\\output_test3_patch_zscore.mp4",
+        "latency_ms": {
+          "middleware": {
+            "mean": 33.214,
+            "p95": 36.132,
+            "max": 49.632
+          },
+          "opencv_decode": {
+            "mean": 0.667,
+            "p95": 0.961,
+            "max": 1.359
+          },
+          "gimp_init_total_ms": 4268.65,
+          "gimp_amortized_ms_per_frame": 44.465,
+          "blender_cpu": {
+            "mean": 491.236,
+            "p95": 932.443,
+            "max": 981.466,
+            "total_ms_per_frame": 11.216
+          },
+          "voice_dsp_ms_per_frame": 4.907,
+          "total_pipeline_sec": 11.121
+        },
+        "non_init_resets": 2,
+        "clamp_count": 4,
+        "max_reproj_px": 20.021,
+        "photometric": {
+          "mean_roi_luminance_mismatch_luma255": 4.92,
+          "max_roi_luminance_mismatch_luma255": 16.06,
+          "frame_49_luminance_mismatch_luma255": 15.95,
+          "frame_49_max_step_luma255": 2.52
+        }
+      },
+      "test_4": {
+        "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\ab_benchmark\\patch_zscore\\test_4\\output_test4_patch_zscore.mp4",
+        "latency_ms": {
+          "middleware": {
+            "mean": 38.106,
+            "p95": 47.672,
+            "max": 49.514
+          },
+          "opencv_decode": {
+            "mean": 0.679,
+            "p95": 0.935,
+            "max": 1.097
+          },
+          "gimp_init_total_ms": 4275.52,
+          "gimp_amortized_ms_per_frame": 59.382,
+          "blender_cpu": {
+            "mean": 403.059,
+            "p95": 764.907,
+            "max": 805.112,
+            "total_ms_per_frame": 12.923
+          },
+          "voice_dsp_ms_per_frame": 6.104,
+          "total_pipeline_sec": 10.477
+        },
+        "non_init_resets": 14,
+        "clamp_count": 28,
+        "max_reproj_px": 61.024,
+        "mean_drift_px": 60.36,
+        "max_drift_px": 216.5,
+        "occlusion": {
+          "occluder_bleed_core_rgb_diff": 0.71,
+          "frame_41_42_max_reproj_px": 22.626,
+          "frame_41_42_resets": 1,
+          "frame_41_42_clamps": 2
+        }
+      }
+    }
+  },
+  "decision": {
+    "local_gaussian_avg_middleware_ms": 44.746,
+    "patch_zscore_avg_middleware_ms": 35.241,
+    "middleware_ms_saved_per_frame": 9.506,
+    "resets_test2_4_local_gaussian": 26,
+    "resets_test2_4_patch_zscore": 35,
+    "max_drift_px_local_gaussian": 108.47,
+    "max_drift_px_patch_zscore": 216.5,
+    "max_drift_delta_pct": 99.59,
+    "frame49_mismatch_local_gaussian": 2.36,
+    "frame49_mismatch_patch_zscore": 15.95,
+    "frame49_mismatch_delta_pct": 575.85,
+    "test3_mean_mismatch_delta_pct": 112.07,
+    "criteria_passed": {
+      "resets_within_5pct": false,
+      "max_drift_within_5pct": false,
+      "frame49_luminance_within_5pct": false,
+      "saves_measurable_cpu_ms": true
+    },
+    "recommendation": "KEEP local_gaussian as default (patch_zscore exceeded 5% accuracy/stability tolerance or lacked speedup)"
+  }
+}
