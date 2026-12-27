@@ -2,7 +2,7 @@
 
 A deterministic, CPU-first VFX and voice-swapping pipeline built entirely on open-source tools—combining **OpenCV**, **GIMP 3.2**, **Blender**, and **PyWorld** under a custom GUI orchestrator, with **zero neural network dependencies**.
 
-Instead of relying on heavy learned models to bridge spatial motion and scene lighting, `geodesic-vfx` uses a lightweight **Kernel Transport Middleware** layer that decouples geometry and photometry into independent state spaces before handing pre-clamped, linear-space transforms to GIMP and Blender.
+Instead of relying on heavy learned models to bridge spatial motion and scene lighting, this pipeline uses a lightweight **Kernel Transport Middleware** layer that decouples geometry and photometry into independent state spaces before handing pre-clamped, linear-space transforms to GIMP and Blender.
 
 ---
 
