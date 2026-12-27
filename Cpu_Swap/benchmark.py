@@ -283,6 +283,8 @@ def generate_sample_assets(
             "-c:a",
             "aac",
             "-shortest",
+            "-movflags",
+            "+faststart",
             str(sample_mp4),
         ],
         capture_output=True,

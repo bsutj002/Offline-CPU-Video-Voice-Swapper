@@ -1,0 +1,6017 @@
+{
+  "version": 3,
+  "mode": "local_gaussian",
+  "input_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\input_test6b_squash.mp4",
+  "reference_image": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\ref_canonical_subject.png",
+  "reference_sprite": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\ref_canonical_sprite.png",
+  "occluder_mask_path": "",
+  "width": 640,
+  "height": 360,
+  "fps": 24.0,
+  "frame_count": 72,
+  "reprojection_threshold": 4.5,
+  "crossfade_frames": 1,
+  "use_gimp_prep": true,
+  "gimp_init_ms": 4956.84,
+  "middleware_ms_stats": {
+    "mean": 55.885,
+    "p95": 59.228,
+    "max": 110.051
+  },
+  "opencv_decode_ms_stats": {
+    "mean": 0.701,
+    "p95": 1.031,
+    "max": 1.251
+  },
+  "supervisor_elapsed_sec": 9.1294,
+  "supervisor_ms_per_frame": 126.798,
+  "reset_count": 1,
+  "clamp_count": 0,
+  "reset_events": [
+    {
+      "frame": 1,
+      "reason": "INITIAL_CANONICAL_LOCK",
+      "sprite": "ref_canonical_sprite.png",
+      "prepped_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "reprojection_error": 0.0
+    }
+  ],
+  "frames": [
+    {
+      "frame": 1,
+      "state": "KEYFRAME_RESET",
+      "is_reset": true,
+      "clamped": false,
+      "reset_reason": "INITIAL_CANONICAL_LOCK",
+      "reprojection_error": 0.0,
+      "inlier_ratio": 0.853,
+      "d_L": 0.0,
+      "stage_ms": 110.051,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          143.51409912109375,
+          96.88872528076172
+        ],
+        [
+          256.8318176269531,
+          96.21733093261719
+        ],
+        [
+          257.0068359375,
+          263.017578125
+        ],
+        [
+          143.68911743164062,
+          263.68896484375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          143.51409912109375,
+          96.88872528076172
+        ],
+        [
+          256.8318176269531,
+          96.21733093261719
+        ],
+        [
+          257.0068359375,
+          263.017578125
+        ],
+        [
+          143.68911743164062,
+          263.68896484375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8852947207938704,
+          0.0013673811939245676,
+          143.51409361324997
+        ],
+        [
+          -0.005245240984309527,
+          1.3031269427443883,
+          96.88872355513908
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.205194,
+        0.401502,
+        0.520092
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.205194,
+          0.401502,
+          0.520092
+        ]
+      }
+    },
+    {
+      "frame": 2,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 1.0855,
+      "inlier_ratio": 0.8323,
+      "d_L": 0.008968,
+      "stage_ms": 54.486,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          146.92166137695312,
+          93.67765808105469
+        ],
+        [
+          259.1800537109375,
+          92.69844055175781
+        ],
+        [
+          259.2354431152344,
+          265.35211181640625
+        ],
+        [
+          146.97705078125,
+          266.331298828125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          146.92166137695312,
+          93.67765808105469
+        ],
+        [
+          259.1800537109375,
+          92.69844055175781
+        ],
+        [
+          259.2354431152344,
+          265.35211181640625
+        ],
+        [
+          146.97705078125,
+          266.331298828125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8770186580790742,
+          0.0004327702543222848,
+          146.92166291369057
+        ],
+        [
+          -0.007650136657068435,
+          1.3488567427674196,
+          93.67765826857293
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.204557,
+        0.400846,
+        0.51914
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.204557,
+          0.400846,
+          0.51914
+        ]
+      }
+    },
+    {
+      "frame": 3,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1081,
+      "inlier_ratio": 0.8363,
+      "d_L": 0.002559,
+      "stage_ms": 59.353,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          150.06141662597656,
+          93.83602905273438
+        ],
+        [
+          261.9886169433594,
+          93.45157623291016
+        ],
+        [
+          261.70123291015625,
+          265.92987060546875
+        ],
+        [
+          149.77403259277344,
+          266.3143310546875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          150.06141662597656,
+          93.83602905273438
+        ],
+        [
+          261.9886169433594,
+          93.45157623291016
+        ],
+        [
+          261.70123291015625,
+          265.92987060546875
+        ],
+        [
+          149.77403259277344,
+          266.3143310546875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8744311793761417,
+          -0.002245234915862252,
+          150.06141593275674
+        ],
+        [
+          -0.0030035090176288195,
+          1.3474867721590071,
+          93.8360256296458
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.204227,
+        0.400547,
+        0.518748
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.204227,
+          0.400547,
+          0.518748
+        ]
+      }
+    },
+    {
+      "frame": 4,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1324,
+      "inlier_ratio": 0.8409,
+      "d_L": 0.003345,
+      "stage_ms": 53.669,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          152.73023986816406,
+          94.18891906738281
+        ],
+        [
+          264.5439453125,
+          93.55821990966797
+        ],
+        [
+          264.67034912109375,
+          266.33184814453125
+        ],
+        [
+          152.8566436767578,
+          266.9625244140625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          152.73023986816406,
+          94.18891906738281
+        ],
+        [
+          264.5439453125,
+          93.55821990966797
+        ],
+        [
+          264.67034912109375,
+          266.33184814453125
+        ],
+        [
+          152.8566436767578,
+          266.9625244140625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8735444369762319,
+          0.0009875648695933106,
+          152.7302340575064
+        ],
+        [
+          -0.004927337234456624,
+          1.349793750176243,
+          94.18892002504121
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.205094,
+        0.400264,
+        0.518512
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.205094,
+          0.400264,
+          0.518512
+        ]
+      }
+    },
+    {
+      "frame": 5,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.168,
+      "inlier_ratio": 0.8348,
+      "d_L": 0.00167,
+      "stage_ms": 49.585,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          155.23794555664062,
+          94.34205627441406
+        ],
+        [
+          267.8818664550781,
+          94.62934112548828
+        ],
+        [
+          267.64556884765625,
+          266.8612060546875
+        ],
+        [
+          155.0016326904297,
+          266.5739440917969
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          155.23794555664062,
+          94.34205627441406
+        ],
+        [
+          267.8818664550781,
+          94.62934112548828
+        ],
+        [
+          267.64556884765625,
+          266.8612060546875
+        ],
+        [
+          155.0016326904297,
+          266.5739440917969
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8800305459523705,
+          -0.001846148212258417,
+          155.23794669339074
+        ],
+        [
+          0.0022443956500518996,
+          1.3455615776680827,
+          94.34205770024845
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.205994,
+        0.400208,
+        0.518251
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.205994,
+          0.400208,
+          0.518251
+        ]
+      }
+    },
+    {
+      "frame": 6,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2563,
+      "inlier_ratio": 0.8466,
+      "d_L": 0.002649,
+      "stage_ms": 58.027,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          157.8228302001953,
+          94.91355895996094
+        ],
+        [
+          270.9808349609375,
+          94.2434310913086
+        ],
+        [
+          270.70855712890625,
+          267.66461181640625
+        ],
+        [
+          157.55056762695312,
+          268.334716796875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          157.8228302001953,
+          94.91355895996094
+        ],
+        [
+          270.9808349609375,
+          94.2434310913086
+        ],
+        [
+          270.70855712890625,
+          267.66461181640625
+        ],
+        [
+          157.55056762695312,
+          268.334716796875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.884046897594042,
+          -0.00212706241842618,
+          157.8228340026749
+        ],
+        [
+          -0.005235376839005273,
+          1.3548529061624908,
+          94.91355986250846
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.206515,
+        0.400152,
+        0.518444
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.206515,
+          0.400152,
+          0.518444
+        ]
+      }
+    },
+    {
+      "frame": 7,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2174,
+      "inlier_ratio": 0.833,
+      "d_L": 0.000565,
+      "stage_ms": 56.51,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          161.09512329101562,
+          94.88912963867188
+        ],
+        [
+          273.2273864746094,
+          95.08551788330078
+        ],
+        [
+          272.9835205078125,
+          267.88653564453125
+        ],
+        [
+          160.85125732421875,
+          267.69012451171875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          161.09512329101562,
+          94.88912963867188
+        ],
+        [
+          273.2273864746094,
+          95.08551788330078
+        ],
+        [
+          272.9835205078125,
+          267.88653564453125
+        ],
+        [
+          160.85125732421875,
+          267.69012451171875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8760332212192578,
+          -0.0019051506130498281,
+          161.0951286349061
+        ],
+        [
+          0.0015342726142320605,
+          1.350007895653948,
+          94.88912832800062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.207055,
+        0.40014,
+        0.518603
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.207055,
+          0.40014,
+          0.518603
+        ]
+      }
+    },
+    {
+      "frame": 8,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1005,
+      "inlier_ratio": 0.8321,
+      "d_L": 0.001346,
+      "stage_ms": 51.368,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          164.11611938476562,
+          95.43937683105469
+        ],
+        [
+          275.94476318359375,
+          95.44764709472656
+        ],
+        [
+          275.6842346191406,
+          267.97998046875
+        ],
+        [
+          163.85562133789062,
+          267.9716796875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          164.11611938476562,
+          95.43937683105469
+        ],
+        [
+          275.94476318359375,
+          95.44764709472656
+        ],
+        [
+          275.6842346191406,
+          267.97998046875
+        ],
+        [
+          163.85562133789062,
+          267.9716796875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8736611644539032,
+          -0.0020351945063393907,
+          164.1161151153901
+        ],
+        [
+          6.461557274656172e-05,
+          1.3479086887130596,
+          95.43937505968724
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.207823,
+        0.400211,
+        0.518748
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.207823,
+          0.400211,
+          0.518748
+        ]
+      }
+    },
+    {
+      "frame": 9,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1512,
+      "inlier_ratio": 0.84,
+      "d_L": 0.004833,
+      "stage_ms": 49.45,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          166.81495666503906,
+          95.6615982055664
+        ],
+        [
+          278.5092468261719,
+          95.34503936767578
+        ],
+        [
+          278.5885009765625,
+          268.6164245605469
+        ],
+        [
+          166.8942108154297,
+          268.9329833984375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          166.81495666503906,
+          95.6615982055664
+        ],
+        [
+          278.5092468261719,
+          95.34503936767578
+        ],
+        [
+          278.5885009765625,
+          268.6164245605469
+        ],
+        [
+          166.8942108154297,
+          268.9329833984375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8726116264720637,
+          0.0006191248588825992,
+          166.81496175995463
+        ],
+        [
+          -0.002473106503347311,
+          1.353682724762697,
+          95.66159606935302
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.208089,
+        0.400585,
+        0.518302
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.208089,
+          0.400585,
+          0.518302
+        ]
+      }
+    },
+    {
+      "frame": 10,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1491,
+      "inlier_ratio": 0.837,
+      "d_L": 0.007716,
+      "stage_ms": 48.74,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          169.17340087890625,
+          96.33794403076172
+        ],
+        [
+          281.81439208984375,
+          95.76209259033203
+        ],
+        [
+          281.7569580078125,
+          268.36822509765625
+        ],
+        [
+          169.115966796875,
+          268.944091796875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          169.17340087890625,
+          96.33794403076172
+        ],
+        [
+          281.81439208984375,
+          95.76209259033203
+        ],
+        [
+          281.7569580078125,
+          268.36822509765625
+        ],
+        [
+          169.115966796875,
+          268.944091796875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8800076087686455,
+          -0.0004486714851847279,
+          169.1733954511754
+        ],
+        [
+          -0.004498845577269466,
+          1.3484854574940235,
+          96.3379457314206
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.208552,
+        0.400641,
+        0.51906
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.208552,
+          0.400641,
+          0.51906
+        ]
+      }
+    },
+    {
+      "frame": 11,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1683,
+      "inlier_ratio": 0.8408,
+      "d_L": 0.001454,
+      "stage_ms": 52.442,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          171.78878784179688,
+          97.05636596679688
+        ],
+        [
+          284.9734802246094,
+          95.5302734375
+        ],
+        [
+          284.85882568359375,
+          268.427978515625
+        ],
+        [
+          171.67410278320312,
+          269.95404052734375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          171.78878784179688,
+          97.05636596679688
+        ],
+        [
+          284.9734802246094,
+          95.5302734375
+        ],
+        [
+          284.85882568359375,
+          268.427978515625
+        ],
+        [
+          171.67410278320312,
+          269.95404052734375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.884255466840413,
+          -0.0008959332900302607,
+          171.78878420181448
+        ],
+        [
+          -0.011922604580043208,
+          1.3507631720312872,
+          97.05636975361688
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.209169,
+        0.400661,
+        0.519778
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.209169,
+          0.400661,
+          0.519778
+        ]
+      }
+    },
+    {
+      "frame": 12,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1453,
+      "inlier_ratio": 0.8362,
+      "d_L": 0.004124,
+      "stage_ms": 56.593,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          174.702392578125,
+          97.21027374267578
+        ],
+        [
+          287.20184326171875,
+          95.73230743408203
+        ],
+        [
+          287.5081787109375,
+          268.69622802734375
+        ],
+        [
+          175.00869750976562,
+          270.1741943359375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          174.702392578125,
+          97.21027374267578
+        ],
+        [
+          287.20184326171875,
+          95.73230743408203
+        ],
+        [
+          287.5081787109375,
+          268.69622802734375
+        ],
+        [
+          175.00869750976562,
+          270.1741943359375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.87890208262698,
+          0.0023930302074594133,
+          174.70239033913842
+        ],
+        [
+          -0.011546619350080696,
+          1.3512806462038331,
+          97.21027706817473
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.210366,
+        0.401,
+        0.520578
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.210366,
+          0.401,
+          0.520578
+        ]
+      }
+    },
+    {
+      "frame": 13,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1299,
+      "inlier_ratio": 0.8368,
+      "d_L": 0.011258,
+      "stage_ms": 55.249,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          178.04933166503906,
+          96.88007354736328
+        ],
+        [
+          289.6205139160156,
+          96.17877960205078
+        ],
+        [
+          289.7178649902344,
+          269.57666015625
+        ],
+        [
+          178.1466827392578,
+          270.2779541015625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          178.04933166503906,
+          96.88007354736328
+        ],
+        [
+          289.6205139160156,
+          96.17877960205078
+        ],
+        [
+          289.7178649902344,
+          269.57666015625
+        ],
+        [
+          178.1466827392578,
+          270.2779541015625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8716498882320873,
+          0.0007605755336639775,
+          178.04933442502613
+        ],
+        [
+          -0.005478855371428755,
+          1.3546710596212752,
+          96.88007042974947
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.21156,
+        0.402434,
+        0.521698
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.21156,
+          0.402434,
+          0.521698
+        ]
+      }
+    },
+    {
+      "frame": 14,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0944,
+      "inlier_ratio": 0.8336,
+      "d_L": 0.003051,
+      "stage_ms": 45.353,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          180.6360626220703,
+          97.61894989013672
+        ],
+        [
+          292.3603515625,
+          96.3424072265625
+        ],
+        [
+          292.7355041503906,
+          269.38629150390625
+        ],
+        [
+          181.01121520996094,
+          270.662841796875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          180.6360626220703,
+          97.61894989013672
+        ],
+        [
+          292.3603515625,
+          96.3424072265625
+        ],
+        [
+          292.7355041503906,
+          269.38629150390625
+        ],
+        [
+          181.01121520996094,
+          270.662841796875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8728459966547197,
+          0.0029308927250330653,
+          180.63606811224906
+        ],
+        [
+          -0.009972997956397209,
+          1.3519055210448683,
+          97.61895277298966
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.212865,
+        0.403582,
+        0.522882
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.212865,
+          0.403582,
+          0.522882
+        ]
+      }
+    },
+    {
+      "frame": 15,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1166,
+      "inlier_ratio": 0.8284,
+      "d_L": 0.00646,
+      "stage_ms": 51.852,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          183.14990234375,
+          97.52887725830078
+        ],
+        [
+          295.0843200683594,
+          96.70314025878906
+        ],
+        [
+          295.6397705078125,
+          269.66241455078125
+        ],
+        [
+          183.70535278320312,
+          270.4881591796875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          183.14990234375,
+          97.52887725830078
+        ],
+        [
+          295.0843200683594,
+          96.70314025878906
+        ],
+        [
+          295.6397705078125,
+          269.66241455078125
+        ],
+        [
+          183.70535278320312,
+          270.4881591796875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.874487618174081,
+          0.004339511011677246,
+          183.14990346025212
+        ],
+        [
+          -0.006451080078562644,
+          1.3512443451858747,
+          97.52887898450075
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.213426,
+        0.403872,
+        0.523119
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.213426,
+          0.403872,
+          0.523119
+        ]
+      }
+    },
+    {
+      "frame": 16,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.3528,
+      "inlier_ratio": 0.8343,
+      "d_L": 0.002641,
+      "stage_ms": 53.306,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          186.6991729736328,
+          97.22334289550781
+        ],
+        [
+          299.1124572753906,
+          97.50460815429688
+        ],
+        [
+          298.1193542480469,
+          270.2142028808594
+        ],
+        [
+          185.70606994628906,
+          269.93292236328125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          186.6991729736328,
+          97.22334289550781
+        ],
+        [
+          299.1124572753906,
+          97.50460815429688
+        ],
+        [
+          298.1193542480469,
+          270.2142028808594
+        ],
+        [
+          185.70606994628906,
+          269.93292236328125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8782288170309513,
+          -0.007758615277731623,
+          186.69916639946342
+        ],
+        [
+          0.002197383751399817,
+          1.3492936987829296,
+          97.22334109162092
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.21385,
+        0.404292,
+        0.523563
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.21385,
+          0.404292,
+          0.523563
+        ]
+      }
+    },
+    {
+      "frame": 17,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2562,
+      "inlier_ratio": 0.8354,
+      "d_L": 0.000496,
+      "stage_ms": 56.957,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          189.1055908203125,
+          97.56524658203125
+        ],
+        [
+          301.1624450683594,
+          97.29106903076172
+        ],
+        [
+          300.964111328125,
+          270.1876525878906
+        ],
+        [
+          188.90724182128906,
+          270.4618225097656
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          189.1055908203125,
+          97.56524658203125
+        ],
+        [
+          301.1624450683594,
+          97.29106903076172
+        ],
+        [
+          300.964111328125,
+          270.1876525878906
+        ],
+        [
+          188.90724182128906,
+          270.4618225097656
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8754442357195557,
+          -0.0015495982532586867,
+          189.10559735648607
+        ],
+        [
+          -0.0021420008448317387,
+          1.3507544664344249,
+          97.5652448882984
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.214044,
+        0.404624,
+        0.523845
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.214044,
+          0.404624,
+          0.523845
+        ]
+      }
+    },
+    {
+      "frame": 18,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0902,
+      "inlier_ratio": 0.8365,
+      "d_L": 0.001796,
+      "stage_ms": 54.221,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          192.17494201660156,
+          97.1598129272461
+        ],
+        [
+          303.9184265136719,
+          97.70886993408203
+        ],
+        [
+          303.5049133300781,
+          270.8070983886719
+        ],
+        [
+          191.76141357421875,
+          270.258056640625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          192.17494201660156,
+          97.1598129272461
+        ],
+        [
+          303.9184265136719,
+          97.70886993408203
+        ],
+        [
+          303.5049133300781,
+          270.8070983886719
+        ],
+        [
+          191.76141357421875,
+          270.258056640625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8729960196929221,
+          -0.00323068217424066,
+          192.17494708169002
+        ],
+        [
+          0.0042895264386633315,
+          1.3523299294633642,
+          97.15981245996723
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.214149,
+        0.404893,
+        0.524309
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.214149,
+          0.404893,
+          0.524309
+        ]
+      }
+    },
+    {
+      "frame": 19,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1521,
+      "inlier_ratio": 0.8405,
+      "d_L": 0.007309,
+      "stage_ms": 56.057,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          194.6239471435547,
+          97.68081665039062
+        ],
+        [
+          306.44732666015625,
+          97.27195739746094
+        ],
+        [
+          306.7741394042969,
+          270.54986572265625
+        ],
+        [
+          194.9507598876953,
+          270.9587097167969
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          194.6239471435547,
+          97.68081665039062
+        ],
+        [
+          306.44732666015625,
+          97.27195739746094
+        ],
+        [
+          306.7741394042969,
+          270.54986572265625
+        ],
+        [
+          194.9507598876953,
+          270.9587097167969
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8736200953890729,
+          0.0025532294945378874,
+          194.6239480611296
+        ],
+        [
+          -0.003194225096023033,
+          1.3537335633905023,
+          97.68081596359632
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.213225,
+        0.404454,
+        0.524101
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.213225,
+          0.404454,
+          0.524101
+        ]
+      }
+    },
+    {
+      "frame": 20,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1256,
+      "inlier_ratio": 0.8395,
+      "d_L": 0.001483,
+      "stage_ms": 51.436,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          197.02610778808594,
+          97.87979125976562
+        ],
+        [
+          309.72760009765625,
+          96.9185562133789
+        ],
+        [
+          309.8975830078125,
+          270.57440185546875
+        ],
+        [
+          197.1960906982422,
+          271.53564453125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          197.02610778808594,
+          97.87979125976562
+        ],
+        [
+          309.72760009765625,
+          96.9185562133789
+        ],
+        [
+          309.8975830078125,
+          270.57440185546875
+        ],
+        [
+          197.1960906982422,
+          271.53564453125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.880480347008448,
+          0.0013279746782619902,
+          197.02610699838047
+        ],
+        [
+          -0.0075096607776630004,
+          1.3566864705747497,
+          97.87978852866843
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.21266,
+        0.404156,
+        0.524163
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.21266,
+          0.404156,
+          0.524163
+        ]
+      }
+    },
+    {
+      "frame": 21,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1475,
+      "inlier_ratio": 0.8487,
+      "d_L": 0.001454,
+      "stage_ms": 52.728,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          199.7604217529297,
+          97.58655548095703
+        ],
+        [
+          312.96453857421875,
+          96.87237548828125
+        ],
+        [
+          312.8529968261719,
+          271.1401672363281
+        ],
+        [
+          199.6488800048828,
+          271.8543395996094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          199.7604217529297,
+          97.58655548095703
+        ],
+        [
+          312.96453857421875,
+          96.87237548828125
+        ],
+        [
+          312.8529968261719,
+          271.1401672363281
+        ],
+        [
+          199.6488800048828,
+          271.8543395996094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.884407165693538,
+          -0.0008713787810659598,
+          199.76041744933957
+        ],
+        [
+          -0.005579529792954108,
+          1.3614670337376937,
+          97.58655799452053
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.212736,
+        0.403971,
+        0.524233
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.212736,
+          0.403971,
+          0.524233
+        ]
+      }
+    },
+    {
+      "frame": 22,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1063,
+      "inlier_ratio": 0.8442,
+      "d_L": 0.003557,
+      "stage_ms": 45.826,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          202.96835327148438,
+          97.53927612304688
+        ],
+        [
+          315.16571044921875,
+          97.06385040283203
+        ],
+        [
+          315.1434326171875,
+          270.9596252441406
+        ],
+        [
+          202.946044921875,
+          271.43505859375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          202.96835327148438,
+          97.53927612304688
+        ],
+        [
+          315.16571044921875,
+          97.06385040283203
+        ],
+        [
+          315.1434326171875,
+          270.9596252441406
+        ],
+        [
+          202.946044921875,
+          271.43505859375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8765419614518039,
+          -0.00017428149531364183,
+          202.96835348890608
+        ],
+        [
+          -0.003714266807631377,
+          1.3585608543445846,
+          97.53927691666888
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.212423,
+        0.403772,
+        0.523793
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.212423,
+          0.403772,
+          0.523793
+        ]
+      }
+    },
+    {
+      "frame": 23,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1404,
+      "inlier_ratio": 0.8454,
+      "d_L": 0.000792,
+      "stage_ms": 52.972,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          206.289306640625,
+          97.66291046142578
+        ],
+        [
+          317.89404296875,
+          97.42630004882812
+        ],
+        [
+          317.467529296875,
+          270.5644226074219
+        ],
+        [
+          205.86277770996094,
+          270.801025390625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          206.289306640625,
+          97.66291046142578
+        ],
+        [
+          317.89404296875,
+          97.42630004882812
+        ],
+        [
+          317.467529296875,
+          270.5644226074219
+        ],
+        [
+          205.86277770996094,
+          270.801025390625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8719120901233377,
+          -0.0033322331331705145,
+          206.28930353926577
+        ],
+        [
+          -0.0018485315541631774,
+          1.3526415378594332,
+          97.66291028112606
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.211942,
+        0.403602,
+        0.523478
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.211942,
+          0.403602,
+          0.523478
+        ]
+      }
+    },
+    {
+      "frame": 24,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0941,
+      "inlier_ratio": 0.8403,
+      "d_L": 0.001347,
+      "stage_ms": 53.89,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          209.01132202148438,
+          97.41654205322266
+        ],
+        [
+          320.5111083984375,
+          97.24471282958984
+        ],
+        [
+          320.4144287109375,
+          270.4929504394531
+        ],
+        [
+          208.9146270751953,
+          270.664794921875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          209.01132202148438,
+          97.41654205322266
+        ],
+        [
+          320.5111083984375,
+          97.24471282958984
+        ],
+        [
+          320.4144287109375,
+          270.4929504394531
+        ],
+        [
+          208.9146270751953,
+          270.664794921875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8710922144284057,
+          -0.0007553892903407144,
+          209.0113272506357
+        ],
+        [
+          -0.001342391539164767,
+          1.3535019027311104,
+          97.41653929624945
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.211406,
+        0.403461,
+        0.52343
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.211406,
+          0.403461,
+          0.52343
+        ]
+      }
+    },
+    {
+      "frame": 25,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1191,
+      "inlier_ratio": 0.8381,
+      "d_L": 0.001586,
+      "stage_ms": 55.655,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          211.34703063964844,
+          97.48316955566406
+        ],
+        [
+          323.6102600097656,
+          97.09671783447266
+        ],
+        [
+          323.55938720703125,
+          270.14984130859375
+        ],
+        [
+          211.296142578125,
+          270.5362854003906
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          211.34703063964844,
+          97.48316955566406
+        ],
+        [
+          323.6102600097656,
+          97.09671783447266
+        ],
+        [
+          323.55938720703125,
+          270.14984130859375
+        ],
+        [
+          211.296142578125,
+          270.5362854003906
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8770565111815356,
+          -0.00039754112298503633,
+          211.34702520435923
+        ],
+        [
+          -0.0030191247626336,
+          1.3519775186389118,
+          97.48316760826337
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.211005,
+        0.403373,
+        0.523163
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.211005,
+          0.403373,
+          0.523163
+        ]
+      }
+    },
+    {
+      "frame": 26,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0869,
+      "inlier_ratio": 0.8409,
+      "d_L": 0.002464,
+      "stage_ms": 52.12,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          213.90036010742188,
+          97.64964294433594
+        ],
+        [
+          326.67730712890625,
+          97.1471176147461
+        ],
+        [
+          326.6991882324219,
+          269.845947265625
+        ],
+        [
+          213.92227172851562,
+          270.3484802246094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          213.90036010742188,
+          97.64964294433594
+        ],
+        [
+          326.67730712890625,
+          97.1471176147461
+        ],
+        [
+          326.6991882324219,
+          269.845947265625
+        ],
+        [
+          213.92227172851562,
+          270.3484802246094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8810697629458546,
+          0.00017113733317918094,
+          213.90035288043308
+        ],
+        [
+          -0.003925963149415059,
+          1.34920971440912,
+          97.64964588913175
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.210064,
+        0.403454,
+        0.523096
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.210064,
+          0.403454,
+          0.523096
+        ]
+      }
+    },
+    {
+      "frame": 27,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1101,
+      "inlier_ratio": 0.8382,
+      "d_L": 0.002125,
+      "stage_ms": 55.235,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          216.9216766357422,
+          97.22549438476562
+        ],
+        [
+          329.06365966796875,
+          96.5741195678711
+        ],
+        [
+          329.2344970703125,
+          269.5964050292969
+        ],
+        [
+          217.0924835205078,
+          270.247802734375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          216.9216766357422,
+          97.22549438476562
+        ],
+        [
+          329.06365966796875,
+          96.5741195678711
+        ],
+        [
+          329.2344970703125,
+          269.5964050292969
+        ],
+        [
+          217.0924835205078,
+          270.247802734375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8761093398477076,
+          0.0013344127527212487,
+          216.92166927971905
+        ],
+        [
+          -0.005088881373471053,
+          1.3517366501190435,
+          97.2254951918298
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.209528,
+        0.40342,
+        0.522767
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.209528,
+          0.40342,
+          0.522767
+        ]
+      }
+    },
+    {
+      "frame": 28,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1009,
+      "inlier_ratio": 0.8394,
+      "d_L": 0.001527,
+      "stage_ms": 56.057,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          220.04937744140625,
+          97.10723114013672
+        ],
+        [
+          331.84954833984375,
+          96.50559997558594
+        ],
+        [
+          331.77117919921875,
+          269.4831848144531
+        ],
+        [
+          219.9709930419922,
+          270.0848083496094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          220.04937744140625,
+          97.10723114013672
+        ],
+        [
+          331.84954833984375,
+          96.50559997558594
+        ],
+        [
+          331.77117919921875,
+          269.4831848144531
+        ],
+        [
+          219.9709930419922,
+          270.0848083496094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8734388336198926,
+          -0.0006123326660030197,
+          220.04937304534175
+        ],
+        [
+          -0.004700250361633607,
+          1.3513873331497315,
+          97.10723373931505
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.209331,
+        0.403285,
+        0.52268
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.209331,
+          0.403285,
+          0.52268
+        ]
+      }
+    },
+    {
+      "frame": 29,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0789,
+      "inlier_ratio": 0.8423,
+      "d_L": 0.001591,
+      "stage_ms": 58.025,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          222.95559692382812,
+          96.69356536865234
+        ],
+        [
+          334.49737548828125,
+          96.413330078125
+        ],
+        [
+          334.4651184082031,
+          269.3830871582031
+        ],
+        [
+          222.92333984375,
+          269.663330078125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          222.95559692382812,
+          96.69356536865234
+        ],
+        [
+          334.49737548828125,
+          96.413330078125
+        ],
+        [
+          334.4651184082031,
+          269.3830871582031
+        ],
+        [
+          222.92333984375,
+          269.663330078125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8714201126560326,
+          -0.0002519899588643975,
+          222.95559785611061
+        ],
+        [
+          -0.0021893258225521178,
+          1.3513261821561289,
+          96.69356794800812
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.208992,
+        0.403071,
+        0.522461
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.208992,
+          0.403071,
+          0.522461
+        ]
+      }
+    },
+    {
+      "frame": 30,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1162,
+      "inlier_ratio": 0.84,
+      "d_L": 0.001756,
+      "stage_ms": 55.432,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          225.3751983642578,
+          96.65398406982422
+        ],
+        [
+          337.76324462890625,
+          96.27020263671875
+        ],
+        [
+          337.58758544921875,
+          268.8802185058594
+        ],
+        [
+          225.19952392578125,
+          269.2640075683594
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          225.3751983642578,
+          96.65398406982422
+        ],
+        [
+          337.76324462890625,
+          96.27020263671875
+        ],
+        [
+          337.58758544921875,
+          268.8802185058594
+        ],
+        [
+          225.19952392578125,
+          269.2640075683594
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8780315899735194,
+          -0.0013724583420355678,
+          225.3751919037911
+        ],
+        [
+          -0.002998302193226023,
+          1.3485158331710452,
+          96.65398175261771
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.20913,
+        0.40278,
+        0.522389
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.20913,
+          0.40278,
+          0.522389
+        ]
+      }
+    },
+    {
+      "frame": 31,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0867,
+      "inlier_ratio": 0.8431,
+      "d_L": 0.002381,
+      "stage_ms": 56.494,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          228.0955352783203,
+          96.3405532836914
+        ],
+        [
+          340.82513427734375,
+          95.86857604980469
+        ],
+        [
+          340.54620361328125,
+          268.661376953125
+        ],
+        [
+          227.8166046142578,
+          269.13336181640625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          228.0955352783203,
+          96.3405532836914
+        ],
+        [
+          340.82513427734375,
+          95.86857604980469
+        ],
+        [
+          340.54620361328125,
+          268.661376953125
+        ],
+        [
+          227.8166046142578,
+          269.13336181640625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.880699945979446,
+          -0.0021791231701129513,
+          228.0955280918864
+        ],
+        [
+          -0.0036873289872549377,
+          1.3499438917339177,
+          96.34055506608932
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.209054,
+        0.402375,
+        0.522113
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.209054,
+          0.402375,
+          0.522113
+        ]
+      }
+    },
+    {
+      "frame": 32,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.151,
+      "inlier_ratio": 0.837,
+      "d_L": 0.003412,
+      "stage_ms": 55.125,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          231.15309143066406,
+          95.58816528320312
+        ],
+        [
+          343.0257263183594,
+          95.29789733886719
+        ],
+        [
+          342.953369140625,
+          268.76153564453125
+        ],
+        [
+          231.0807342529297,
+          269.0517883300781
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          231.15309143066406,
+          95.58816528320312
+        ],
+        [
+          343.0257263183594,
+          95.29789733886719
+        ],
+        [
+          342.953369140625,
+          268.76153564453125
+        ],
+        [
+          231.0807342529297,
+          269.0517883300781
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8740049145588195,
+          -0.0005653266964709867,
+          231.15308912921026
+        ],
+        [
+          -0.002267716572239856,
+          1.3551845372335,
+          95.58816634766883
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.209614,
+        0.401977,
+        0.522312
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.209614,
+          0.401977,
+          0.522312
+        ]
+      }
+    },
+    {
+      "frame": 33,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1556,
+      "inlier_ratio": 0.8355,
+      "d_L": 0.005773,
+      "stage_ms": 56.294,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          233.985107421875,
+          95.49666595458984
+        ],
+        [
+          345.7998046875,
+          95.39420318603516
+        ],
+        [
+          345.78045654296875,
+          267.9990234375
+        ],
+        [
+          233.9657440185547,
+          268.10150146484375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          233.985107421875,
+          95.49666595458984
+        ],
+        [
+          345.7998046875,
+          95.39420318603516
+        ],
+        [
+          345.78045654296875,
+          267.9990234375
+        ],
+        [
+          233.9657440185547,
+          268.10150146484375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8735523543774577,
+          -0.00015126629051759959,
+          233.98510391981137
+        ],
+        [
+          -0.0008005151626484852,
+          1.3484752101930189,
+          95.49666431602411
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.209446,
+        0.401666,
+        0.521649
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.209446,
+          0.401666,
+          0.521649
+        ]
+      }
+    },
+    {
+      "frame": 34,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1375,
+      "inlier_ratio": 0.8424,
+      "d_L": 0.001418,
+      "stage_ms": 56.488,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          237.00099182128906,
+          95.71411895751953
+        ],
+        [
+          348.4416198730469,
+          95.04024505615234
+        ],
+        [
+          348.44390869140625,
+          267.1355895996094
+        ],
+        [
+          237.00328063964844,
+          267.8094482421875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          237.00099182128906,
+          95.71411895751953
+        ],
+        [
+          348.4416198730469,
+          95.04024505615234
+        ],
+        [
+          348.44390869140625,
+          267.1355895996094
+        ],
+        [
+          237.00328063964844,
+          267.8094482421875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8706299899568629,
+          1.7874150203284857e-05,
+          237.00099541609657
+        ],
+        [
+          -0.005264634935920587,
+          1.3444947776417098,
+          95.71411941938788
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.208864,
+        0.401429,
+        0.521227
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.208864,
+          0.401429,
+          0.521227
+        ]
+      }
+    },
+    {
+      "frame": 35,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.155,
+      "inlier_ratio": 0.8407,
+      "d_L": 0.001942,
+      "stage_ms": 55.282,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          239.37562561035156,
+          94.71023559570312
+        ],
+        [
+          351.79791259765625,
+          94.52813720703125
+        ],
+        [
+          351.5677490234375,
+          267.65142822265625
+        ],
+        [
+          239.14544677734375,
+          267.83349609375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          239.37562561035156,
+          94.71023559570312
+        ],
+        [
+          351.79791259765625,
+          94.52813720703125
+        ],
+        [
+          351.5677490234375,
+          267.65142822265625
+        ],
+        [
+          239.14544677734375,
+          267.83349609375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8782991532703298,
+          -0.0017983250244969049,
+          239.37562405703312
+        ],
+        [
+          -0.0014226686333103714,
+          1.3525256146129752,
+          94.71023634092847
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.208374,
+        0.401131,
+        0.52115
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.208374,
+          0.401131,
+          0.52115
+        ]
+      }
+    },
+    {
+      "frame": 36,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0982,
+      "inlier_ratio": 0.8405,
+      "d_L": 0.001133,
+      "stage_ms": 58.144,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          241.86074829101562,
+          94.8077621459961
+        ],
+        [
+          354.767822265625,
+          93.9920654296875
+        ],
+        [
+          354.7598876953125,
+          266.9637451171875
+        ],
+        [
+          241.85279846191406,
+          267.7794494628906
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          241.86074829101562,
+          94.8077621459961
+        ],
+        [
+          354.767822265625,
+          93.9920654296875
+        ],
+        [
+          354.7598876953125,
+          266.9637451171875
+        ],
+        [
+          241.85279846191406,
+          267.7794494628906
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8820865859458327,
+          -6.215576440606345e-05,
+          241.86075154176962
+        ],
+        [
+          -0.006372651752466551,
+          1.351341425425403,
+          94.80776161030514
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.20817,
+        0.40084,
+        0.52121
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.20817,
+          0.40084,
+          0.52121
+        ]
+      }
+    },
+    {
+      "frame": 37,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1307,
+      "inlier_ratio": 0.8305,
+      "d_L": 0.002246,
+      "stage_ms": 53.092,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          244.97999572753906,
+          94.70538330078125
+        ],
+        [
+          357.0327453613281,
+          93.6380615234375
+        ],
+        [
+          357.15386962890625,
+          266.078369140625
+        ],
+        [
+          245.1011199951172,
+          267.14569091796875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          244.97999572753906,
+          94.70538330078125
+        ],
+        [
+          357.0327453613281,
+          93.6380615234375
+        ],
+        [
+          357.15386962890625,
+          266.078369140625
+        ],
+        [
+          245.1011199951172,
+          267.14569091796875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8754121597082337,
+          0.0009463160799234952,
+          244.9799929831716
+        ],
+        [
+          -0.008338442625226409,
+          1.347189770231488,
+          94.70538592870419
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.20732,
+        0.400723,
+        0.521224
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.20732,
+          0.400723,
+          0.521224
+        ]
+      }
+    },
+    {
+      "frame": 38,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0881,
+      "inlier_ratio": 0.8396,
+      "d_L": 0.001711,
+      "stage_ms": 60.104,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          248.0140838623047,
+          94.13697814941406
+        ],
+        [
+          359.7662048339844,
+          93.47827911376953
+        ],
+        [
+          359.80657958984375,
+          266.0350036621094
+        ],
+        [
+          248.054443359375,
+          266.6937255859375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          248.0140838623047,
+          94.13697814941406
+        ],
+        [
+          359.7662048339844,
+          93.47827911376953
+        ],
+        [
+          359.80657958984375,
+          266.0350036621094
+        ],
+        [
+          248.054443359375,
+          266.6937255859375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8730634083671999,
+          0.00031535623067038203,
+          248.01408774347695
+        ],
+        [
+          -0.005146093125076552,
+          1.3480995251717005,
+          94.13697923153197
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.206874,
+        0.400474,
+        0.521342
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.206874,
+          0.400474,
+          0.521342
+        ]
+      }
+    },
+    {
+      "frame": 39,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1193,
+      "inlier_ratio": 0.8389,
+      "d_L": 0.003008,
+      "stage_ms": 56.427,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          250.8824920654297,
+          93.58953857421875
+        ],
+        [
+          362.4205627441406,
+          92.74523162841797
+        ],
+        [
+          362.5520324707031,
+          265.4342041015625
+        ],
+        [
+          251.0139617919922,
+          266.27850341796875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          250.8824920654297,
+          93.58953857421875
+        ],
+        [
+          362.4205627441406,
+          92.74523162841797
+        ],
+        [
+          362.5520324707031,
+          265.4342041015625
+        ],
+        [
+          251.0139617919922,
+          266.27850341796875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8713911098931428,
+          0.0010270821300960515,
+          250.88249276183524
+        ],
+        [
+          -0.006596130938131315,
+          1.3491325827819536,
+          93.58953613485085
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.20637,
+        0.400145,
+        0.521042
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.20637,
+          0.400145,
+          0.521042
+        ]
+      }
+    },
+    {
+      "frame": 40,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1639,
+      "inlier_ratio": 0.8413,
+      "d_L": 0.001865,
+      "stage_ms": 55.825,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          253.19981384277344,
+          93.48199462890625
+        ],
+        [
+          365.5925598144531,
+          91.65979766845703
+        ],
+        [
+          365.8032531738281,
+          264.938232421875
+        ],
+        [
+          253.41050720214844,
+          266.76043701171875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          253.19981384277344,
+          93.48199462890625
+        ],
+        [
+          365.5925598144531,
+          91.65979766845703
+        ],
+        [
+          365.8032531738281,
+          264.938232421875
+        ],
+        [
+          253.41050720214844,
+          266.76043701171875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8780683869199448,
+          0.0016460515159295067,
+          253.19980759278056
+        ],
+        [
+          -0.014235932577440961,
+          1.3537379357663122,
+          93.48199185376716
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.205567,
+        0.399955,
+        0.520642
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.205567,
+          0.399955,
+          0.520642
+        ]
+      }
+    },
+    {
+      "frame": 41,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1042,
+      "inlier_ratio": 0.8419,
+      "d_L": 0.010534,
+      "stage_ms": 59.126,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          255.6629180908203,
+          93.10964965820312
+        ],
+        [
+          368.68585205078125,
+          91.56301879882812
+        ],
+        [
+          368.9075012207031,
+          264.5968933105469
+        ],
+        [
+          255.88458251953125,
+          266.1435241699219
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          255.6629180908203,
+          93.10964965820312
+        ],
+        [
+          368.68585205078125,
+          91.56301879882812
+        ],
+        [
+          368.9075012207031,
+          264.5968933105469
+        ],
+        [
+          255.88458251953125,
+          266.1435241699219
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8829915653112146,
+          0.0017317579218612453,
+          255.66292389293358
+        ],
+        [
+          -0.012083042409980635,
+          1.351827191722547,
+          93.10964975847469
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.206582,
+        0.400598,
+        0.521278
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.206582,
+          0.400598,
+          0.521278
+        ]
+      }
+    },
+    {
+      "frame": 42,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0754,
+      "inlier_ratio": 0.8295,
+      "d_L": 0.001425,
+      "stage_ms": 55.87,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          258.7613525390625,
+          92.6336898803711
+        ],
+        [
+          371.0564880371094,
+          91.09690856933594
+        ],
+        [
+          371.3272705078125,
+          264.1574401855469
+        ],
+        [
+          259.0321350097656,
+          265.6942138671875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          258.7613525390625,
+          92.6336898803711
+        ],
+        [
+          371.0564880371094,
+          91.09690856933594
+        ],
+        [
+          371.3272705078125,
+          264.1574401855469
+        ],
+        [
+          259.0321350097656,
+          265.6942138671875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8773056926338237,
+          0.002115483897222319,
+          258.76135570426726
+        ],
+        [
+          -0.012006075892395654,
+          1.3520354193041941,
+          92.63369148614784
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.207733,
+        0.401108,
+        0.52182
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.207733,
+          0.401108,
+          0.52182
+        ]
+      }
+    },
+    {
+      "frame": 43,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1188,
+      "inlier_ratio": 0.8279,
+      "d_L": 0.002037,
+      "stage_ms": 56.661,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          261.9098815917969,
+          92.12560272216797
+        ],
+        [
+          373.7394104003906,
+          90.775390625
+        ],
+        [
+          373.85638427734375,
+          264.1507873535156
+        ],
+        [
+          262.02685546875,
+          265.5010070800781
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          261.9098815917969,
+          92.12560272216797
+        ],
+        [
+          373.7394104003906,
+          90.775390625
+        ],
+        [
+          373.85638427734375,
+          264.1507873535156
+        ],
+        [
+          262.02685546875,
+          265.5010070800781
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8736682528881018,
+          0.0009137926316618565,
+          261.90986671477975
+        ],
+        [
+          -0.01054852822830307,
+          1.3544953425314796,
+          92.12560238234924
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.20835,
+        0.401524,
+        0.521935
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.20835,
+          0.401524,
+          0.521935
+        ]
+      }
+    },
+    {
+      "frame": 44,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2618,
+      "inlier_ratio": 0.8242,
+      "d_L": 0.014102,
+      "stage_ms": 56.264,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          265.3050842285156,
+          90.97493743896484
+        ],
+        [
+          376.61279296875,
+          91.42334747314453
+        ],
+        [
+          376.22674560546875,
+          264.36541748046875
+        ],
+        [
+          264.9190368652344,
+          263.9170227050781
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          265.3050842285156,
+          90.97493743896484
+        ],
+        [
+          376.61279296875,
+          91.42334747314453
+        ],
+        [
+          376.22674560546875,
+          264.36541748046875
+        ],
+        [
+          264.9190368652344,
+          263.9170227050781
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8695915672495592,
+          -0.0030160826778258356,
+          265.3050982383797
+        ],
+        [
+          0.003503190586137265,
+          1.351110023043381,
+          90.97493386911076
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.208001,
+        0.400832,
+        0.520449
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.208001,
+          0.400832,
+          0.520449
+        ]
+      }
+    },
+    {
+      "frame": 45,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2306,
+      "inlier_ratio": 0.8318,
+      "d_L": 0.004394,
+      "stage_ms": 52.709,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          267.1885986328125,
+          91.28777313232422
+        ],
+        [
+          379.6744384765625,
+          90.24131774902344
+        ],
+        [
+          379.71038818359375,
+          263.4493103027344
+        ],
+        [
+          267.22454833984375,
+          264.4957580566406
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          267.1885986328125,
+          91.28777313232422
+        ],
+        [
+          379.6744384765625,
+          90.24131774902344
+        ],
+        [
+          379.71038818359375,
+          263.4493103027344
+        ],
+        [
+          267.22454833984375,
+          264.4957580566406
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8787956983886536,
+          0.00028078178203461634,
+          267.18860366397814
+        ],
+        [
+          -0.0081754092260552,
+          1.3531873458948895,
+          91.28777595763968
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.208673,
+        0.400513,
+        0.519827
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.208673,
+          0.400513,
+          0.519827
+        ]
+      }
+    },
+    {
+      "frame": 46,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1046,
+      "inlier_ratio": 0.836,
+      "d_L": 0.003838,
+      "stage_ms": 56.728,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          269.96771240234375,
+          91.10668182373047
+        ],
+        [
+          382.84747314453125,
+          89.799072265625
+        ],
+        [
+          382.627685546875,
+          262.9216003417969
+        ],
+        [
+          269.7479248046875,
+          264.2292175292969
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          269.96771240234375,
+          91.10668182373047
+        ],
+        [
+          382.84747314453125,
+          89.799072265625
+        ],
+        [
+          382.627685546875,
+          262.9216003417969
+        ],
+        [
+          269.7479248046875,
+          264.2292175292969
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.881873193435704,
+          -0.00171700940235862,
+          269.9677041507642
+        ],
+        [
+          -0.01021569208719765,
+          1.3525197783485718,
+          91.10668082404543
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.20859,
+        0.400123,
+        0.518922
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.20859,
+          0.400123,
+          0.518922
+        ]
+      }
+    },
+    {
+      "frame": 47,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2056,
+      "inlier_ratio": 0.8287,
+      "d_L": 0.002098,
+      "stage_ms": 57.215,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          273.0107116699219,
+          90.75868225097656
+        ],
+        [
+          385.1622009277344,
+          89.96897888183594
+        ],
+        [
+          385.07177734375,
+          262.2143859863281
+        ],
+        [
+          272.9202880859375,
+          263.00408935546875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          273.0107116699219,
+          90.75868225097656
+        ],
+        [
+          385.1622009277344,
+          89.96897888183594
+        ],
+        [
+          385.07177734375,
+          262.2143859863281
+        ],
+        [
+          272.9202880859375,
+          263.00408935546875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8761835928384579,
+          -0.0007065140132313229,
+          273.0107194258193
+        ],
+        [
+          -0.006169542599843674,
+          1.3456672417000461,
+          90.75868195445736
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.207863,
+        0.39981,
+        0.518367
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.207863,
+          0.39981,
+          0.518367
+        ]
+      }
+    },
+    {
+      "frame": 48,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1354,
+      "inlier_ratio": 0.8361,
+      "d_L": 0.006269,
+      "stage_ms": 57.67,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          276.04058837890625,
+          89.99773406982422
+        ],
+        [
+          387.84228515625,
+          89.77042388916016
+        ],
+        [
+          387.7885437011719,
+          262.5223693847656
+        ],
+        [
+          275.98687744140625,
+          262.74969482421875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          276.04058837890625,
+          89.99773406982422
+        ],
+        [
+          387.84228515625,
+          89.77042388916016
+        ],
+        [
+          387.7885437011719,
+          262.5223693847656
+        ],
+        [
+          275.98687744140625,
+          262.74969482421875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8734506697617656,
+          -0.00041970706262703747,
+          276.0406015681449
+        ],
+        [
+          -0.0017758587690958148,
+          1.3496246928156093,
+          89.99773159989884
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.206575,
+        0.399284,
+        0.517217
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.206575,
+          0.399284,
+          0.517217
+        ]
+      }
+    },
+    {
+      "frame": 49,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1524,
+      "inlier_ratio": 0.8314,
+      "d_L": 0.001521,
+      "stage_ms": 56.32,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          278.8623352050781,
+          89.87680053710938
+        ],
+        [
+          390.6385192871094,
+          89.51193237304688
+        ],
+        [
+          390.5066223144531,
+          261.67529296875
+        ],
+        [
+          278.7304382324219,
+          262.0401611328125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          278.8623352050781,
+          89.87680053710938
+        ],
+        [
+          390.6385192871094,
+          89.51193237304688
+        ],
+        [
+          390.5066223144531,
+          261.67529296875
+        ],
+        [
+          278.7304382324219,
+          262.0401611328125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.873251475964578,
+          -0.001030474461217868,
+          278.8623255275323
+        ],
+        [
+          -0.0028505259275802106,
+          1.3450263001295906,
+          89.87680327796278
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.205661,
+        0.398992,
+        0.516201
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.205661,
+          0.398992,
+          0.516201
+        ]
+      }
+    },
+    {
+      "frame": 50,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1034,
+      "inlier_ratio": 0.8297,
+      "d_L": 0.002658,
+      "stage_ms": 56.991,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          281.28265380859375,
+          89.41268920898438
+        ],
+        [
+          393.8713073730469,
+          89.140625
+        ],
+        [
+          393.63848876953125,
+          261.4556884765625
+        ],
+        [
+          281.0498352050781,
+          261.727783203125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          281.28265380859375,
+          89.41268920898438
+        ],
+        [
+          393.8713073730469,
+          89.140625
+        ],
+        [
+          393.63848876953125,
+          261.4556884765625
+        ],
+        [
+          281.0498352050781,
+          261.727783203125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8795988515262781,
+          -0.00181879745604018,
+          281.28264831132617
+        ],
+        [
+          -0.0021254943248180352,
+          1.346211551887944,
+          89.41268979446774
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.204404,
+        0.39859,
+        0.51561
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.204404,
+          0.39859,
+          0.51561
+        ]
+      }
+    },
+    {
+      "frame": 51,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2175,
+      "inlier_ratio": 0.8409,
+      "d_L": 0.001777,
+      "stage_ms": 56.935,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          283.7578430175781,
+          89.47251892089844
+        ],
+        [
+          396.68035888671875,
+          88.21678924560547
+        ],
+        [
+          396.8322448730469,
+          261.18914794921875
+        ],
+        [
+          283.90972900390625,
+          262.44488525390625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          283.7578430175781,
+          89.47251892089844
+        ],
+        [
+          396.68035888671875,
+          88.21678924560547
+        ],
+        [
+          396.8322448730469,
+          261.18914794921875
+        ],
+        [
+          283.90972900390625,
+          262.44488525390625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8822072049858904,
+          0.001186549118981477,
+          283.75783845773896
+        ],
+        [
+          -0.00981035938860209,
+          1.3513465832851939,
+          89.47252247008149
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.203577,
+        0.398493,
+        0.515239
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.203577,
+          0.398493,
+          0.515239
+        ]
+      }
+    },
+    {
+      "frame": 52,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1075,
+      "inlier_ratio": 0.8356,
+      "d_L": 0.001742,
+      "stage_ms": 58.212,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          286.8934631347656,
+          89.07181549072266
+        ],
+        [
+          399.06573486328125,
+          88.35968780517578
+        ],
+        [
+          399.15277099609375,
+          261.330078125
+        ],
+        [
+          286.98046875,
+          262.0422058105469
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          286.8934631347656,
+          89.07181549072266
+        ],
+        [
+          399.06573486328125,
+          88.35968780517578
+        ],
+        [
+          399.15277099609375,
+          261.330078125
+        ],
+        [
+          286.98046875,
+          262.0422058105469
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8763460161446861,
+          0.0006797015717936801,
+          286.8934706210065
+        ],
+        [
+          -0.005563478991150585,
+          1.3513311881038532,
+          89.07181412644135
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.202894,
+        0.398239,
+        0.514904
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.202894,
+          0.398239,
+          0.514904
+        ]
+      }
+    },
+    {
+      "frame": 53,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2357,
+      "inlier_ratio": 0.8282,
+      "d_L": 0.002094,
+      "stage_ms": 54.39,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          289.955810546875,
+          88.89933776855469
+        ],
+        [
+          401.8064880371094,
+          88.11529541015625
+        ],
+        [
+          401.8306884765625,
+          260.3422546386719
+        ],
+        [
+          289.9800109863281,
+          261.12628173828125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          289.955810546875,
+          88.89933776855469
+        ],
+        [
+          401.8064880371094,
+          88.11529541015625
+        ],
+        [
+          401.8306884765625,
+          260.3422546386719
+        ],
+        [
+          289.9800109863281,
+          261.12628173828125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.873833507276015,
+          0.00018913399942315146,
+          289.95579557071983
+        ],
+        [
+          -0.0061253385697553515,
+          1.3455231773713627,
+          88.89934095069387
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.201758,
+        0.398015,
+        0.514552
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.201758,
+          0.398015,
+          0.514552
+        ]
+      }
+    },
+    {
+      "frame": 54,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0528,
+      "inlier_ratio": 0.8304,
+      "d_L": 0.001621,
+      "stage_ms": 53.47,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          292.8449401855469,
+          88.85282135009766
+        ],
+        [
+          404.4664611816406,
+          87.79319763183594
+        ],
+        [
+          404.5661926269531,
+          260.0511474609375
+        ],
+        [
+          292.9446716308594,
+          261.11077880859375
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          292.8449401855469,
+          88.85282135009766
+        ],
+        [
+          404.4664611816406,
+          87.79319763183594
+        ],
+        [
+          404.5661926269531,
+          260.0511474609375
+        ],
+        [
+          292.9446716308594,
+          261.11077880859375
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.872043047293129,
+          0.0007791452562185476,
+          292.8449434472082
+        ],
+        [
+          -0.008278307286635773,
+          1.3457652355201104,
+          88.85282375607605
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.200539,
+        0.397848,
+        0.514141
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.200539,
+          0.397848,
+          0.514141
+        ]
+      }
+    },
+    {
+      "frame": 55,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1431,
+      "inlier_ratio": 0.8351,
+      "d_L": 0.005051,
+      "stage_ms": 55.093,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          295.3822937011719,
+          88.52327728271484
+        ],
+        [
+          407.6242980957031,
+          87.5740737915039
+        ],
+        [
+          407.6144714355469,
+          260.3761291503906
+        ],
+        [
+          295.3724670410156,
+          261.3253479003906
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          295.3822937011719,
+          88.52327728271484
+        ],
+        [
+          407.6242980957031,
+          87.5740737915039
+        ],
+        [
+          407.6144714355469,
+          260.3761291503906
+        ],
+        [
+          295.3724670410156,
+          261.3253479003906
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8768907248799056,
+          -7.684638879559346e-05,
+          295.38230109357517
+        ],
+        [
+          -0.0074156323243197205,
+          1.3500161421522392,
+          88.52327925562335
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.20127,
+        0.397718,
+        0.513613
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.20127,
+          0.397718,
+          0.513613
+        ]
+      }
+    },
+    {
+      "frame": 56,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1132,
+      "inlier_ratio": 0.8354,
+      "d_L": 0.00491,
+      "stage_ms": 56.595,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          297.92974853515625,
+          88.49738311767578
+        ],
+        [
+          410.80303955078125,
+          87.5251235961914
+        ],
+        [
+          410.7300720214844,
+          260.2983703613281
+        ],
+        [
+          297.85675048828125,
+          261.2706298828125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          297.92974853515625,
+          88.49738311767578
+        ],
+        [
+          410.80303955078125,
+          87.5251235961914
+        ],
+        [
+          410.7300720214844,
+          260.2983703613281
+        ],
+        [
+          297.85675048828125,
+          261.2706298828125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.881822681006355,
+          -0.0005702060535122828,
+          297.92973880744256
+        ],
+        [
+          -0.007595771363237415,
+          1.3497908984111318,
+          88.4973865521089
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.200421,
+        0.397572,
+        0.513617
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.200421,
+          0.397572,
+          0.513617
+        ]
+      }
+    },
+    {
+      "frame": 57,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.113,
+      "inlier_ratio": 0.8353,
+      "d_L": 0.001144,
+      "stage_ms": 58.833,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          300.9684143066406,
+          88.32418060302734
+        ],
+        [
+          413.08270263671875,
+          87.22232055664062
+        ],
+        [
+          413.1947937011719,
+          260.2588806152344
+        ],
+        [
+          301.08050537109375,
+          261.3607482910156
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          300.9684143066406,
+          88.32418060302734
+        ],
+        [
+          413.08270263671875,
+          87.22232055664062
+        ],
+        [
+          413.1947937011719,
+          260.2588806152344
+        ],
+        [
+          301.08050537109375,
+          261.3607482910156
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8758929715174879,
+          0.0008756164851677444,
+          300.96841111360635
+        ],
+        [
+          -0.008608280657706168,
+          1.3518481073534367,
+          88.32417943020229
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.199451,
+        0.397509,
+        0.513601
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.199451,
+          0.397509,
+          0.513601
+        ]
+      }
+    },
+    {
+      "frame": 58,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0823,
+      "inlier_ratio": 0.8336,
+      "d_L": 0.001568,
+      "stage_ms": 54.974,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          304.06781005859375,
+          88.18675231933594
+        ],
+        [
+          415.70953369140625,
+          87.274658203125
+        ],
+        [
+          415.73406982421875,
+          260.21636962890625
+        ],
+        [
+          304.0923767089844,
+          261.12847900390625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          304.06781005859375,
+          88.18675231933594
+        ],
+        [
+          415.70953369140625,
+          87.274658203125
+        ],
+        [
+          415.73406982421875,
+          260.21636962890625
+        ],
+        [
+          304.0923767089844,
+          261.12847900390625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8722009359541213,
+          0.00019188347827453104,
+          304.06780105700096
+        ],
+        [
+          -0.007125754440200878,
+          1.3511070847167792,
+          88.18675566773844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.199018,
+        0.39742,
+        0.513776
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.199018,
+          0.39742,
+          0.513776
+        ]
+      }
+    },
+    {
+      "frame": 59,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1391,
+      "inlier_ratio": 0.8366,
+      "d_L": 0.002266,
+      "stage_ms": 55.803,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          306.9266052246094,
+          87.84370422363281
+        ],
+        [
+          418.48651123046875,
+          87.27650451660156
+        ],
+        [
+          418.5286560058594,
+          260.7356872558594
+        ],
+        [
+          306.9687194824219,
+          261.3028869628906
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          306.9266052246094,
+          87.84370422363281
+        ],
+        [
+          418.48651123046875,
+          87.27650451660156
+        ],
+        [
+          418.5286560058594,
+          260.7356872558594
+        ],
+        [
+          306.9687194824219,
+          261.3028869628906
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.871561846488544,
+          0.00032912164576290505,
+          306.92659126512143
+        ],
+        [
+          -0.0044312434070477025,
+          1.3551498310513934,
+          87.84370612522106
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.198729,
+        0.397316,
+        0.513581
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.198729,
+          0.397316,
+          0.513581
+        ]
+      }
+    },
+    {
+      "frame": 60,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1243,
+      "inlier_ratio": 0.8395,
+      "d_L": 0.001384,
+      "stage_ms": 56.409,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          309.2520446777344,
+          88.21290588378906
+        ],
+        [
+          421.64398193359375,
+          86.74717712402344
+        ],
+        [
+          421.7123107910156,
+          260.40411376953125
+        ],
+        [
+          309.32037353515625,
+          261.8698425292969
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          309.2520446777344,
+          88.21290588378906
+        ],
+        [
+          421.64398193359375,
+          86.74717712402344
+        ],
+        [
+          421.7123107910156,
+          260.40411376953125
+        ],
+        [
+          309.32037353515625,
+          261.8698425292969
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8780619298194734,
+          0.0005338329704919618,
+          309.2520391416395
+        ],
+        [
+          -0.01145102587619514,
+          1.3566948668392744,
+          88.2129088775067
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.198254,
+        0.397366,
+        0.51346
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.198254,
+          0.397366,
+          0.51346
+        ]
+      }
+    },
+    {
+      "frame": 61,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1195,
+      "inlier_ratio": 0.8449,
+      "d_L": 0.002737,
+      "stage_ms": 56.201,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          311.74835205078125,
+          87.82015991210938
+        ],
+        [
+          424.7471618652344,
+          86.68828582763672
+        ],
+        [
+          424.81329345703125,
+          260.9022216796875
+        ],
+        [
+          311.8144836425781,
+          262.0340881347656
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          311.74835205078125,
+          87.82015991210938
+        ],
+        [
+          424.7471618652344,
+          86.68828582763672
+        ],
+        [
+          424.81329345703125,
+          260.9022216796875
+        ],
+        [
+          311.8144836425781,
+          262.0340881347656
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8828032268669925,
+          0.0005166871986066911,
+          311.7483409069274
+        ],
+        [
+          -0.008842763459264043,
+          1.3610463731091365,
+          87.82015789523784
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.198741,
+        0.397292,
+        0.513278
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.198741,
+          0.397292,
+          0.513278
+        ]
+      }
+    },
+    {
+      "frame": 62,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1624,
+      "inlier_ratio": 0.8312,
+      "d_L": 0.002962,
+      "stage_ms": 55.156,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          314.895263671875,
+          88.12366485595703
+        ],
+        [
+          427.0740051269531,
+          86.9948959350586
+        ],
+        [
+          427.22113037109375,
+          260.4133605957031
+        ],
+        [
+          315.04241943359375,
+          261.5421142578125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          314.895263671875,
+          88.12366485595703
+        ],
+        [
+          427.0740051269531,
+          86.9948959350586
+        ],
+        [
+          427.22113037109375,
+          260.4133605957031
+        ],
+        [
+          315.04241943359375,
+          261.5421142578125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8763963748689346,
+          0.0011495659024558164,
+          314.8952487210955
+        ],
+        [
+          -0.008818514158541938,
+          1.3548316635572655,
+          88.12366670388855
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.198103,
+        0.397267,
+        0.513177
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.198103,
+          0.397267,
+          0.513177
+        ]
+      }
+    },
+    {
+      "frame": 63,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1149,
+      "inlier_ratio": 0.8297,
+      "d_L": 0.001138,
+      "stage_ms": 55.495,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          317.99273681640625,
+          88.22827911376953
+        ],
+        [
+          429.85882568359375,
+          87.22150421142578
+        ],
+        [
+          429.8073425292969,
+          260.2069091796875
+        ],
+        [
+          317.9412536621094,
+          261.21368408203125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          317.99273681640625,
+          88.22827911376953
+        ],
+        [
+          429.85882568359375,
+          87.22150421142578
+        ],
+        [
+          429.8073425292969,
+          260.2069091796875
+        ],
+        [
+          317.9412536621094,
+          261.21368408203125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8739537635428394,
+          -0.00040219506091256893,
+          317.9927319173935
+        ],
+        [
+          -0.00786542557093309,
+          1.3514485907915355,
+          88.2282816128297
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.197772,
+        0.39723,
+        0.513255
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.197772,
+          0.39723,
+          0.513255
+        ]
+      }
+    },
+    {
+      "frame": 64,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1103,
+      "inlier_ratio": 0.832,
+      "d_L": 0.000567,
+      "stage_ms": 56.763,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          320.91278076171875,
+          88.29698181152344
+        ],
+        [
+          432.52392578125,
+          87.51256561279297
+        ],
+        [
+          432.50830078125,
+          260.2650146484375
+        ],
+        [
+          320.89715576171875,
+          261.0494384765625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          320.91278076171875,
+          88.29698181152344
+        ],
+        [
+          432.52392578125,
+          87.51256561279297
+        ],
+        [
+          432.50830078125,
+          260.2650146484375
+        ],
+        [
+          320.89715576171875,
+          261.0494384765625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8719620196352321,
+          -0.00012203182835541945,
+          320.9127661067738
+        ],
+        [
+          -0.006128259063276043,
+          1.3496287346795293,
+          88.296980064197
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.197647,
+        0.397189,
+        0.513375
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.197647,
+          0.397189,
+          0.513375
+        ]
+      }
+    },
+    {
+      "frame": 65,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0984,
+      "inlier_ratio": 0.8309,
+      "d_L": 0.001573,
+      "stage_ms": 60.977,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          323.4920349121094,
+          88.14713287353516
+        ],
+        [
+          435.80926513671875,
+          88.10819244384766
+        ],
+        [
+          435.5394287109375,
+          260.7265319824219
+        ],
+        [
+          323.22216796875,
+          260.7654724121094
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          323.4920349121094,
+          88.14713287353516
+        ],
+        [
+          435.80926513671875,
+          88.10819244384766
+        ],
+        [
+          435.5394287109375,
+          260.7265319824219
+        ],
+        [
+          323.22216796875,
+          260.7654724121094
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8774784023581129,
+          -0.002108243307764481,
+          323.4920404059887
+        ],
+        [
+          -0.0003041962188480302,
+          1.348580715730624,
+          88.14713562191676
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.197494,
+        0.397207,
+        0.513245
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.197494,
+          0.397207,
+          0.513245
+        ]
+      }
+    },
+    {
+      "frame": 66,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0967,
+      "inlier_ratio": 0.8271,
+      "d_L": 0.00192,
+      "stage_ms": 56.982,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          325.9391784667969,
+          88.62612915039062
+        ],
+        [
+          439.00909423828125,
+          88.2064437866211
+        ],
+        [
+          438.72857666015625,
+          260.54833984375
+        ],
+        [
+          325.6586608886719,
+          260.968017578125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          325.9391784667969,
+          88.62612915039062
+        ],
+        [
+          439.00909423828125,
+          88.2064437866211
+        ],
+        [
+          438.72857666015625,
+          260.54833984375
+        ],
+        [
+          325.6586608886719,
+          260.968017578125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8833586347358033,
+          -0.0021915546512196724,
+          325.93916566518703
+        ],
+        [
+          -0.0032787893527510383,
+          1.3464210619005843,
+          88.62613128312921
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.198008,
+        0.397178,
+        0.513192
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.198008,
+          0.397178,
+          0.513192
+        ]
+      }
+    },
+    {
+      "frame": 67,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.165,
+      "inlier_ratio": 0.8258,
+      "d_L": 0.001094,
+      "stage_ms": 56.375,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          329.00701904296875,
+          88.38854217529297
+        ],
+        [
+          441.22283935546875,
+          88.22525787353516
+        ],
+        [
+          441.06231689453125,
+          261.3420715332031
+        ],
+        [
+          328.8464660644531,
+          261.5053405761719
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          329.00701904296875,
+          88.38854217529297
+        ],
+        [
+          441.22283935546875,
+          88.22525787353516
+        ],
+        [
+          441.06231689453125,
+          261.3420715332031
+        ],
+        [
+          328.8464660644531,
+          261.5053405761719
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8766861305206454,
+          -0.001254289949219422,
+          329.0070076455463
+        ],
+        [
+          -0.001275683104198348,
+          1.3524750185929126,
+          88.38854471532878
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.198739,
+        0.397142,
+        0.513135
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.198739,
+          0.397142,
+          0.513135
+        ]
+      }
+    },
+    {
+      "frame": 68,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.0872,
+      "inlier_ratio": 0.8233,
+      "d_L": 0.002016,
+      "stage_ms": 56.12,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          332.090087890625,
+          88.55416107177734
+        ],
+        [
+          443.923095703125,
+          88.47189331054688
+        ],
+        [
+          443.64007568359375,
+          261.5537109375
+        ],
+        [
+          331.8070373535156,
+          261.635986328125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          332.090087890625,
+          88.55416107177734
+        ],
+        [
+          443.923095703125,
+          88.47189331054688
+        ],
+        [
+          443.64007568359375,
+          261.5537109375
+        ],
+        [
+          331.8070373535156,
+          261.635986328125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8736955044039563,
+          -0.002211353217135369,
+          332.0900898921971
+        ],
+        [
+          -0.0006427315925326459,
+          1.352201656025416,
+          88.55416074519756
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.198759,
+        0.397265,
+        0.513108
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.198759,
+          0.397265,
+          0.513108
+        ]
+      }
+    },
+    {
+      "frame": 69,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.1328,
+      "inlier_ratio": 0.8356,
+      "d_L": 0.001715,
+      "stage_ms": 58.137,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          334.9154357910156,
+          89.2203598022461
+        ],
+        [
+          446.654541015625,
+          88.99909973144531
+        ],
+        [
+          446.4638366699219,
+          261.3360290527344
+        ],
+        [
+          334.7247314453125,
+          261.55731201171875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          334.9154357910156,
+          89.2203598022461
+        ],
+        [
+          446.654541015625,
+          88.99909973144531
+        ],
+        [
+          446.4638366699219,
+          261.3360290527344
+        ],
+        [
+          334.7247314453125,
+          261.55731201171875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8729618187943134,
+          -0.0014899498149786913,
+          334.9154373416521
+        ],
+        [
+          -0.001728617866897144,
+          1.3463823302217095,
+          89.22036346090373
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.198418,
+        0.397439,
+        0.51293
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.198418,
+          0.397439,
+          0.51293
+        ]
+      }
+    },
+    {
+      "frame": 70,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.149,
+      "inlier_ratio": 0.8278,
+      "d_L": 0.014078,
+      "stage_ms": 54.035,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          337.3396301269531,
+          89.32933044433594
+        ],
+        [
+          449.8909912109375,
+          89.38367462158203
+        ],
+        [
+          449.6363220214844,
+          261.56951904296875
+        ],
+        [
+          337.0849304199219,
+          261.51519775390625
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          337.3396301269531,
+          89.32933044433594
+        ],
+        [
+          449.8909912109375,
+          89.38367462158203
+        ],
+        [
+          449.6363220214844,
+          261.56951904296875
+        ],
+        [
+          337.0849304199219,
+          261.51519775390625
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8793076427280464,
+          -0.00198978956702067,
+          337.3396372867817
+        ],
+        [
+          0.00042458451601445056,
+          1.3452019652771376,
+          89.32933398950006
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.200037,
+        0.398517,
+        0.5142
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.200037,
+          0.398517,
+          0.5142
+        ]
+      }
+    },
+    {
+      "frame": 71,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.3102,
+      "inlier_ratio": 0.8359,
+      "d_L": 0.004098,
+      "stage_ms": 51.265,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          339.8253479003906,
+          89.56243133544922
+        ],
+        [
+          452.9058532714844,
+          88.86114501953125
+        ],
+        [
+          452.7514343261719,
+          262.51422119140625
+        ],
+        [
+          339.6709289550781,
+          263.21551513671875
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          339.8253479003906,
+          89.56243133544922
+        ],
+        [
+          452.9058532714844,
+          88.86114501953125
+        ],
+        [
+          452.7514343261719,
+          262.51422119140625
+        ],
+        [
+          339.6709289550781,
+          263.21551513671875
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8834414582836588,
+          -0.00120646830567082,
+          339.82535521006497
+        ],
+        [
+          -0.00547880418830665,
+          1.3566647659113527,
+          89.56243395260329
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.202299,
+        0.399416,
+        0.515439
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.202299,
+          0.399416,
+          0.515439
+        ]
+      }
+    },
+    {
+      "frame": 72,
+      "state": "TRACKING",
+      "is_reset": false,
+      "clamped": false,
+      "reset_reason": "",
+      "reprojection_error": 0.2959,
+      "inlier_ratio": 0.8248,
+      "d_L": 0.002694,
+      "stage_ms": 54.006,
+      "mode": "local_gaussian",
+      "sprite_name": "ref_canonical_sprite.png",
+      "sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "prev_sprite_path": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\run\\keyframes\\kf_0000_ref_canonical_sprite.png",
+      "crossfade_alpha": 1.0,
+      "quad_px": [
+        [
+          342.8241882324219,
+          90.45868682861328
+        ],
+        [
+          454.1775817871094,
+          89.00354766845703
+        ],
+        [
+          455.0064392089844,
+          262.25006103515625
+        ],
+        [
+          343.6530456542969,
+          263.7052001953125
+        ]
+      ],
+      "prev_quad_px": [
+        [
+          342.8241882324219,
+          90.45868682861328
+        ],
+        [
+          454.1775817871094,
+          89.00354766845703
+        ],
+        [
+          455.0064392089844,
+          262.25006103515625
+        ],
+        [
+          343.6530456542969,
+          263.7052001953125
+        ]
+      ],
+      "transform_3x3": [
+        [
+          0.8699483055034377,
+          0.006475548548994418,
+          342.8241796522712
+        ],
+        [
+          -0.011368250095531688,
+          1.3534885036284985,
+          90.45868816660806
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "linear_gain_rgb": [
+        1.204518,
+        0.399927,
+        0.516095
+      ],
+      "color_match": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "gain_rgb": [
+          1.204518,
+          0.399927,
+          0.516095
+        ]
+      }
+    }
+  ]
+}

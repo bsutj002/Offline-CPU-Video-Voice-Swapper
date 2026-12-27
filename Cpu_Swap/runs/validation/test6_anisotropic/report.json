@@ -1,0 +1,76 @@
+{
+  "test_name": "Test 6: Anisotropic Aspect-Ratio Stress Suite",
+  "mode": "local_gaussian",
+  "test_6a_stretch": {
+    "subcase": "test6a_stretch",
+    "sx": 1.35,
+    "sy": 1.6,
+    "input_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6a_stretch\\input_test6a_stretch.mp4",
+    "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6a_stretch\\output_test6a_stretch.mp4",
+    "frame_count": 72,
+    "mean_drift_px": 6.71,
+    "max_drift_px": 6.95,
+    "max_reproj_px": 0.346,
+    "non_init_resets": 0,
+    "clamp_count": 0,
+    "mean_roi_luminance_mismatch_luma255": 1.01,
+    "max_roi_luminance_mismatch_luma255": 2.45,
+    "middleware_ms_stats": {
+      "mean": 56.379,
+      "p95": 60.892,
+      "max": 116.96
+    },
+    "timing": {
+      "stage1_2_supervisor_gimp_sec": 10.566,
+      "stage1_2_ms_per_frame": 146.75,
+      "stage3_blender_sec": 2.316,
+      "stage3_ms_per_frame": 32.17,
+      "stage4_voice_dsp_sec": 0.657,
+      "stage4_ms_per_frame": 9.13,
+      "total_sec": 13.539,
+      "total_ms_per_frame": 188.05
+    },
+    "peak_ram_mb": {
+      "opencv_supervisor_mb": 108.04,
+      "gimp3_mb": 403.12,
+      "blender_mb": 330.68,
+      "voice_dsp_ffmpeg_mb": 90.46
+    }
+  },
+  "test_6b_squash": {
+    "subcase": "test6b_squash",
+    "sx": 0.65,
+    "sy": 0.8,
+    "input_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\input_test6b_squash.mp4",
+    "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\validation\\test6_anisotropic\\test6b_squash\\output_test6b_squash.mp4",
+    "frame_count": 72,
+    "mean_drift_px": 0.92,
+    "max_drift_px": 1.16,
+    "max_reproj_px": 1.085,
+    "non_init_resets": 0,
+    "clamp_count": 0,
+    "mean_roi_luminance_mismatch_luma255": 1.71,
+    "max_roi_luminance_mismatch_luma255": 3.79,
+    "middleware_ms_stats": {
+      "mean": 55.885,
+      "p95": 59.228,
+      "max": 110.051
+    },
+    "timing": {
+      "stage1_2_supervisor_gimp_sec": 10.08,
+      "stage1_2_ms_per_frame": 140.0,
+      "stage3_blender_sec": 2.203,
+      "stage3_ms_per_frame": 30.6,
+      "stage4_voice_dsp_sec": 0.59,
+      "stage4_ms_per_frame": 8.19,
+      "total_sec": 12.873,
+      "total_ms_per_frame": 178.79
+    },
+    "peak_ram_mb": {
+      "opencv_supervisor_mb": 108.0,
+      "gimp3_mb": 402.84,
+      "blender_mb": 329.18,
+      "voice_dsp_ffmpeg_mb": 90.5
+    }
+  }
+}

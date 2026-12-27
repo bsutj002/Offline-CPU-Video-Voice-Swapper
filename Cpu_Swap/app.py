@@ -10,34 +10,84 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import subprocess
 import sys
 import time
 import uuid
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Set
 
-from fastapi.responses import FileResponse
 from nicegui import app as ng_app, ui
 
-from pipeline_config import MASTER_BLEND_PATH, PROJECT_ROOT, RUNS_DIR, discover_tools, ensure_project_dirs
+from pipeline_config import MASTER_BLEND_PATH, PROJECT_ROOT, RUNS_DIR, discover_tools, ensure_project_dirs, find_ffmpeg, find_ffprobe
 
 ensure_project_dirs()
-MEDIA_REGISTRY: Dict[str, Path] = {}
+PREVIEW_PROXY_CACHE: Dict[str, Path] = {}
 
 
-@ng_app.get("/media/{token}")
-def serve_media(token: str):
-    """Serve registered local video files with HTTP range support for HTML5 <video>."""
-    path = MEDIA_REGISTRY.get(token)
-    if path is None or not path.is_file():
-        return {"error": "Media not found"}
-    return FileResponse(str(path), media_type="video/mp4", filename=path.name)
+def _ensure_browser_playable_mp4(path: Path) -> Path:
+    """Transcode non-H.264/yuv420p inputs to a cached browser-playable MP4 preview without altering pipeline input."""
+    resolved = path.resolve()
+    key = f"{resolved}:{resolved.stat().st_mtime_ns}"
+    if key in PREVIEW_PROXY_CACHE and PREVIEW_PROXY_CACHE[key].is_file():
+        return PREVIEW_PROXY_CACHE[key]
+    try:
+        probe = subprocess.check_output(
+            [
+                find_ffprobe(),
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_entries",
+                "stream=codec_name,pix_fmt",
+                "-of",
+                "json",
+                str(resolved),
+            ],
+            text=True,
+        )
+        streams = json.loads(probe).get("streams", [])
+        if streams:
+            codec = streams[0].get("codec_name", "")
+            pix_fmt = streams[0].get("pix_fmt", "")
+            if codec == "h264" and pix_fmt == "yuv420p" and resolved.suffix.lower() == ".mp4":
+                return resolved
+        proxy_dir = RUNS_DIR / "_preview_cache"
+        proxy_dir.mkdir(parents=True, exist_ok=True)
+        proxy_mp4 = proxy_dir / f"{uuid.uuid5(uuid.NAMESPACE_URL, key).hex}.mp4"
+        if not proxy_mp4.is_file():
+            subprocess.run(
+                [
+                    find_ffmpeg(),
+                    "-y",
+                    "-i",
+                    str(resolved),
+                    "-c:v",
+                    "libx264",
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-preset",
+                    "ultrafast",
+                    "-c:a",
+                    "aac",
+                    "-movflags",
+                    "+faststart",
+                    str(proxy_mp4),
+                ],
+                capture_output=True,
+                check=True,
+            )
+        PREVIEW_PROXY_CACHE[key] = proxy_mp4
+        return proxy_mp4
+    except Exception:
+        return resolved
 
 
 def _register_media(path: Path) -> str:
-    token = uuid.uuid4().hex
-    MEDIA_REGISTRY[token] = path.resolve()
-    return f"/media/{token}?t={int(time.time() * 1000)}"
+    playable = _ensure_browser_playable_mp4(path).resolve()
+    media_url = ng_app.add_media_file(local_file=playable)
+    return f"{media_url}?t={playable.stat().st_mtime_ns}"
 
 
 class LocalPathPicker(ui.dialog):
@@ -144,6 +194,7 @@ async def _stream_subprocess(cmd: List[str], log_widget: ui.log, env: Optional[D
     return await proc.wait()
 
 
+@ui.page("/")
 def build_ui() -> None:
     ui.dark_mode().enable()
     sample_dir = PROJECT_ROOT / "sample_data"
@@ -293,7 +344,10 @@ def build_ui() -> None:
                 ui.label("Original Input Video").classes("text-sm font-semibold text-slate-300 mb-1")
                 orig_video_container = ui.column().classes("w-full")
                 with orig_video_container:
-                    ui.label("Select an input video and run the pipeline to preview.").classes("text-xs text-slate-500")
+                    if default_video and Path(default_video).is_file():
+                        ui.video(_register_media(Path(default_video))).classes("w-full rounded max-h-80")
+                    else:
+                        ui.label("Select an input video and run the pipeline to preview.").classes("text-xs text-slate-500")
 
             with ui.card().classes("bg-slate-900 border border-slate-800 p-3"):
                 ui.label("Final Swapped Composite Output").classes("text-sm font-semibold text-emerald-300 mb-1")
@@ -467,5 +521,4 @@ def build_ui() -> None:
 
 
 if __name__ in {"__main__", "__mp_main__"}:
-    build_ui()
     ui.run(title="CPU Subject & Voice Swap Dashboard", host="127.0.0.1", port=8080, reload=False, show=False)

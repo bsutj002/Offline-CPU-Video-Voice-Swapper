@@ -294,6 +294,9 @@ def _run_pipeline_monitored(
     skip_voice: bool = False,
     target_wav: Optional[Path] = None,
     occluder_mask: Optional[Path] = None,
+    ref_image: Optional[Path] = None,
+    ref_sprite: Optional[Path] = None,
+    mode: str = "local_gaussian",
 ) -> Dict[str, Any]:
     """Run the frozen sequential pipeline and collect per-stage timing and peak RAM."""
     tools = discover_tools()
@@ -301,19 +304,24 @@ def _run_pipeline_monitored(
     manifest_path = run_dir / "manifest.json"
     silent_mp4 = run_dir / "silent_composite.mp4"
 
+    eff_ref_img = ref_image or (sprites_dir / "sprite_00_front.png")
+    eff_ref_spr = ref_sprite or (sprites_dir / "sprite_00_front.png")
+
     cmd1 = [
         sys.executable,
         str(PROJECT_ROOT / "supervisor.py"),
         "--input-video",
         str(video_path),
         "--reference-image",
-        str(sprites_dir / "sprite_00_front.png"),
+        str(eff_ref_img),
         "--reference-sprite",
-        str(sprites_dir / "sprite_00_front.png"),
+        str(eff_ref_spr),
         "--run-dir",
         str(run_dir),
         "--threshold",
         str(threshold),
+        "--mode",
+        mode,
     ]
     if not use_gimp:
         cmd1.append("--no-gimp")
@@ -925,9 +933,147 @@ def run_test4_occlusions() -> Dict[str, Any]:
     return report
 
 
+def _run_anisotropic_subcase(
+    tdir: Path,
+    label: str,
+    sx: float,
+    sy: float,
+    ref_img_png: Path,
+    ref_spr_png: Path,
+) -> Dict[str, Any]:
+    """Generate an anisotropic aspect-ratio video (sx != sy) and run mode='local_gaussian'."""
+    sub_dir = tdir / label
+    sub_dir.mkdir(parents=True, exist_ok=True)
+    w, h, fps, n_frames = 640, 360, 24, 72  # 3.0 seconds
+    raw_mp4 = sub_dir / "_raw.mp4"
+    writer = cv2.VideoWriter(str(raw_mp4), cv2.VideoWriter_fourcc(*"mp4v"), float(fps), (w, h))
+    bg = _flat_bg(w, h)
+
+    gt_centers: List[Tuple[float, float]] = []
+    for i in range(n_frames):
+        frm = bg.copy()
+        cx = 200.0 + i * 2.8
+        cy = 180.0 + 5.0 * math.sin(i * 0.08)
+        gt_centers.append((cx, cy))
+        _draw_subject_card(frm, cx, cy, angle_deg=0.0, scale_x=sx, scale_y=sy)
+        writer.write(frm)
+    writer.release()
+
+    src_wav = sub_dir / "_src.wav"
+    in_mp4 = sub_dir / f"input_{label}.mp4"
+    sf.write(str(src_wav), _synth_voice(3.0, 140.0, 1.0), 44100, subtype="PCM_16")
+    _mux_audio(raw_mp4, src_wav, in_mp4, discover_tools()["ffmpeg"])
+    raw_mp4.unlink(missing_ok=True)
+    src_wav.unlink(missing_ok=True)
+
+    out_mp4 = sub_dir / f"output_{label}.mp4"
+    res = _run_pipeline_monitored(
+        run_dir=sub_dir / "run",
+        video_path=in_mp4,
+        sprites_dir=tdir,
+        output_mp4=out_mp4,
+        threshold=4.5,
+        use_gimp=True,
+        skip_voice=True,
+        ref_image=ref_img_png,
+        ref_sprite=ref_spr_png,
+        mode="local_gaussian",
+    )
+
+    man = res["manifest"]
+    frms = man["frames"]
+    drifts = []
+    for f in frms:
+        qc = np.array(f["quad_px"], dtype=np.float32).mean(axis=0)
+        gx, gy = gt_centers[int(f["frame"]) - 1]
+        drifts.append(math.hypot(float(qc[0]) - gx, float(qc[1]) - gy))
+
+    # Measure ROI luminance mismatch (/ 255)
+    cap_in = cv2.VideoCapture(str(in_mp4))
+    cap_out = cv2.VideoCapture(str(out_mp4))
+    roi_deltas = []
+    for f in frms:
+        ok1, fin = cap_in.read()
+        ok2, fout = cap_out.read()
+        if not ok1 or not ok2:
+            break
+        q = np.array(f["quad_px"], dtype=np.int32)
+        x0, y0 = max(0, int(q[:, 0].min())), max(0, int(q[:, 1].min()))
+        x1, y1 = min(w, int(q[:, 0].max())), min(h, int(q[:, 1].max()))
+        if x1 > x0 + 4 and y1 > y0 + 4:
+            in_g = float(cv2.cvtColor(fin[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY).mean())
+            out_g = float(cv2.cvtColor(fout[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY).mean())
+            roi_deltas.append(abs(out_g - in_g))
+    cap_in.release()
+    cap_out.release()
+
+    non_init_resets = sum(1 for f in frms if f["is_reset"] and f["frame"] > 1)
+    max_reproj = round(max(f["reprojection_error"] for f in frms), 3)
+
+    return {
+        "subcase": label,
+        "sx": sx,
+        "sy": sy,
+        "input_video": str(in_mp4),
+        "output_video": str(out_mp4),
+        "frame_count": res["frame_count"],
+        "mean_drift_px": round(float(np.mean(drifts)), 2),
+        "max_drift_px": round(float(np.max(drifts)), 2),
+        "max_reproj_px": max_reproj,
+        "non_init_resets": non_init_resets,
+        "clamp_count": man["clamp_count"],
+        "mean_roi_luminance_mismatch_luma255": round(float(np.mean(roi_deltas)), 2) if roi_deltas else 0.0,
+        "max_roi_luminance_mismatch_luma255": round(float(np.max(roi_deltas)), 2) if roi_deltas else 0.0,
+        "middleware_ms_stats": man["middleware_ms_stats"],
+        "timing": res["timing"],
+        "peak_ram_mb": res["peak_ram_mb"],
+    }
+
+
+def run_test6_anisotropic() -> Dict[str, Any]:
+    """Test 6: Anisotropic aspect-ratio stress suite (6A stretch, 6B squash) under local_gaussian."""
+    print("\n=== RUNNING TEST 6: ANISOTROPIC ASPECT-RATIO STRESS SUITE ===", flush=True)
+    tdir = VALIDATION_ROOT / "test6_anisotropic"
+    tdir.mkdir(parents=True, exist_ok=True)
+
+    # Canonical unscaled (sx=1.0, sy=1.0) reference image + single reference sprite PNG
+    ref_img_png = tdir / "ref_canonical_subject.png"
+    ref_spr_png = tdir / "ref_canonical_sprite.png"
+    bg_neutral = np.full((180, 180, 3), 65, dtype=np.uint8)
+    _draw_subject_card(bg_neutral, 90.0, 90.0, angle_deg=0.0, scale_x=1.0, scale_y=1.0)
+    # Save tightly bounded canonical reference image with alpha around the unscaled subject
+    ref_rgba = np.zeros((180, 180, 4), dtype=np.uint8)
+    ref_rgba[:, :, :3] = bg_neutral
+    ref_rgba[:, :, 3] = 255
+    # Zero out outer border alpha so Omega_ref collar separates cleanly
+    ref_rgba[:16, :, 3] = 0
+    ref_rgba[-16:, :, 3] = 0
+    ref_rgba[:, :24, 3] = 0
+    ref_rgba[:, -24:, 3] = 0
+    cv2.imwrite(str(ref_img_png), ref_rgba)
+
+    _build_sprite_bank(tdir / "_sprites_tmp")
+    # Use single RGBA PNG sprite
+    spr_data = cv2.imread(str(tdir / "_sprites_tmp" / "sprite_00_front.png"), cv2.IMREAD_UNCHANGED)
+    cv2.imwrite(str(ref_spr_png), spr_data)
+
+    res_6a = _run_anisotropic_subcase(tdir, "test6a_stretch", sx=1.35, sy=1.60, ref_img_png=ref_img_png, ref_spr_png=ref_spr_png)
+    res_6b = _run_anisotropic_subcase(tdir, "test6b_squash", sx=0.65, sy=0.80, ref_img_png=ref_img_png, ref_spr_png=ref_spr_png)
+
+    report = {
+        "test_name": "Test 6: Anisotropic Aspect-Ratio Stress Suite",
+        "mode": "local_gaussian",
+        "test_6a_stretch": res_6a,
+        "test_6b_squash": res_6b,
+    }
+    with open(tdir / "report.json", "w", encoding="utf-8") as fh:
+        json.dump(report, fh, indent=2)
+    return report
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run isolated 4-test validation suite.")
-    parser.add_argument("--test", type=int, choices=[1, 2, 3, 4], help="Run a single test (1-4), or omit for all 4.")
+    parser = argparse.ArgumentParser(description="Run isolated validation suite.")
+    parser.add_argument("--test", type=int, choices=[1, 2, 3, 4, 6], help="Run a single test (1-4 or 6), or omit for all.")
     args = parser.parse_args()
 
     ensure_project_dirs()
@@ -938,8 +1084,9 @@ def main() -> None:
         2: run_test2_jerky_motion,
         3: run_test3_lighting_blending,
         4: run_test4_occlusions,
+        6: run_test6_anisotropic,
     }
-    selected = [args.test] if args.test else [1, 2, 3, 4]
+    selected = [args.test] if args.test else [1, 2, 3, 4, 6]
     summary = {}
     for idx in selected:
         summary[f"test_{idx}"] = runners[idx]()
