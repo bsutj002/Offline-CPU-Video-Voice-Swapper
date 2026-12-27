@@ -22,15 +22,18 @@ Real-Time Geometric–Photometric Management: Continuously balances structural t
 
 Bounded Worst-Case Latency: Replaces unbounded full-frame re-detection with geodesic step clamping and persistent kernel daemons, preventing tail-latency spikes from destabilizing multi-minute renders.
 
-Benchmark Highlights (CPU)
+### Benchmark Highlights (CPU)
+
 Validated across four stress suites (quantization precision, jerky motion, sudden illumination steps, and foreground occlusions):
 
-Metric	Result	Notes
-EXR Quantization	512 / 512 levels	Lossless float32 readback in [0, 0.02]
-Middleware Latency	~44.7 ms/f mean (66.5 ms max)	Eliminated 760 ms/f jitter spikes
-Illumination Step Error	2.36 / 255 (0.75 transition step)	Linear pullback radiance transport across 25.45 step
-Occlusion Spike Recovery	5.03 px max reproj (0 resets)	Down from 668.52 px via Huber M-estimator gating
-Blender CPU / Voice DSP	~11 ms/f / ~5–10 ms/f	Steady-state batch evaluation
+| Metric | Result | Notes |
+| :--- | :--- | :--- |
+| **EXR Quantization** | `512 / 512` levels | Lossless float32 readback in `[0, 0.02]` |
+| **Middleware Latency** | `~44.7 ms/f` mean (`66.5 ms` max) | Eliminated `760 ms/f` jitter spikes |
+| **Illumination Step Error** | `2.36 / 255` (`0.75` transition step) | Linear pullback radiance transport across `25.45` step |
+| **Occlusion Spike Recovery** | `5.03 px` max reproj (`0` resets) | Down from `668.52 px` via Huber M-estimator gating |
+| **Blender CPU / Voice DSP** | `~11 ms/f` / `~5–10 ms/f` | Steady-state batch evaluation |
+```[cite: 1]
 
 ---
 
