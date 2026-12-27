@@ -1,4 +1,4 @@
-# geodesic-vfx
+# Offline CPU Video Voice Swapper
 
 A deterministic, CPU-first VFX and voice-swapping pipeline built entirely on open-source tools—combining **OpenCV**, **GIMP 3.2**, **Blender**, and **PyWorld** under a custom GUI orchestrator, with **zero neural network dependencies**.
 
