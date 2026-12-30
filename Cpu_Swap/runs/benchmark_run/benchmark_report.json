@@ -10,19 +10,19 @@
   "use_gimp_prep": true,
   "skip_voice_swap": false,
   "template_build_sec": 0.0,
-  "stage1_2_supervisor_gimp_sec": 10.441,
-  "stage1_2_ms_per_frame": 108.76,
+  "stage1_2_supervisor_gimp_sec": 8.775,
+  "stage1_2_ms_per_frame": 91.41,
   "middleware_ms_stats": {
-    "mean": 51.269,
-    "p95": 72.084,
-    "max": 90.81
+    "mean": 43.079,
+    "p95": 59.432,
+    "max": 79.125
   },
-  "stage3_blender_cpu_sec": 2.996,
-  "stage3_ms_per_frame": 31.21,
-  "stage4_voice_mux_sec": 0.946,
-  "stage4_ms_per_frame": 9.86,
-  "total_pipeline_sec": 14.383,
-  "total_ms_per_frame": 149.82,
-  "effective_fps": 6.67,
+  "stage3_blender_cpu_sec": 2.537,
+  "stage3_ms_per_frame": 26.43,
+  "stage4_voice_mux_sec": 1.465,
+  "stage4_ms_per_frame": 15.26,
+  "total_pipeline_sec": 12.777,
+  "total_ms_per_frame": 133.09,
+  "effective_fps": 7.51,
   "output_video": "C:\\Users\\sutji\\OneDrive\\Documents\\Cpu_Swap\\runs\\benchmark_run\\final_swapped.mp4"
 }

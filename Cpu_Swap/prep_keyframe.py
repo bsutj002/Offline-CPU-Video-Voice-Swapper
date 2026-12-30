@@ -13,29 +13,18 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from typing import Dict, Optional
 
 
-def _run_inside_gimp() -> None:
-    """Execute GIMP 3 Python-Fu non-destructive adjustment & export inside GIMP process."""
-    import gi
-
-    gi.require_version("Gimp", "3.0")
-    gi.require_version("Gegl", "0.4")
-    from gi.repository import Gimp, Gio  # type: ignore
-
-    job_path = os.environ.get("CPU_SWAP_GIMP_JOB_JSON")
-    if not job_path:
-        raise RuntimeError("CPU_SWAP_GIMP_JOB_JSON environment variable is required inside GIMP.")
-
-    with open(job_path, "r", encoding="utf-8") as fh:
-        job = json.load(fh)
-
-    in_path = str(Path(job["input_png"]).resolve())
-    out_path = str(Path(job["output_png"]).resolve())
+def _execute_gimp_job(job: Dict[str, object], Gimp, Gio) -> None:
+    """Execute one GIMP 3 non-destructive prep job using an active Gimp/Gio context."""
+    in_path = str(Path(str(job["input_png"])).resolve())
+    out_path = str(Path(str(job["output_png"])).resolve())
     target_w = int(job.get("target_width", 0))
     target_h = int(job.get("target_height", 0))
     brightness = float(job.get("brightness", 0.0))  # GIMP range [-0.5, 0.5]
@@ -100,6 +89,163 @@ def _run_inside_gimp() -> None:
         image.delete()
 
 
+def _run_inside_gimp() -> None:
+    """Execute single-shot GIMP 3 Python-Fu adjustment & export inside GIMP process."""
+    import gi
+
+    gi.require_version("Gimp", "3.0")
+    gi.require_version("Gegl", "0.4")
+    from gi.repository import Gimp, Gio  # type: ignore
+
+    job_path = os.environ.get("CPU_SWAP_GIMP_JOB_JSON")
+    if not job_path:
+        raise RuntimeError("CPU_SWAP_GIMP_JOB_JSON environment variable is required inside GIMP.")
+
+    with open(job_path, "r", encoding="utf-8") as fh:
+        job = json.load(fh)
+    _execute_gimp_job(job, Gimp, Gio)
+
+
+def _run_worker_inside_gimp() -> None:
+    """Persistent warm GIMP 3 worker loop eliminating cold-start latency across prep jobs."""
+    import gi
+
+    gi.require_version("Gimp", "3.0")
+    gi.require_version("Gegl", "0.4")
+    from gi.repository import Gimp, Gio  # type: ignore
+
+    wdir = Path(os.environ["CPU_SWAP_GIMP_WORKER_DIR"])
+    req_path = wdir / "req.json"
+    ack_path = wdir / "ack.json"
+    ack_tmp = wdir / "ack.tmp"
+    stop_path = wdir / "stop.flag"
+    ready_path = wdir / "ready.flag"
+    ready_path.write_text("1", encoding="utf-8")
+
+    while not stop_path.exists():
+        if req_path.exists():
+            try:
+                job = json.loads(req_path.read_text(encoding="utf-8"))
+                req_path.unlink(missing_ok=True)
+                t0 = time.perf_counter()
+                _execute_gimp_job(job, Gimp, Gio)
+                payload = {"ok": True, "inner_ms": round((time.perf_counter() - t0) * 1000.0, 2)}
+            except Exception as exc:
+                req_path.unlink(missing_ok=True)
+                payload = {"ok": False, "error": str(exc)}
+            ack_tmp.write_text(json.dumps(payload), encoding="utf-8")
+            os.replace(ack_tmp, ack_path)
+        time.sleep(0.005)
+
+
+class PersistentGimpWorker:
+    """Keeps a warm headless GIMP 3.2 process alive across multiple prep calls (Orchestrator Q5 hygiene)."""
+
+    def __init__(self, gimp_exe: Optional[str] = None, boot_timeout_s: float = 60.0) -> None:
+        self.gimp_exe = gimp_exe
+        self.boot_timeout_s = float(boot_timeout_s)
+        self._wdir: Optional[Path] = None
+        self._proc: Optional[subprocess.Popen[str]] = None
+        self.boot_ms: float = 0.0
+
+    def start(self) -> float:
+        """Boot the persistent headless GIMP worker and return cold boot time in ms."""
+        if self._proc is not None and self._proc.poll() is None:
+            return 0.0
+        from pipeline_config import find_gimp, gimp_env
+
+        gimp_bin = self.gimp_exe or find_gimp()
+        self._wdir = Path(tempfile.mkdtemp(prefix="cpu_swap_gimp_worker_"))
+        ready_path = self._wdir / "ready.flag"
+        env = gimp_env()
+        env["CPU_SWAP_GIMP_WORKER_DIR"] = str(self._wdir)
+        script_path = Path(__file__).resolve().as_posix()
+        batch_expr = f"exec(compile(open({script_path!r}, encoding='utf-8').read(), {script_path!r}, 'exec'))"
+
+        t0 = time.perf_counter()
+        self._proc = subprocess.Popen(
+            [
+                gimp_bin,
+                "-i",
+                "--no-data",
+                "--no-fonts",
+                "--batch-interpreter=python-fu-eval",
+                "-b",
+                batch_expr,
+                "--quit",
+            ],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        deadline = t0 + self.boot_timeout_s
+        while not ready_path.exists():
+            if self._proc.poll() is not None:
+                out = self._proc.stdout.read() if self._proc.stdout else ""
+                self.close()
+                raise RuntimeError(f"Persistent GIMP worker exited during boot (code={self._proc.returncode}): {out}")
+            if time.perf_counter() > deadline:
+                self.close()
+                raise TimeoutError(f"Persistent GIMP worker boot exceeded {self.boot_timeout_s}s.")
+            time.sleep(0.02)
+        self.boot_ms = (time.perf_counter() - t0) * 1000.0
+        return self.boot_ms
+
+    def run_job(self, job_payload: Dict[str, object], timeout_s: float = 60.0) -> Dict[str, object]:
+        """Dispatch a prep job to the running warm GIMP worker and return timing/status."""
+        if self._proc is None or self._proc.poll() is not None:
+            self.start()
+        assert self._wdir is not None and self._proc is not None
+        req_tmp = self._wdir / "req.tmp"
+        req_path = self._wdir / "req.json"
+        ack_path = self._wdir / "ack.json"
+        ack_path.unlink(missing_ok=True)
+
+        t0 = time.perf_counter()
+        req_tmp.write_text(json.dumps(job_payload), encoding="utf-8")
+        os.replace(req_tmp, req_path)
+
+        deadline = t0 + timeout_s
+        while not ack_path.exists():
+            if self._proc.poll() is not None:
+                out = self._proc.stdout.read() if self._proc.stdout else ""
+                raise RuntimeError(f"Persistent GIMP worker died mid-job (code={self._proc.returncode}): {out}")
+            if time.perf_counter() > deadline:
+                raise TimeoutError(f"Persistent GIMP job timed out after {timeout_s}s.")
+            time.sleep(0.005)
+        ack = json.loads(ack_path.read_text(encoding="utf-8"))
+        ack_path.unlink(missing_ok=True)
+        wall_ms = (time.perf_counter() - t0) * 1000.0
+        if not ack.get("ok"):
+            raise RuntimeError(f"Persistent GIMP job failed: {ack.get('error')}")
+        ack["wall_ms"] = round(wall_ms, 2)
+        return ack
+
+    def close(self) -> None:
+        if self._wdir is not None:
+            try:
+                (self._wdir / "stop.flag").write_text("1", encoding="utf-8")
+            except OSError:
+                pass
+        if self._proc is not None:
+            try:
+                self._proc.wait(timeout=10.0)
+            except subprocess.TimeoutExpired:
+                self._proc.kill()
+            self._proc = None
+        if self._wdir is not None:
+            shutil.rmtree(self._wdir, ignore_errors=True)
+            self._wdir = None
+
+    def __enter__(self) -> "PersistentGimpWorker":
+        self.start()
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self.close()
+
+
 def run_gimp_prep(
     input_png: str | Path,
     output_png: str | Path,
@@ -112,11 +258,11 @@ def run_gimp_prep(
     yellow_blue: float = 0.0,
     perspective_quad: Optional[list[float]] = None,
     gimp_exe: Optional[str] = None,
+    worker: Optional[PersistentGimpWorker] = None,
 ) -> Path:
     """Invoke headless GIMP 3 Python-Fu batch preparation on a sprite PNG."""
     from pipeline_config import find_gimp, gimp_env
 
-    gimp_bin = gimp_exe or find_gimp()
     out_path = Path(output_png).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -132,6 +278,14 @@ def run_gimp_prep(
         "yellow_blue": float(yellow_blue),
         "perspective_quad": perspective_quad,
     }
+
+    if worker is not None:
+        worker.run_job(job_payload)
+        if not out_path.is_file():
+            raise RuntimeError(f"Persistent GIMP prep did not produce output file: {out_path}")
+        return out_path
+
+    gimp_bin = gimp_exe or find_gimp()
 
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tmp:
         json.dump(job_payload, tmp)
@@ -190,8 +344,11 @@ def _cli() -> None:
     print(f"Prepared keyframe saved to {out}")
 
 
-if os.environ.get("CPU_SWAP_GIMP_JOB_JSON"):
-    # Running inside GIMP 3 python-fu-eval
+if os.environ.get("CPU_SWAP_GIMP_WORKER_DIR"):
+    # Running inside persistent warm GIMP 3 python-fu-eval worker
+    _run_worker_inside_gimp()
+elif os.environ.get("CPU_SWAP_GIMP_JOB_JSON"):
+    # Running inside single-shot GIMP 3 python-fu-eval
     _run_inside_gimp()
 elif __name__ == "__main__":
     _cli()

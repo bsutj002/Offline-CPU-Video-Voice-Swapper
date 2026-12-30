@@ -93,6 +93,7 @@ class FrameTelemetry:
     clamped: bool
     inlier_ratio: float
     quad_px: List[List[float]]
+    anchor_residual_px: float = 0.0
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -110,6 +111,8 @@ class PhotometricProjector:
 
     def project_frame(self, lin_lum: np.ndarray) -> np.ndarray:
         """Project full frame if local_gaussian; return linear luminance directly for patch_zscore."""
+        if not np.isfinite(lin_lum).all():
+            lin_lum = np.nan_to_num(lin_lum, nan=0.0, posinf=1.0, neginf=0.0).astype(np.float32)
         if self.mode == "local_gaussian":
             log_i = np.log(np.maximum(lin_lum, 0.0) + self.eps)
             mean_i = cv2.GaussianBlur(log_i, (0, 0), sigmaX=self.sigma, sigmaY=self.sigma)
@@ -120,6 +123,8 @@ class PhotometricProjector:
 
     def normalize_patch(self, patch: np.ndarray) -> np.ndarray:
         """Normalize warped 128x128 proxy patch according to active mode."""
+        if not np.isfinite(patch).all():
+            patch = np.nan_to_num(patch, nan=0.0, posinf=1.0, neginf=0.0).astype(np.float32)
         if self.mode == "patch_zscore":
             mu = float(patch.mean())
             sd = float(patch.std())
@@ -161,7 +166,17 @@ class InverseCompositionalAligner:
         sprite_lin_bgr = srgb_to_linear(sprite_proxy[:, :, :3])
 
         # Build canonical interior mask (Omega_ref) from reference image + background collar (dOmega_ref)
-        fg_bin = (align_alpha > 0.35).astype(np.uint8)
+        raw_fg_bin = (align_alpha > 0.35).astype(np.uint8)
+        raw_fg_px = int(raw_fg_bin.sum())
+        num_labels, _, cc_stats, _ = cv2.connectedComponentsWithStats(raw_fg_bin, connectivity=8)
+        fg_components = max(0, int(num_labels) - 1)
+        min_bbox_dim = 0
+        if fg_components > 0:
+            ws = cc_stats[1:, cv2.CC_STAT_WIDTH]
+            hs = cc_stats[1:, cv2.CC_STAT_HEIGHT]
+            min_bbox_dim = int(min(np.min(ws), np.min(hs)))
+
+        fg_bin = raw_fg_bin.copy()
         if int(fg_bin.sum()) < 64:
             fg_bin = np.ones((self.S, self.S), dtype=np.uint8)
         self.fg_mask = fg_bin.astype(bool)
@@ -248,6 +263,51 @@ class InverseCompositionalAligner:
                 }
             )
 
+        # Q1 Shadow-Gate Telemetry: compute mask & Hessian admissibility metrics without hard-blocking
+        sd_fine = self.levels[-1]["sd"]
+        H_raw = sd_fine.T @ sd_fine
+        H_reg = H_raw + 1e-3 * np.eye(6, dtype=np.float64)
+        ev_raw = np.linalg.eigvalsh(H_raw)
+        ev_reg = np.linalg.eigvalsh(H_reg)
+        lmin_raw = float(ev_raw[0])
+        lmin_reg = float(ev_reg[0])
+        lmax_reg = float(ev_reg[-1])
+        kappa_raw = float(ev_raw[-1] / lmin_raw) if lmin_raw > 1e-12 else float("inf")
+        kappa_reg = float(lmax_reg / max(1e-12, lmin_reg))
+        flat_patch = bool(lmin_raw < 100.0 or not np.isfinite(kappa_raw))
+        collar_px = int(self.collar_mask.sum())
+
+        shadow_reasons: List[str] = []
+        if raw_fg_px < 64:
+            shadow_reasons.append(f"raw_fg_empty({raw_fg_px}px)")
+        if min_bbox_dim <= 4:
+            shadow_reasons.append(f"thin_sliver_or_tiny(min_dim={min_bbox_dim}px)")
+        if fg_components > 1:
+            shadow_reasons.append(f"multi_component({fg_components})")
+        if collar_px < 24:
+            shadow_reasons.append(f"collar_empty({collar_px}px)")
+        if kappa_reg > 10000.0:
+            shadow_reasons.append(f"ill_conditioned_hessian(kappa={kappa_reg:.1f})")
+        if flat_patch:
+            shadow_reasons.append(f"flat_patch(lambda_min_raw={lmin_raw:.2f})")
+
+        self.admissibility_telemetry: Dict[str, Any] = {
+            "mode": projector.mode,
+            "raw_fg_px": raw_fg_px,
+            "fg_mask_px": int(self.fg_mask.sum()),
+            "collar_mask_px": collar_px,
+            "core_fg_mask_px": int(self.core_fg_mask.sum()),
+            "fg_components": fg_components,
+            "min_bbox_dim_px": min_bbox_dim,
+            "lambda_min_raw": round(lmin_raw, 6),
+            "lambda_min_reg": round(lmin_reg, 6),
+            "kappa_raw": round(kappa_raw, 2) if np.isfinite(kappa_raw) else float("inf"),
+            "kappa_reg": round(kappa_reg, 2),
+            "flat_patch_flag": flat_patch,
+            "shadow_reject": bool(len(shadow_reasons) > 0),
+            "shadow_reject_reasons": shadow_reasons,
+        }
+
     def _run_level_irls(
         self,
         phi_frame: np.ndarray,
@@ -326,6 +386,8 @@ class InverseCompositionalAligner:
         T_alt_128_to_img: Optional[np.ndarray] = None,
     ) -> Tuple[np.ndarray, float, float]:
         """Coarse-to-fine Huber IRLS alignment; optionally compares T_init vs Kalman T_alt."""
+        if phi_frame is None or phi_frame.size == 0 or not np.isfinite(phi_frame).all():
+            return T_init_128_to_img.copy(), 1e9, 0.0
         candidates = [T_init_128_to_img]
         if T_alt_128_to_img is not None:
             candidates.append(T_alt_128_to_img)
@@ -552,21 +614,26 @@ class KernelTransportMiddleware:
         T_prev: np.ndarray,
         T_cand: np.ndarray,
     ) -> Tuple[float, Optional[np.ndarray]]:
-        """Measure pixel reprojection residual r_t (px) between T_cand and physical LK flow."""
+        """Measure pixel reprojection residual r_t (px) between T_cand and physical LK flow.
+
+        Returns a strict missing-correspondence sentinel (> reproj_threshold_px) when
+        features are absent or flow drops out so consec_fail is never silently wiped.
+        """
+        missing_sentinel = float(self.reproj_threshold_px) + 5.4
         if self.pts_prev is None or len(self.pts_prev) < 6:
             self.pts_prev = self._seed_lk_points(prev_gray, T_prev)
         if self.pts_prev is None or len(self.pts_prev) < 6:
-            return 0.0, None
+            return missing_sentinel, None
 
         pts_next, st_f, _ = cv2.calcOpticalFlowPyrLK(prev_gray, curr_gray, self.pts_prev, None, **self.lk_params)
         pts_back, st_b, _ = cv2.calcOpticalFlowPyrLK(curr_gray, prev_gray, pts_next, None, **self.lk_params)
         if pts_next is None or pts_back is None:
-            return 9.9, None
+            return missing_sentinel, None
 
         fb = np.linalg.norm((self.pts_prev - pts_back).reshape(-1, 2), axis=1)
         ok = (st_f.reshape(-1) == 1) & (st_b.reshape(-1) == 1) & (fb < 2.5)
         if int(ok.sum()) < 4:
-            return 9.9, None
+            return missing_sentinel, None
 
         p0 = self.pts_prev.reshape(-1, 2)[ok]
         p1_flow = pts_next.reshape(-1, 2)[ok]
@@ -702,6 +769,8 @@ class KernelTransportMiddleware:
         self.T_prev = T_0_refined.copy()
         self.prev_gray = gray_0
         self.pts_prev = self._seed_lk_points(gray_0, T_0_refined)
+        self.T_anchor = T_0_refined.copy()
+        self.admissibility_telemetry = self.aligner.admissibility_telemetry
 
         ms = (time.perf_counter() - t0) * 1000.0
         return FrameTelemetry(
@@ -717,6 +786,7 @@ class KernelTransportMiddleware:
             clamped=False,
             inlier_ratio=round(inl_ratio, 4),
             quad_px=self._quad_from_T(T_0_refined).tolist(),
+            anchor_residual_px=0.0,
         )
 
     def step(self, frame_idx: int, frame_bgr: np.ndarray) -> FrameTelemetry:
@@ -724,6 +794,9 @@ class KernelTransportMiddleware:
         assert self.T_prev is not None and self.prev_gray is not None
         t0 = time.perf_counter()
         fh, fw = frame_bgr.shape[:2]
+
+        if not np.isfinite(frame_bgr).all():
+            frame_bgr = np.nan_to_num(frame_bgr, nan=0.0, posinf=255.0, neginf=0.0).astype(np.uint8)
 
         lin_bgr = srgb_to_linear(frame_bgr)
         lin_lum = linear_luminance_bgr(lin_bgr)
@@ -762,6 +835,18 @@ class KernelTransportMiddleware:
 
         L_bar_t, d_L = self.radiance.step(lin_bgr, T_t, reproj_px, self.reproj_threshold_px)
 
+        # Chart-staleness diagnostic ONLY (r_{t <- m}): photometric RMS vs canonical template
+        warped_diag = cv2.warpAffine(
+            phi_t,
+            T_t[:2, :],
+            (PROXY_SIZE, PROXY_SIZE),
+            flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+            borderMode=cv2.BORDER_REPLICATE,
+        )
+        if self.mode == "patch_zscore":
+            warped_diag = self.projector.normalize_patch(warped_diag)
+        anchor_res_diag = float(np.sqrt(np.mean((warped_diag[self.aligner.fg_mask] - self.aligner.phi_ref_128[self.aligner.fg_mask]) ** 2)))
+
         self.T_prev = T_t.copy()
         self.prev_gray = curr_gray
         if next_pts is not None and len(next_pts) >= 16 and not is_reset:
@@ -783,4 +868,5 @@ class KernelTransportMiddleware:
             clamped=clamped,
             inlier_ratio=round(inl_ratio, 4),
             quad_px=self._quad_from_T(T_t).tolist(),
+            anchor_residual_px=round(anchor_res_diag, 4),
         )

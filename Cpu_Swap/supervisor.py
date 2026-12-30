@@ -18,7 +18,7 @@ import cv2
 import numpy as np
 
 from pipeline.transport_middleware import FrameTelemetry, KernelTransportMiddleware, PhotometricMode
-from prep_keyframe import run_gimp_prep
+from prep_keyframe import PersistentGimpWorker, run_gimp_prep
 
 
 def _log(msg: str, log_cb: Optional[Callable[[str], None]] = None) -> None:
@@ -64,6 +64,7 @@ def _prep_canonical_keyframe(
     out_path: Path,
     use_gimp_prep: bool,
     log_cb: Optional[Callable[[str], None]] = None,
+    gimp_worker: Optional[PersistentGimpWorker] = None,
 ) -> Tuple[Path, float]:
     """Run GIMP 3.2 deterministically at initialization to produce canonical RGBA template PNG."""
     t0 = time.perf_counter()
@@ -86,6 +87,7 @@ def _prep_canonical_keyframe(
             cyan_red=0.0,
             magenta_green=0.0,
             yellow_blue=0.0,
+            worker=gimp_worker,
         )
     else:
         if img.shape[1] != tw or img.shape[0] != th:
@@ -105,6 +107,7 @@ def run_supervisor(
     occluder_mask_path: Optional[str | Path] = None,
     mode: PhotometricMode = "local_gaussian",
     log_cb: Optional[Callable[[str], None]] = None,
+    gimp_worker: Optional[PersistentGimpWorker] = None,
 ) -> Path:
     """Dispatch frames through KernelTransportMiddleware and emit manifest.json."""
     t_start = time.perf_counter()
@@ -124,6 +127,7 @@ def run_supervisor(
         keyframes_dir / f"kf_0000_{ref_spr_path.stem}.png",
         use_gimp_prep=use_gimp_prep,
         log_cb=log_cb,
+        gimp_worker=gimp_worker,
     )
 
     cap = cv2.VideoCapture(str(video_path))
@@ -153,6 +157,13 @@ def run_supervisor(
     )
 
     telemetry_list: List[FrameTelemetry] = [middleware.initialize(first_frame)]
+    adm = middleware.admissibility_telemetry
+    _log(
+        f"[Q1 Shadow-Gate] fg_cc={adm.get('fg_components')} collar_px={adm.get('collar_mask_px')} "
+        f"kappa_reg={adm.get('kappa_reg')} flat={adm.get('flat_patch_flag')} "
+        f"shadow_reject={adm.get('shadow_reject')} ({adm.get('shadow_reject_reasons')})",
+        log_cb,
+    )
     frame_idx = 1
     opencv_decode_ms: List[float] = []
     while True:
@@ -195,6 +206,7 @@ def run_supervisor(
                 "clamped": tel.clamped,
                 "reset_reason": tel.reset_reason,
                 "reprojection_error": tel.reproj_px,
+                "anchor_residual_px": tel.anchor_residual_px,
                 "inlier_ratio": tel.inlier_ratio,
                 "d_L": tel.d_L,
                 "stage_ms": tel.stage_ms,
@@ -239,6 +251,7 @@ def run_supervisor(
         "crossfade_frames": 1,
         "use_gimp_prep": bool(use_gimp_prep),
         "gimp_init_ms": round(gimp_init_ms, 2),
+        "admissibility_telemetry": middleware.admissibility_telemetry,
         "middleware_ms_stats": {
             "mean": round(float(mw_ms.mean()), 3),
             "p95": round(float(np.percentile(mw_ms, 95)), 3),
