@@ -150,6 +150,7 @@ def probe_pullback() -> Dict[str, Any]:
     p_cur = patch0.copy()
     m_cur = mask0.copy()
     cycle_metrics: Dict[int, Dict[str, float]] = {}
+    all_50_cycles: List[Dict[str, float]] = []
 
     # Embed in larger 256x256 canvas so border clipping doesn't confound round-trip
     pad = 64
@@ -168,17 +169,20 @@ def probe_pullback() -> Dict[str, Any]:
         p_pad = cv2.warpAffine(p_fwd, M_pad[:2, :], (256, 256), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
         m_fwd = cv2.warpAffine(m_pad, M_pad[:2, :], (256, 256), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0.0)
         m_pad = cv2.warpAffine(m_fwd, M_pad[:2, :], (256, 256), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_CONSTANT, borderValue=0.0)
+        diff = np.abs(p_pad - p_ref_pad)
+        m_bin = m_pad > 0.5
+        inter = int(np.sum(m_bin & m_ref_pad))
+        union = max(1, int(np.sum(m_bin | m_ref_pad)))
+        row = {
+            "cycle": cyc,
+            "pixel_l2_rmse": round(float(np.sqrt(np.mean(diff ** 2))), 6),
+            "pixel_linf": round(float(np.max(diff)), 6),
+            "mask_iou": round(float(inter / union), 6),
+            "matrix_frobenius_drift": round(float(np.linalg.norm(M_chain - np.eye(3), ord="fro")), 14),
+        }
+        all_50_cycles.append(row)
         if cyc in (1, 10, 25, 50):
-            diff = np.abs(p_pad - p_ref_pad)
-            m_bin = m_pad > 0.5
-            inter = int(np.sum(m_bin & m_ref_pad))
-            union = max(1, int(np.sum(m_bin | m_ref_pad)))
-            cycle_metrics[cyc] = {
-                "pixel_l2_rmse": round(float(np.sqrt(np.mean(diff ** 2))), 5),
-                "pixel_linf": round(float(np.max(diff)), 5),
-                "mask_iou": round(float(inter / union), 5),
-                "matrix_frobenius_drift": round(float(np.linalg.norm(M_chain - np.eye(3), ord="fro")), 12),
-            }
+            cycle_metrics[cyc] = {k: v for k, v in row.items() if k != "cycle"}
 
     # 2. Direction & Sign Consistency Test
     bg = _make_bg(640, 360)
@@ -319,6 +323,7 @@ def probe_pullback() -> Dict[str, Any]:
 
     return {
         "round_trip_50_cycles": cycle_metrics,
+        "round_trip_all_50_cycles": all_50_cycles,
         "direction_sign_consistency": sign_tests,
         "conditioning_and_clipping": {"nominal_hessian": hess_info, "extreme_cases": extreme_cases},
         "degenerate_and_nan_stress": degen_results,
@@ -381,9 +386,14 @@ def probe_q1() -> Dict[str, Any]:
                     "fg_mask_px": int(al.fg_mask.sum()),
                     "collar_mask_px": int(al.collar_mask.sum()),
                     "core_fg_mask_px": int(al.core_fg_mask.sum()),
+                    "eroded_subject_px": adm["eroded_subject_px"],
                     "fg_components": adm["fg_components"],
                     "min_bbox_dim_px": adm["min_bbox_dim_px"],
                     "flat_patch_flag": adm["flat_patch_flag"],
+                    "interior_flat_patch_flag": adm["interior_flat_patch_flag"],
+                    "lambda_min_interior_raw": adm["lambda_min_interior_raw"],
+                    "lambda_min_interior_reg": adm["lambda_min_interior_reg"],
+                    "kappa_interior_reg": adm["kappa_interior_reg"],
                     "shadow_reject": adm["shadow_reject"],
                     "shadow_reject_reasons": adm["shadow_reject_reasons"],
                     "accepted_without_rejection_gate": True,
@@ -1069,11 +1079,14 @@ def _write_summary_md(report: Dict[str, Any], out_md: Path) -> None:
     if "q1" in report:
         lines += [
             "## Q1: Chart Energy & Mask Admissibility (Shadow-Gate Telemetry)",
-            "| Case | Mode | `|fg|` | `|collar|` | `lambda_min_raw` | `kappa_reg` | `shadow_reject` |",
-            "| :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
+            "| Case | Mode | `|fg|` | `|collar|` | `lambda_min_raw` (align) | `lambda_min_raw` (eroded) | `kappa_reg` / `kappa_int` | `shadow_reject` |",
+            "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
         ]
         for r in report["q1"]["admissibility_cases"]:
-            lines.append(f"| {r['case']} | {r['mode']} | {r['fg_mask_px']} | {r['collar_mask_px']} | {r['lambda_min_raw']} | {r['kappa_reg']} | {r.get('shadow_reject', False)} |")
+            lines.append(
+                f"| {r['case']} | {r['mode']} | {r['fg_mask_px']} | {r['collar_mask_px']} | {r['lambda_min_raw']} | "
+                f"{r.get('lambda_min_interior_raw')} | {r['kappa_reg']} / {r.get('kappa_interior_reg')} | {r.get('shadow_reject', False)} |"
+            )
         lines.append("")
     if "q2" in report:
         lines += ["## Q2: Nominal Contraction vs. Coasting & Reset"]

@@ -11,14 +11,49 @@ Can be invoked in two ways:
 from __future__ import annotations
 
 import argparse
+import ctypes
 import json
 import os
 import shutil
 import subprocess
 import tempfile
 import time
+from ctypes import wintypes
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
+
+
+def _process_rss_mb(proc: Optional[subprocess.Popen[str]]) -> float:
+    """Read Windows WorkingSetSize (RSS) in MB for a running child process without external deps."""
+    if proc is None or proc.poll() is not None:
+        return 0.0
+    if os.name != "nt":
+        return 0.0
+
+    class _PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+        _fields_ = [
+            ("cb", wintypes.DWORD),
+            ("PageFaultCount", wintypes.DWORD),
+            ("PeakWorkingSetSize", ctypes.c_size_t),
+            ("WorkingSetSize", ctypes.c_size_t),
+            ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+            ("PagefileUsage", ctypes.c_size_t),
+            ("PeakPagefileUsage", ctypes.c_size_t),
+        ]
+
+    try:
+        pmc = _PROCESS_MEMORY_COUNTERS()
+        pmc.cb = ctypes.sizeof(_PROCESS_MEMORY_COUNTERS)
+        handle = int(proc._handle)  # type: ignore[attr-defined]
+        ok = ctypes.windll.psapi.GetProcessMemoryInfo(wintypes.HANDLE(handle), ctypes.byref(pmc), pmc.cb)
+        if ok:
+            return round(pmc.WorkingSetSize / (1024.0 * 1024.0), 2)
+    except Exception:
+        pass
+    return 0.0
 
 
 def _execute_gimp_job(job: Dict[str, object], Gimp, Gio) -> None:
@@ -139,14 +174,31 @@ def _run_worker_inside_gimp() -> None:
 
 
 class PersistentGimpWorker:
-    """Keeps a warm headless GIMP 3.2 process alive across multiple prep calls (Orchestrator Q5 hygiene)."""
+    """Keeps a warm headless GIMP 3.2 process alive with optional policy-gated recycling."""
 
-    def __init__(self, gimp_exe: Optional[str] = None, boot_timeout_s: float = 60.0) -> None:
+    def __init__(
+        self,
+        gimp_exe: Optional[str] = None,
+        boot_timeout_s: float = 60.0,
+        max_jobs: int = 0,
+        max_rss_mb: float = 0.0,
+        recycle_on_failure: bool = True,
+    ) -> None:
         self.gimp_exe = gimp_exe
         self.boot_timeout_s = float(boot_timeout_s)
+        self.max_jobs = int(max_jobs)
+        self.max_rss_mb = float(max_rss_mb)
+        self.recycle_on_failure = bool(recycle_on_failure)
         self._wdir: Optional[Path] = None
         self._proc: Optional[subprocess.Popen[str]] = None
         self.boot_ms: float = 0.0
+        self.total_boot_ms: float = 0.0
+        self.jobs_since_boot: int = 0
+        self.total_jobs: int = 0
+        self.recycle_count: int = 0
+        self.active_profile_key: Optional[str] = None
+        self.last_rss_mb: float = 0.0
+        self.recycle_events: list[str] = []
 
     def start(self) -> float:
         """Boot the persistent headless GIMP worker and return cold boot time in ms."""
@@ -190,12 +242,45 @@ class PersistentGimpWorker:
                 raise TimeoutError(f"Persistent GIMP worker boot exceeded {self.boot_timeout_s}s.")
             time.sleep(0.02)
         self.boot_ms = (time.perf_counter() - t0) * 1000.0
+        self.total_boot_ms += self.boot_ms
+        self.jobs_since_boot = 0
+        self.last_rss_mb = _process_rss_mb(self._proc)
         return self.boot_ms
 
-    def run_job(self, job_payload: Dict[str, object], timeout_s: float = 60.0) -> Dict[str, object]:
-        """Dispatch a prep job to the running warm GIMP worker and return timing/status."""
+    def recycle(self, reason: str) -> float:
+        """Tear down current GIMP process and boot a clean instance."""
+        self.recycle_count += 1
+        self.recycle_events.append(reason)
+        self.close()
+        self.active_profile_key = None
+        return self.start()
+
+    def run_job(
+        self,
+        job_payload: Dict[str, object],
+        timeout_s: float = 60.0,
+        profile_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Dispatch a prep job, applying policy-gated recycling if triggered."""
+        recycle_reason: Optional[str] = None
         if self._proc is None or self._proc.poll() is not None:
             self.start()
+        else:
+            rss_now = _process_rss_mb(self._proc)
+            self.last_rss_mb = rss_now
+            if self.max_jobs > 0 and self.jobs_since_boot >= self.max_jobs:
+                recycle_reason = f"max_jobs({self.jobs_since_boot}>={self.max_jobs})"
+            elif self.max_rss_mb > 0.0 and rss_now >= self.max_rss_mb:
+                recycle_reason = f"rss_watermark({rss_now:.1f}>={self.max_rss_mb:.1f}MB)"
+            elif profile_key is not None and self.active_profile_key is not None and profile_key != self.active_profile_key:
+                recycle_reason = f"profile_mismatch({self.active_profile_key}->{profile_key})"
+
+        if recycle_reason is not None:
+            self.recycle(recycle_reason)
+
+        if profile_key is not None:
+            self.active_profile_key = profile_key
+
         assert self._wdir is not None and self._proc is not None
         req_tmp = self._wdir / "req.tmp"
         req_path = self._wdir / "req.json"
@@ -206,21 +291,34 @@ class PersistentGimpWorker:
         req_tmp.write_text(json.dumps(job_payload), encoding="utf-8")
         os.replace(req_tmp, req_path)
 
-        deadline = t0 + timeout_s
-        while not ack_path.exists():
-            if self._proc.poll() is not None:
-                out = self._proc.stdout.read() if self._proc.stdout else ""
-                raise RuntimeError(f"Persistent GIMP worker died mid-job (code={self._proc.returncode}): {out}")
-            if time.perf_counter() > deadline:
-                raise TimeoutError(f"Persistent GIMP job timed out after {timeout_s}s.")
-            time.sleep(0.005)
-        ack = json.loads(ack_path.read_text(encoding="utf-8"))
-        ack_path.unlink(missing_ok=True)
-        wall_ms = (time.perf_counter() - t0) * 1000.0
-        if not ack.get("ok"):
-            raise RuntimeError(f"Persistent GIMP job failed: {ack.get('error')}")
-        ack["wall_ms"] = round(wall_ms, 2)
-        return ack
+        try:
+            deadline = t0 + timeout_s
+            while not ack_path.exists():
+                if self._proc.poll() is not None:
+                    out = self._proc.stdout.read() if self._proc.stdout else ""
+                    raise RuntimeError(f"Persistent GIMP worker died mid-job (code={self._proc.returncode}): {out}")
+                if time.perf_counter() > deadline:
+                    raise TimeoutError(f"Persistent GIMP job timed out after {timeout_s}s.")
+                time.sleep(0.005)
+            ack = json.loads(ack_path.read_text(encoding="utf-8"))
+            ack_path.unlink(missing_ok=True)
+            wall_ms = (time.perf_counter() - t0) * 1000.0
+            if not ack.get("ok"):
+                raise RuntimeError(f"Persistent GIMP job failed: {ack.get('error')}")
+            self.jobs_since_boot += 1
+            self.total_jobs += 1
+            self.last_rss_mb = _process_rss_mb(self._proc)
+            ack["wall_ms"] = round(wall_ms, 2)
+            ack["rss_mb"] = self.last_rss_mb
+            ack["recycled_before_job"] = recycle_reason
+            return ack
+        except Exception as exc:
+            if self.recycle_on_failure:
+                self.recycle_count += 1
+                self.recycle_events.append(f"failure({type(exc).__name__})")
+                self.close()
+                self.active_profile_key = None
+            raise
 
     def close(self) -> None:
         if self._wdir is not None:
@@ -259,6 +357,7 @@ def run_gimp_prep(
     perspective_quad: Optional[list[float]] = None,
     gimp_exe: Optional[str] = None,
     worker: Optional[PersistentGimpWorker] = None,
+    profile_key: Optional[str] = None,
 ) -> Path:
     """Invoke headless GIMP 3 Python-Fu batch preparation on a sprite PNG."""
     from pipeline_config import find_gimp, gimp_env
@@ -280,7 +379,7 @@ def run_gimp_prep(
     }
 
     if worker is not None:
-        worker.run_job(job_payload)
+        worker.run_job(job_payload, profile_key=profile_key)
         if not out_path.is_file():
             raise RuntimeError(f"Persistent GIMP prep did not produce output file: {out_path}")
         return out_path

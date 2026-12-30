@@ -3,23 +3,23 @@
 Measured empirically against `pipeline/transport_middleware.py` and execution kernels.
 
 ## Part 0: Pullback & Warp Operator Verification
-- **50-cycle matrix drift** (`||M_50 - I||_F`): `0.0`; bilinear L2 RMSE: `0.04887`, Mask IoU: `0.98494`.
+- **50-cycle matrix drift** (`||M_50 - I||_F`): `1e-14`; bilinear L2 RMSE: `0.048867`, Mask IoU: `0.984939`.
 - **Direction/Sign consistency**: All `6` tests passed (`sign_consistent = True`).
 - **Nominal Hessian** (`128x128`): `lambda_min_reg = 92946.276585`, `kappa_reg = 47.61`.
 
 ## Q1: Chart Energy & Mask Admissibility (Shadow-Gate Telemetry)
-| Case | Mode | `|fg|` | `|collar|` | `lambda_min_raw` | `kappa_reg` | `shadow_reject` |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| nominal_textured | local_gaussian | 3467 | 3047 | 62922.676988 | 57.65 | False |
-| nominal_textured | patch_zscore | 3467 | 3047 | 65864.714435 | 71.27 | False |
-| thin_sliver_3px | local_gaussian | 186 | 2052 | 108.539607 | 51667.93 | True |
-| thin_sliver_3px | patch_zscore | 186 | 2052 | 13.860293 | 45955.87 | True |
-| disconnected_3blobs | local_gaussian | 644 | 2790 | 181572.58069 | 6.5 | True |
-| disconnected_3blobs | patch_zscore | 644 | 2790 | 15.436324 | 72980.53 | True |
-| heavily_feathered_soft_alpha | local_gaussian | 3509 | 2736 | 71528.360879 | 38.95 | False |
-| heavily_feathered_soft_alpha | patch_zscore | 3509 | 2736 | 48086.45774 | 85.12 | False |
-| low_texture_uniform | local_gaussian | 3543 | 2772 | 20969.160389 | 115.0 | False |
-| low_texture_uniform | patch_zscore | 3543 | 2772 | 0.0 | 1.0 | True |
+| Case | Mode | `|fg|` | `|collar|` | `lambda_min_raw` (align) | `lambda_min_raw` (eroded) | `kappa_reg` / `kappa_int` | `shadow_reject` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| nominal_textured | local_gaussian | 3467 | 3047 | 62922.676988 | 16895.248406 | 57.65 / 109.54 | False |
+| nominal_textured | patch_zscore | 3467 | 3047 | 65864.714435 | 32782.925431 | 71.27 / 102.01 | False |
+| thin_sliver_3px | local_gaussian | 186 | 2052 | 108.539607 | 43.718243 | 51667.93 / 62724.63 | True |
+| thin_sliver_3px | patch_zscore | 186 | 2052 | 13.860293 | 0.679797 | 45955.87 / 447945.06 | True |
+| disconnected_3blobs | local_gaussian | 644 | 2790 | 181572.58069 | 63.313568 | 6.5 / 340.58 | True |
+| disconnected_3blobs | patch_zscore | 644 | 2790 | 15.436324 | 0.103718 | 72980.53 / 1497623.19 | True |
+| heavily_feathered_soft_alpha | local_gaussian | 3509 | 2736 | 71528.360879 | 24567.618316 | 38.95 / 53.04 | False |
+| heavily_feathered_soft_alpha | patch_zscore | 3509 | 2736 | 48086.45774 | 40050.718527 | 85.12 / 86.32 | False |
+| low_texture_uniform | local_gaussian | 3543 | 2772 | 20969.160389 | 2.195034 | 115.0 / 15708.51 | True |
+| low_texture_uniform | patch_zscore | 3543 | 2772 | 0.0 | 0.0 | 1.0 / 1.0 | True |
 
 ## Q2: Nominal Contraction vs. Coasting & Reset
 - **constant_vel_4px**: Tier-2 `reproj=9.9 px`, drift `beta_2 = 1.9 px`, Tier-3 reset triggered=`True` (`reproj=9.9 px`), re-acq error=`0.33 px`, trace=`111111231111`.

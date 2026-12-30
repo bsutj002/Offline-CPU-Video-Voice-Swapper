@@ -153,6 +153,7 @@ class InverseCompositionalAligner:
                 return np.concatenate([img, a], axis=2)
             return img
 
+        has_explicit_alpha = ref_align_bgra.ndim == 3 and ref_align_bgra.shape[2] == 4
         ref_align_bgra = _to_bgra(ref_align_bgra)
         ref_sprite_bgra = _to_bgra(ref_sprite_bgra)
 
@@ -168,6 +169,11 @@ class InverseCompositionalAligner:
         # Build canonical interior mask (Omega_ref) from reference image + background collar (dOmega_ref)
         raw_fg_bin = (align_alpha > 0.35).astype(np.uint8)
         raw_fg_px = int(raw_fg_bin.sum())
+        if raw_fg_px < 64:
+            raise ValueError(
+                f"Degenerate or empty foreground mask in reference image: raw_fg_px={raw_fg_px} (< 64 px at {self.S}x{self.S})."
+            )
+
         num_labels, _, cc_stats, _ = cv2.connectedComponentsWithStats(raw_fg_bin, connectivity=8)
         fg_components = max(0, int(num_labels) - 1)
         min_bbox_dim = 0
@@ -177,16 +183,22 @@ class InverseCompositionalAligner:
             min_bbox_dim = int(min(np.min(ws), np.min(hs)))
 
         fg_bin = raw_fg_bin.copy()
-        if int(fg_bin.sum()) < 64:
-            fg_bin = np.ones((self.S, self.S), dtype=np.uint8)
+        opaque_crop_fallback = False
+        if not has_explicit_alpha and raw_fg_px >= int(0.95 * self.S * self.S):
+            # 3-channel RGB crop without alpha: reserve an 8-px outer border as background collar
+            opaque_crop_fallback = True
+            fg_bin[:] = 0
+            fg_bin[8 : self.S - 8, 8 : self.S - 8] = 1
         self.fg_mask = fg_bin.astype(bool)
 
         dil = cv2.dilate(fg_bin, np.ones((19, 19), np.uint8)) > 0
-        ero = cv2.erode(fg_bin, np.ones((5, 5), np.uint8)) > 0
+        ero5 = cv2.erode(fg_bin, np.ones((5, 5), np.uint8)) > 0
+        ero7 = cv2.erode(fg_bin, np.ones((7, 7), np.uint8)) > 0
         self.collar_mask = dil & (~(fg_bin > 0))
         if int(self.collar_mask.sum()) < 24:
             self.collar_mask = ~self.fg_mask
-        self.core_fg_mask = ero if int(ero.sum()) >= 32 else self.fg_mask
+        self.core_fg_mask = ero5 if int(ero5.sum()) >= 32 else self.fg_mask
+        self.eroded_subject_mask = ero7 if int(ero7.sum()) >= 32 else self.core_fg_mask
 
         # Reference sprite intrinsic linear RGB mean (for radiance ratio calibration)
         sp_fg = sprite_alpha > 0.35
@@ -263,8 +275,9 @@ class InverseCompositionalAligner:
                 }
             )
 
-        # Q1 Shadow-Gate Telemetry: compute mask & Hessian admissibility metrics without hard-blocking
-        sd_fine = self.levels[-1]["sd"]
+        # Q1 Shadow-Gate Telemetry: compute mask & Hessian admissibility on BOTH dilated align_msk and strictly interior eroded_subject_msk
+        fine_lvl = self.levels[-1]
+        sd_fine = fine_lvl["sd"]
         H_raw = sd_fine.T @ sd_fine
         H_reg = H_raw + 1e-3 * np.eye(6, dtype=np.float64)
         ev_raw = np.linalg.eigvalsh(H_raw)
@@ -274,12 +287,31 @@ class InverseCompositionalAligner:
         lmax_reg = float(ev_reg[-1])
         kappa_raw = float(ev_raw[-1] / lmin_raw) if lmin_raw > 1e-12 else float("inf")
         kappa_reg = float(lmax_reg / max(1e-12, lmin_reg))
+
+        # Strictly interior slice of sd_fine (excludes subject silhouette edge)
+        int_in_align = self.eroded_subject_mask[fine_lvl["align_mask"]]
+        sd_int = sd_fine[int_in_align]
+        if len(sd_int) > 0:
+            H_int_raw = sd_int.T @ sd_int
+            H_int_reg = H_int_raw + 1e-3 * np.eye(6, dtype=np.float64)
+            ev_int_raw = np.linalg.eigvalsh(H_int_raw)
+            ev_int_reg = np.linalg.eigvalsh(H_int_reg)
+            lmin_int_raw = float(ev_int_raw[0])
+            lmin_int_reg = float(ev_int_reg[0])
+            kappa_int_raw = float(ev_int_raw[-1] / lmin_int_raw) if lmin_int_raw > 1e-12 else float("inf")
+            kappa_int_reg = float(ev_int_reg[-1] / max(1e-12, lmin_int_reg))
+        else:
+            lmin_int_raw, lmin_int_reg, kappa_int_raw, kappa_int_reg = 0.0, 1e-3, float("inf"), 1.0
+
         flat_patch = bool(lmin_raw < 100.0 or not np.isfinite(kappa_raw))
+        interior_flat_patch = bool(lmin_int_raw < 100.0 or not np.isfinite(kappa_int_raw))
         collar_px = int(self.collar_mask.sum())
 
         shadow_reasons: List[str] = []
         if raw_fg_px < 64:
             shadow_reasons.append(f"raw_fg_empty({raw_fg_px}px)")
+        if opaque_crop_fallback:
+            shadow_reasons.append("no_alpha_rect_crop_border_collar")
         if min_bbox_dim <= 4:
             shadow_reasons.append(f"thin_sliver_or_tiny(min_dim={min_bbox_dim}px)")
         if fg_components > 1:
@@ -290,6 +322,8 @@ class InverseCompositionalAligner:
             shadow_reasons.append(f"ill_conditioned_hessian(kappa={kappa_reg:.1f})")
         if flat_patch:
             shadow_reasons.append(f"flat_patch(lambda_min_raw={lmin_raw:.2f})")
+        if interior_flat_patch:
+            shadow_reasons.append(f"interior_flat_patch(lambda_min_int_raw={lmin_int_raw:.2f})")
 
         self.admissibility_telemetry: Dict[str, Any] = {
             "mode": projector.mode,
@@ -297,13 +331,19 @@ class InverseCompositionalAligner:
             "fg_mask_px": int(self.fg_mask.sum()),
             "collar_mask_px": collar_px,
             "core_fg_mask_px": int(self.core_fg_mask.sum()),
+            "eroded_subject_px": int(self.eroded_subject_mask.sum()),
             "fg_components": fg_components,
             "min_bbox_dim_px": min_bbox_dim,
             "lambda_min_raw": round(lmin_raw, 6),
             "lambda_min_reg": round(lmin_reg, 6),
             "kappa_raw": round(kappa_raw, 2) if np.isfinite(kappa_raw) else float("inf"),
             "kappa_reg": round(kappa_reg, 2),
+            "lambda_min_interior_raw": round(lmin_int_raw, 6),
+            "lambda_min_interior_reg": round(lmin_int_reg, 6),
+            "kappa_interior_raw": round(kappa_int_raw, 2) if np.isfinite(kappa_int_raw) else float("inf"),
+            "kappa_interior_reg": round(kappa_int_reg, 2),
             "flat_patch_flag": flat_patch,
+            "interior_flat_patch_flag": interior_flat_patch,
             "shadow_reject": bool(len(shadow_reasons) > 0),
             "shadow_reject_reasons": shadow_reasons,
         }
