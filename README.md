@@ -7,7 +7,7 @@ Instead of relying on heavy learned models to bridge spatial motion and scene li
 ## Problem Formulation
 
 - **Configuration Manifold:** $\mathcal{M} = \mathrm{Aff}(2) \times \mathbb{R}_+^3$, lifted across SAM/mask resets to chart-indexed states $\mathcal{C}_m$ over admissible sprite/collar domains under occlusion-gated, quasi-planar operation.
-- **Local Parameterization / Error State:** Lie-algebraic / log-chart pose error on $\mathfrak{aff}(2)$ paired with velocity and photometric log-gain residuals (distinct from the Willems surrogate state $z$ used in TC1–TC6).
+- **Local Parameterization / Error State:** Lie-algebraic / log-chart pose error on $\mathfrak{Aff}(2)$ paired with velocity and photometric log-gain residuals (distinct from the Willems surrogate state $z$ used in TC1–TC6).
 - **Topological & Sensor Limits:** Local validity only—degenerate near $\det(A) \to 0$ or empty/low-support masks, unobservable under out-of-plane 3D yaw beyond the quasi-planar envelope, and exposed to photometric leakage when collar occlusion exceeds the trim/gate threshold.
 
 Core Stack
